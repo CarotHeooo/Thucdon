@@ -1,25 +1,600 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hôm Nay Ăn Gì</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system;background:#F8F5F0;color:#1F2421}header{padding:calc(10px + env(safe-area-inset-top)) 16px 8px;display:flex;justify-content:space-between;align-items:center}h1{margin:0;font-size:28px}main{max-width:980px;margin:auto;padding:8px 14px 110px}.hero{background:#2F5D46;color:#fff;border-radius:22px;padding:18px}.hero button,.primary{background:#2F5D46;color:#fff}.hero button{background:#fff;color:#2F5D46;border:0;border-radius:14px;padding:13px 18px;font-weight:700}.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}@media(min-width:1000px) and (orientation:landscape){.grid{grid-template-columns:1fr 1fr 1fr}}.card{background:#fff;border-radius:18px;padding:16px}.tag{background:#DCE9DE;color:#2F5D46;padding:5px 10px;border-radius:99px;font-size:13px;font-weight:700}button{border:0;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer}.light{background:#DCE9DE;color:#1F2421}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chips{display:flex;gap:8px;overflow:auto;padding:10px 0}.chips button{white-space:nowrap;background:#fff}.chips button.on{background:#2F5D46;color:#fff}select,input{padding:11px;border:1px solid #DCE9DE;border-radius:12px;background:#fff}nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:700px;margin:auto;background:#2F5D46;border-radius:20px;display:flex;padding:6px}nav button{flex:1;background:transparent;color:#fff}nav button.on{background:#DCE9DE;color:#1F2421}dialog{border:0;border-radius:20px;max-width:min(92vw,560px);padding:20px}dialog::backdrop{background:#0008}.muted{color:#7A7D78}</style></head><body>
-<header><h1>Hôm Nay Ăn Gì</h1><span class="tag" id="saved">Đã lưu</span></header><main>
-<section id="home"><div class="hero"><h2>Gợi ý hôm nay</h2><p id="todayText">1 món mặn · 1 món canh · 1 món rau</p><div class="row"><label>Số người <select id="people"><option>2</option><option selected>4</option><option>6</option><option>8</option></select></label><button onclick="suggest()">Quay thực đơn</button></div></div><div class="grid" id="menu"></div></section>
-<section id="dishes" hidden><h2>Món ăn <span id="count"></span></h2><input id="q" placeholder="Tìm món hoặc nguyên liệu" style="width:100%" oninput="renderDishes()"><div class="chips" id="chips"></div><div class="grid" id="list"></div></section>
-<section id="history" hidden><h2>Đã ăn gần đây</h2><div class="grid" id="hist"></div></section></main>
-<nav><button class="on" onclick="tab('home',this)">Hôm nay</button><button onclick="tab('dishes',this)">Món ăn</button><button onclick="tab('history',this)">Đã ăn</button></nav>
-<dialog id="dlg"><div id="dlgBody"></div><button class="primary" onclick="dlg.close()">Đóng</button></dialog>
-<script>const D=[{"n": "Thịt kho trứng", "g": "Món mặn", "r": "Nam", "ing": "thịt ba chỉ", "q": 90.0, "rec": "Ướp thịt với nước mắm đường hành 20 phút. Thắng nước màu, cho thịt vào săn, thêm nước dừa kho lửa nhỏ 35 phút, cho trứng luộc kho thêm 10 phút."}, {"n": "Cá kho tộ", "g": "Món mặn", "r": "Nam", "ing": "cá basa", "q": 120.0, "rec": "Ướp cá nước mắm đường tiêu 15 phút. Thắng nước màu, xếp cá, kho lửa nhỏ 25 phút đến khi sánh."}, {"n": "Gà kho gừng", "g": "Món mặn", "r": "Nam", "ing": "gà", "q": 120.0, "rec": "Ướp gà nước mắm đường gừng. Xào săn, thêm ít nước kho 20 phút."}, {"n": "Sườn ram mặn", "g": "Món mặn", "r": "Nam", "ing": "sườn heo", "q": 110.0, "rec": "Ướp sườn nước mắm đường tỏi. Ram lửa vừa, trở đều đến khi vàng sánh."}, {"n": "Thịt rang cháy cạnh", "g": "Món mặn", "r": "Bắc", "ing": "thịt ba chỉ", "q": 90.0, "rec": "Rang thịt lửa vừa đến xém cạnh, chắt bớt mỡ, nêm nước mắm đường hành lá."}, {"n": "Đậu hũ nhồi thịt sốt cà chua", "g": "Món mặn", "r": "Bắc", "ing": "đậu hũ", "q": 80.0, "rec": "Nhồi thịt bằm vào đậu, chiên vàng, sốt cà chua 8 phút."}, {"n": "Chả lá lốt", "g": "Món mặn", "r": "Bắc", "ing": "thịt bò bằm", "q": 80.0, "rec": "Trộn thịt với hành tiêu, cuốn lá lốt, chiên lửa vừa 6 phút."}, {"n": "Cá rô kho tộ", "g": "Món mặn", "r": "Nam", "ing": "cá rô", "q": 120.0, "rec": "Ướp cá nước mắm đường tiêu, kho lửa nhỏ 25 phút."}, {"n": "Tôm rim thịt", "g": "Món mặn", "r": "Trung", "ing": "tôm", "q": 70.0, "rec": "Rang thịt săn, cho tôm rim nước mắm đường 8 phút."}, {"n": "Mực xào cần tỏi", "g": "Món mặn", "r": "Trung", "ing": "mực", "q": 100.0, "rec": "Xào mực lửa lớn 2 phút, cho cần tây tỏi, nêm vừa, tắt bếp ngay."}, {"n": "Bò kho", "g": "Món mặn", "r": "Nam", "ing": "bò nạm", "q": 110.0, "rec": "Ướp bò gia vị bò kho sả. Xào săn, hầm cà rốt 45 phút."}, {"n": "Vịt kho gừng", "g": "Món mặn", "r": "Nam", "ing": "vịt", "q": 120.0, "rec": "Ướp vịt gừng nước mắm, kho 30 phút."}, {"n": "Cá thu sốt cà chua", "g": "Món mặn", "r": "Bắc", "ing": "cá thu", "q": 110.0, "rec": "Chiên cá vàng, sốt cà chua hành thì là 8 phút."}, {"n": "Trứng chiên thịt bằm", "g": "Món mặn", "r": "Cả 3 miền", "ing": "trứng", "q": 1.0, "rec": "Đánh trứng với thịt bằm hành, chiên lửa nhỏ hai mặt."}, {"n": "Chả trứng hấp", "g": "Món mặn", "r": "Nam", "ing": "trứng", "q": 1.0, "rec": "Trộn trứng thịt bằm miến mộc nhĩ, hấp 25 phút."}, {"n": "Đậu hũ sốt cà chua", "g": "Món chay", "r": "Bắc", "ing": "đậu hũ", "q": 90.0, "rec": "Chiên đậu vàng, sốt cà chua mềm, rim 5 phút hành lá."}, {"n": "Cà tím kho đậu hũ", "g": "Món chay", "r": "Nam", "ing": "cà tím", "q": 100.0, "rec": "Chiên sơ cà và đậu, kho nước tương đường 10 phút."}, {"n": "Nấm kho tiêu", "g": "Món chay", "r": "Nam", "ing": "nấm rơm", "q": 100.0, "rec": "Ướp nấm nước tương đường tiêu, kho 10 phút."}, {"n": "Rau củ kho chay", "g": "Món chay", "r": "Nam", "ing": "rau củ", "q": 150.0, "rec": "Kho cà rốt củ cải đậu hũ với nước tương 15 phút."}, {"n": "Đậu hũ chiên sả ớt", "g": "Món chay", "r": "Trung", "ing": "đậu hũ", "q": 90.0, "rec": "Chiên đậu vàng, xóc sả ớt muối đường."}, {"n": "Canh chua chay", "g": "Món chay", "r": "Nam", "ing": "đậu hũ", "q": 70.0, "rec": "Nấu nước me cà chua thơm đậu bắp, cho đậu hũ giá rau thơm."}, {"n": "Miến xào chay", "g": "Món chay", "r": "Bắc", "ing": "miến", "q": 60.0, "rec": "Ngâm miến, xào nấm cà rốt cải, trộn miến nước tương."}, {"n": "Cải thìa sốt nấm", "g": "Món chay", "r": "Cả 3 miền", "ing": "cải thìa", "q": 120.0, "rec": "Luộc cải, sốt nấm hương nước tương bột bắp, rưới lên cải."}, {"n": "Khổ qua xào trứng", "g": "Món chay", "r": "Nam", "ing": "khổ qua", "q": 100.0, "rec": "Xào khổ qua 3 phút, cho trứng đảo vừa chín."}, {"n": "Bí đỏ kho đậu phộng", "g": "Món chay", "r": "Trung", "ing": "bí đỏ", "q": 130.0, "rec": "Kho bí với đậu phộng nước tương 15 phút."}, {"n": "Canh chua cá", "g": "Món canh", "r": "Nam", "ing": "cá basa", "q": 100.0, "rec": "Nấu nước me, cho cá 8 phút, thêm thơm cà chua đậu bắp giá rau thơm."}, {"n": "Canh khổ qua nhồi thịt", "g": "Món canh", "r": "Nam", "ing": "khổ qua", "q": 90.0, "rec": "Nhồi thịt vào khổ qua, nấu nước dùng 25 phút."}, {"n": "Canh bí đỏ thịt bằm", "g": "Món canh", "r": "Cả 3 miền", "ing": "bí đỏ", "q": 120.0, "rec": "Nấu bí 12 phút, cho thịt bằm vo viên, nêm hành ngò."}, {"n": "Canh rau ngót thịt bằm", "g": "Món canh", "r": "Bắc", "ing": "rau ngót", "q": 80.0, "rec": "Nấu thịt bằm, cho rau ngót vò nhẹ, sôi 3 phút."}, {"n": "Canh cua rau đay mồng tơi", "g": "Món canh", "r": "Bắc", "ing": "cua đồng", "q": 80.0, "rec": "Lọc cua nấu riêu nổi, cho mồng tơi rau đay mướp."}, {"n": "Canh sườn nấu sấu", "g": "Món canh", "r": "Bắc", "ing": "sườn heo", "q": 90.0, "rec": "Hầm sườn 25 phút, cho sấu cà chua, dầm sấu nêm chua."}, {"n": "Canh gà lá giang", "g": "Món canh", "r": "Nam", "ing": "gà", "q": 110.0, "rec": "Nấu gà sả 20 phút, cho lá giang, nêm chua cay."}, {"n": "Canh hến nấu bầu", "g": "Món canh", "r": "Trung", "ing": "hến", "q": 80.0, "rec": "Nấu nước hến, cho bầu thái sợi, thịt hến, rau răm."}, {"n": "Canh cải xanh nấu gừng", "g": "Món canh", "r": "Bắc", "ing": "cải xanh", "q": 100.0, "rec": "Đun nước gừng, cho cải, sôi 3 phút."}, {"n": "Canh khoai mỡ tôm", "g": "Món canh", "r": "Nam", "ing": "khoai mỡ", "q": 120.0, "rec": "Nấu khoai mềm tán nhẹ, cho tôm, rau ngò om."}, {"n": "Canh mướp nấu tôm", "g": "Món canh", "r": "Nam", "ing": "mướp", "q": 120.0, "rec": "Nấu tôm, cho mướp, sôi 3 phút hành lá."}, {"n": "Canh đậu hũ hẹ", "g": "Món canh", "r": "Bắc", "ing": "đậu hũ", "q": 80.0, "rec": "Nấu nước dùng, cho đậu hũ hẹ cà chua."}, {"n": "Rau muống xào tỏi", "g": "Món rau xào", "r": "Bắc", "ing": "rau muống", "q": 130.0, "rec": "Luộc sơ 30 giây, xào tỏi lửa lớn 2 phút."}, {"n": "Bắp cải xào cà chua", "g": "Món rau xào", "r": "Bắc", "ing": "bắp cải", "q": 140.0, "rec": "Xào cà chua mềm, cho bắp cải lửa lớn 4 phút."}, {"n": "Đậu que xào tỏi", "g": "Món rau xào", "r": "Cả 3 miền", "ing": "đậu que", "q": 120.0, "rec": "Chần đậu, xào tỏi 3 phút."}, {"n": "Bông cải xào thịt bò", "g": "Món rau xào", "r": "Cả 3 miền", "ing": "bông cải", "q": 120.0, "rec": "Xào bò lửa lớn, cho bông cải chần, đảo 3 phút."}, {"n": "Cải ngọt xào nấm", "g": "Món rau xào", "r": "Nam", "ing": "cải ngọt", "q": 130.0, "rec": "Xào nấm, cho cải lửa lớn 3 phút."}, {"n": "Mướp xào lòng gà", "g": "Món rau xào", "r": "Bắc", "ing": "mướp", "q": 120.0, "rec": "Xào lòng gà chín, cho mướp 3 phút."}, {"n": "Giá hẹ xào đậu hũ", "g": "Món rau xào", "r": "Nam", "ing": "giá", "q": 100.0, "rec": "Xào đậu hũ, cho giá hẹ đảo 2 phút."}, {"n": "Su su xào trứng", "g": "Món rau xào", "r": "Bắc", "ing": "su su", "q": 130.0, "rec": "Xào su su 4 phút, cho trứng đảo tơi."}, {"n": "Bí xanh xào tỏi", "g": "Món rau xào", "r": "Cả 3 miền", "ing": "bí xanh", "q": 140.0, "rec": "Xào tỏi, cho bí lửa lớn 4 phút."}, {"n": "Rau lang xào tỏi", "g": "Món rau xào", "r": "Trung", "ing": "rau lang", "q": 130.0, "rec": "Chần sơ rau, xào tỏi lửa lớn 2 phút."}, {"n": "Khổ qua xào thịt bò", "g": "Món rau xào", "r": "Nam", "ing": "khổ qua", "q": 100.0, "rec": "Xào bò lửa lớn, cho khổ qua 3 phút."}, {"n": "Cà tím xào lá lốt", "g": "Món rau xào", "r": "Bắc", "ing": "cà tím", "q": 130.0, "rec": "Xào cà tím mềm, cho lá lốt hành, đảo đều."}];let group='Tất cả',menu=[];
-const hist=()=>JSON.parse(localStorage.getItem('hnag')||'[]');
-function recent(n){return hist().some(x=>x.n===n&&Date.now()-x.t<7*864e5)}
-function pick(g,exclude=[]){let p=D.filter(x=>x.g===g&&!exclude.includes(x.n));let fresh=p.filter(x=>!recent(x.n));if(fresh.length)p=fresh;return p[Math.floor(Math.random()*p.length)]}
-function qty(x){let p=+people.value;return x.ing==='trứng'?Math.max(2,Math.round(x.q*p))+' quả trứng':x.ing+' '+Math.round(x.q*p/10)*10+' g'}
-function card(x,i){return `<article class="card"><span class="tag">${x.g}</span> <span class="muted">${x.r}${recent(x.n)?' · đã ăn gần đây':''}</span><h3>${x.n}</h3><p>Nguyên liệu chính cho ${people.value} người: <b>${qty(x)}</b></p><div class="row"><button class="primary" onclick="recipe('${x.n}')">Công thức</button>${i!==undefined?`<button class="light" onclick="changeDish(${i})">↻ Đổi món</button>`:''}<button class="light" onclick="eat('${x.n}')">Nấu hôm nay</button></div></article>`}
-function suggest(){menu=[pick('Món mặn'),pick('Món canh'),pick('Món rau xào')];renderMenu()}
-function renderMenu(){document.getElementById('menu').innerHTML=menu.map(card).join('')}
-function changeDish(i){menu[i]=pick(menu[i].g,menu.map(x=>x.n));renderMenu()}
-function recipe(n){let x=D.find(d=>d.n===n);dlgBody.innerHTML=`<h2>${x.n}</h2><p><b>${x.g} · ${x.r}</b></p><p>Nguyên liệu chính cho ${people.value} người: ${qty(x)}. Gia vị cơ bản: nước mắm, muối, đường, tiêu, hành, tỏi tùy món.</p><p>${x.rec}</p>`;dlg.showModal()}
-function eat(n){let h=hist();h.unshift({n,t:Date.now()});localStorage.setItem('hnag',JSON.stringify(h.slice(0,100)));saved.textContent='Đã lưu '+n;renderHist();renderMenu()}
-function renderHist(){histEl=document.getElementById('hist');let h=hist();histEl.innerHTML=h.length?h.map(x=>`<div class="card"><b>${x.n}</b><p class="muted">${new Date(x.t).toLocaleDateString('vi-VN')}</p></div>`).join(''):'<div class="card">Chưa có món nào.</div>'}
-function renderDishes(){let q=document.getElementById('q').value.toLowerCase();let p=D.filter(x=>(group==='Tất cả'||x.g===group)&&(x.n+' '+x.ing).toLowerCase().includes(q));count.textContent=p.length+' món';list.innerHTML=p.map(x=>card(x)).join('')||'<div class="card">Không tìm thấy món.</div>'}
-function tab(id,btn){['home','dishes','history'].forEach(x=>document.getElementById(x).hidden=x!==id);document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');window.scrollTo(0,0)}
-chips.innerHTML=['Tất cả','Món mặn','Món chay','Món canh','Món rau xào'].map(g=>`<button class="${g==='Tất cả'?'on':''}" onclick="group='${g}';document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.textContent==='${g}'));renderDishes()">${g}</button>`).join('');
-people.onchange=()=>{renderMenu();renderDishes()};suggest();renderDishes();renderHist();
-</script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hôm Nay Ăn Gì</title>
+<style>
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:17px;line-height:1.45;background:#F8F5F0;color:#1F2421}
+button,input{font:inherit}
+button{border:0;border-radius:13px;padding:10px 12px;font-size:16px;font-weight:700;line-height:1.25;cursor:pointer;min-height:44px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #E9A23B;outline-offset:2px}
+header{padding:calc(7px + env(safe-area-inset-top)) 12px 3px;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:980px;width:100%;margin:auto}
+h1{margin:0;font-size:24px;line-height:1.3;letter-spacing:-.02em;white-space:nowrap}
+main{max-width:980px;width:100%;margin:auto;padding:0 12px calc(20px + env(safe-area-inset-bottom))}
+body.home-active{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+body.home-active main{flex:1;min-height:0;padding-bottom:calc(106px + env(safe-area-inset-bottom))}
+#home{height:100%;display:flex;flex-direction:column}
+section[hidden]{display:none!important}
+.intro{display:flex;align-items:baseline;gap:10px;padding:0 2px 6px;flex:none}
+.intro h2{margin:0;font-size:20px;line-height:1.4;white-space:nowrap}
+.intro p{margin:0;color:#556158;font-size:14px;line-height:1.35;white-space:nowrap}
+.control{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:956px;margin:auto;background:#2F5D46;color:#fff;border-radius:19px;padding:8px 10px;display:flex;align-items:stretch;gap:11px;box-shadow:0 8px 20px rgba(31,36,33,.20);z-index:10}
+.people-block{display:flex;flex-direction:column;justify-content:center;gap:3px}
+.people-label{font-size:15px;line-height:1.15;font-weight:700}
+.stepper{display:flex;align-items:center;gap:6px;background:#fff;color:#1F2421;border-radius:13px;padding:4px}
+.stepper button{width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;background:#DCE9DE;color:#1F2421;font-size:24px;line-height:1}
+#peopleValue{min-width:34px;text-align:center;font-size:19px;font-weight:800}
+.quay{flex:1;min-height:64px;padding:8px;background:#fff;color:#2F5D46;font-size:18px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:0}
+#menu{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}
+@media(min-width:800px){.grid{grid-template-columns:1fr 1fr}#menu{grid-template-rows:repeat(2,minmax(0,1fr))}}
+.card{background:#fff;border:1px solid #E3DCCB;border-radius:18px;padding:8px 12px;box-shadow:0 2px 10px rgba(31,36,33,.06);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.card>*{flex:none}
+.card-meta{display:flex;align-items:center;gap:8px;min-height:22px}
+.tag{display:inline-block;background:#DCE9DE;color:#2F5D46;padding:1px 9px;border-radius:99px;font-size:14px;font-weight:700;line-height:1.4;white-space:nowrap}
+#saved{max-width:40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.muted{color:#556158;font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card h3{margin:3px 0 2px;font-size:20px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card h3.long{font-size:16px}
+.card p{margin:0 0 6px;font-size:16px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nowrap{white-space:nowrap}
+.actions{display:grid;grid-template-columns:1.18fr 1.08fr .94fr;gap:7px;margin-top:auto}
+.actions.two{grid-template-columns:repeat(2,1fr)}
+.actions button{min-height:44px;padding:6px 2px;font-size:15px;line-height:1.4;white-space:nowrap;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px}
+.primary{background:#2F5D46;color:#fff}
+.light{background:#DCE9DE;color:#1F2421}
+section>h2{font-size:22px;line-height:1.3;margin:8px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:9px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{white-space:nowrap;background:#fff;border:1px solid #E3DCCB;color:#1F2421;font-size:15px;min-height:44px;padding:8px 14px}
+.chips button.on{background:#2F5D46;color:#fff}
+#q{width:100%;font-size:16px;min-height:50px;padding:11px 14px;border:2px solid #7A927F;border-radius:13px;background:#fff;color:#1F2421}
+nav{position:sticky;top:calc(6px + env(safe-area-inset-top));width:calc(100% - 24px);max-width:956px;margin:2px auto 7px;background:#2F5D46;border-radius:18px;display:flex;gap:6px;padding:4px;box-shadow:0 8px 20px rgba(31,36,33,.20);z-index:10;flex:none}
+nav button{flex:1;min-height:44px;background:transparent;color:#fff;font-size:16px;padding:8px 6px;border-radius:13px}
+nav button.on{background:#DCE9DE;color:#1F2421}
+dialog{border:0;border-radius:22px;width:min(92vw,600px);max-height:88dvh;overflow:hidden;padding:20px;color:#1F2421}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(0,0,0,.53)}
+#dlgBody{outline:none;overflow:auto;min-height:0;padding-right:2px}
+dialog h2{margin:0 0 7px;font-size:24px;line-height:1.3}
+dialog p{font-size:17px}
+dialog ol{margin:12px 0;padding-left:24px;font-size:17px;line-height:1.55}
+dialog li{margin:9px 0;padding-left:4px}
+.close{width:100%;min-height:52px;margin-top:14px;flex:none}
+button{transition:transform .12s ease}
+button:active{transform:scale(.98)}
+#menu .card{animation:cardIn .28s ease both}
+#menu .card:nth-child(2){animation-delay:.05s}
+#menu .card:nth-child(3){animation-delay:.1s}
+#menu .card:nth-child(4){animation-delay:.15s}
+@keyframes cardIn{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#menu .card{animation:none}button{transition:none}}
+@media(max-width:380px){h1{font-size:23px}.actions button{font-size:14px}.control{gap:9px}.quay{font-size:17px}}
+@media(min-width:800px) and (min-height:501px){#home{justify-content:center}.intro{padding-bottom:12px}.card{padding:16px 18px}.card h3{font-size:24px}.card p{font-size:18px}.actions button{min-height:52px;font-size:16px}#menu{flex:none;grid-template-rows:repeat(2,auto);gap:12px}}
+@media(max-height:840px){
+ header{padding-top:calc(5px + env(safe-area-inset-top));padding-bottom:2px}h1{font-size:22px}
+ nav{margin-bottom:6px;padding:3px}nav button{min-height:44px}
+ .intro{padding-bottom:5px}.intro h2{font-size:19px}
+ body.home-active main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+ .control{padding:8px 9px}.people-label{font-size:14px}.stepper button{width:40px;height:40px;min-height:40px}.quay{min-height:60px;font-size:17px}
+ #menu{gap:5px}.card{padding:6px 11px;border-radius:16px}.card-meta{min-height:18px}.tag{font-size:13px;padding:1px 8px}.muted{font-size:13px}
+ .card h3{font-size:18px;line-height:1.4;margin:3px 0 1px}.card h3.long{font-size:15px}.card p{font-size:14px;line-height:1.45;margin-bottom:5px}
+ .actions{gap:6px}.actions button{min-height:37px;font-size:15px}
+}
+@media(max-height:720px){
+ .intro{display:none}
+ .people-label{display:none}
+ body.home-active main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ .quay{min-height:48px}
+}
+@media(max-height:680px){
+ header{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:1px}h1{font-size:21px}
+ nav{margin-bottom:5px}nav button{min-height:42px;font-size:15px}
+ body.home-active main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ #menu{gap:5px}.card{padding:6px 10px}.card-meta{min-height:17px}.tag{font-size:12px;padding:0 7px}.muted{font-size:12px}
+ .card h3{font-size:17px;line-height:1.4;margin:3px 0 1px}.card h3.long{font-size:14px}.card p{font-size:13px;line-height:1.45;margin-bottom:4px}
+ .actions button{min-height:36px;font-size:14px}
+}
+@media(max-height:500px){
+ .grid{grid-template-columns:1fr 1fr}
+ #menu{grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}
+ header{padding-top:calc(3px + env(safe-area-inset-top));padding-bottom:0}h1{font-size:18px}
+ nav{margin-bottom:4px;padding:3px}nav button{min-height:36px;font-size:14px}
+ .control{max-width:720px;padding:6px 9px}.stepper{padding:3px}.stepper button{width:36px;height:36px;min-height:36px}.quay{min-height:44px;font-size:16px}
+ body.home-active main{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .card{padding:5px 10px}.card-meta{min-height:16px}.tag{font-size:11px}.muted{font-size:11px}
+ .card h3{font-size:16px;margin:2px 0 0}.card h3.long{font-size:14px}.card p{font-size:12px;margin-bottom:4px}
+ .actions button{min-height:32px;font-size:13px}
+}
+@media(max-height:500px) and (min-width:800px){
+ .card h3{font-size:17px}.card p{font-size:13px}.actions button{min-height:34px;font-size:14px}
+}
+@media(max-height:639px) and (orientation:portrait){
+ body.home-active{display:block;height:auto;overflow:visible}
+ body.home-active main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ #home{height:auto}#menu{grid-template-rows:repeat(4,auto)}
+ .intro{display:flex}
+}
+
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
+.filters label{font-size:14px;font-weight:700;color:#37423B;display:flex;flex-direction:column;gap:4px}
+.filters select{width:100%;min-height:48px;font:inherit;font-size:16px;padding:9px 10px;border:2px solid #7A927F;border-radius:13px;background:#fff;color:#1F2421}
+@media(min-width:800px){.filters{grid-template-columns:repeat(3,1fr)}}
+#more{width:100%;min-height:52px;margin:12px 0 4px}
+.art{width:100%;height:auto;display:block;border-radius:16px;margin:0 0 6px}
+.artcap{font-size:13px;color:#556158;margin:0 0 10px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.info div{background:#F8F5F0;border:1px solid #E3DCCB;border-radius:12px;padding:9px 10px;font-size:15px;line-height:1.4}
+.info b{display:block;font-size:13px;color:#2F5D46;margin-bottom:2px}
+</style>
+</head>
+<body class="home-active">
+<header><h1>Hôm Nay Ăn Gì</h1><span class="tag" id="saved" aria-live="polite">Đã lưu</span></header>
+<nav aria-label="Điều hướng chính">
+<button type="button" class="on" onclick="tab('home',this)">Hôm nay</button>
+<button type="button" onclick="tab('dishes',this)">Món ăn</button>
+<button type="button" onclick="tab('history',this)">Đã ăn</button>
+</nav>
+<main>
+<section id="home">
+<div class="intro">
+<h2>Gợi ý hôm nay</h2>
+<p>mặn · chay · canh · rau</p>
+</div>
+<div class="grid" id="menu"></div>
+<div class="control" aria-label="Bảng quay thực đơn">
+<div class="people-block">
+<span class="people-label" id="peopleLabel">Số người</span>
+<div class="stepper" role="group" aria-label="Số người">
+<button type="button" id="peopleMinus" onclick="setPeople(-1)" aria-label="Giảm số người">−</button>
+<span id="peopleValue" aria-live="polite">4</span>
+<button type="button" id="peoplePlus" onclick="setPeople(1)" aria-label="Tăng số người">+</button>
+</div>
+</div>
+<button type="button" class="quay" onclick="suggest()">Quay thực đơn</button>
+</div>
+</section>
+<section id="dishes" hidden>
+<h2>Món ăn <span id="count"></span></h2>
+<input id="q" type="search" aria-label="Tìm món hoặc nguyên liệu" placeholder="Tìm món, nguyên liệu, tỉnh thành (gõ không dấu cũng được)" oninput="listLimit=60;renderDishes()">
+<div class="chips" id="chips"></div>
+<div class="filters" aria-label="Bộ lọc món ăn">
+<label>Miền<select id="fRegion" onchange="listLimit=60;renderDishes()"><option value="">Tất cả miền</option><option>Bắc</option><option>Trung</option><option>Nam</option><option>Cả 3 miền</option></select></label>
+<label>Nhóm ngân hàng<select id="fBank" onchange="listLimit=60;renderDishes()"><option value="">Tất cả nhóm</option><option value="veg">Rau củ quả nấm</option><option value="soup">Canh, súp và món nước</option><option value="sea">Cá, tôm, cua và hải sản</option><option value="kho">Riêng cá kho</option><option value="meat">Thịt, trứng và đậu phụ</option><option value="light">Món nhẹ và món phụ</option></select></label>
+<label>Loại cá<select id="fFish" onchange="listLimit=60;renderDishes()"><option value="">Tất cả loại cá</option></select></label>
+<label>Cách chế biến<select id="fMethod" onchange="listLimit=60;renderDishes()"><option value="">Tất cả cách chế biến</option></select></label>
+<label>Mùa<select id="fSeason" onchange="listLimit=60;renderDishes()"><option value="">Tất cả mùa</option><option>Xuân</option><option>Hè</option><option>Thu</option><option>Đông</option><option>Quanh năm</option></select></label>
+<label>Chay<select id="fVeg" onchange="listLimit=60;renderDishes()"><option value="">Tất cả</option><option value="1">Chỉ món chay</option></select></label>
+</div>
+<div class="grid" id="list"></div>
+<button type="button" id="more" class="light" onclick="listLimit+=60;renderDishes()" hidden>Xem thêm món</button>
+</section>
+<section id="history" hidden>
+<h2>Đã ăn gần đây</h2>
+<div class="grid" id="hist"></div>
+</section>
+</main>
+<dialog id="dlg" aria-labelledby="dlgTitle">
+<div id="dlgBody" tabindex="-1"></div>
+<button type="button" class="primary close" onclick="document.getElementById('dlg').close()">Đóng</button>
+</dialog>
+<script>
+const D=[{"n": "Thịt kho trứng", "g": "Món mặn", "r": "Nam", "ing": "thịt ba chỉ", "q": 90, "steps": ["Trứng luộc 8 phút, ngâm nước lạnh rồi bóc vỏ. Thịt cắt miếng khoảng 3 đến 4 cm.", "Ướp thịt với 2 muỗng canh nước mắm, 1 muỗng canh đường, hành tím và tiêu trong 20 phút.", "Thắng 1 muỗng canh đường với ít nước đến màu cánh gián, cho thịt vào đảo đến khi săn.", "Thêm nước dừa hoặc nước xâm xấp, kho lửa nhỏ 30 phút. Cho trứng vào kho thêm 10 phút, nêm lại và rắc tiêu, hành lá."]}, {"n": "Cá kho tộ", "g": "Món mặn", "r": "Nam", "ing": "cá basa", "q": 120, "steps": ["Cá cắt khúc, rửa với muối và chanh, để ráo. Ướp nước mắm, đường, tiêu và hành tím 15 phút.", "Thắng nước màu trong nồi, xếp cá vào và thêm nước xâm xấp.", "Kho lửa nhỏ 20 đến 25 phút, chỉ trở nhẹ một lần để cá không nát.", "Khi nước sánh lại, nêm vừa ăn, rắc tiêu và hành lá."]}, {"n": "Gà kho gừng", "g": "Món mặn", "r": "Nam", "ing": "gà", "q": 120, "steps": ["Gà chặt miếng vừa ăn, ướp nước mắm, đường, gừng thái sợi và hành tím 15 phút.", "Phi thơm gừng và hành, cho gà vào xào đến khi săn.", "Thêm ít nước, kho lửa vừa 18 đến 20 phút đến khi gà chín và nước sánh.", "Nêm lại, rắc tiêu và hành lá."]}, {"n": "Sườn ram mặn", "g": "Món mặn", "r": "Nam", "ing": "sườn heo", "q": 110, "steps": ["Sườn chặt miếng, chần 2 phút rồi rửa sạch.", "Ướp sườn với nước mắm, đường, tỏi và tiêu trong 20 phút.", "Ram lửa vừa với ít nước, trở đều 20 đến 25 phút đến khi sườn chín mềm, vàng và sánh.", "Nêm lại, thêm hành lá và tiêu."]}, {"n": "Thịt rang cháy cạnh", "g": "Món mặn", "r": "Bắc", "ing": "thịt ba chỉ", "q": 90, "steps": ["Thịt ba chỉ thái mỏng khoảng 0,5 cm.", "Rang lửa vừa đến khi thịt xém cạnh và ra mỡ.", "Chắt bớt mỡ, cho hành tím, nêm nước mắm và đường.", "Đảo thêm 2 phút, rắc hành lá và tiêu."]}, {"n": "Đậu hũ nhồi thịt sốt cà chua", "g": "Món mặn", "r": "Bắc", "ing": "đậu hũ", "q": 80, "steps": ["Đậu hũ cắt miếng, khoét bỏ phần ruột. Trộn thịt bằm với ruột đậu, hành, tiêu và ít nước mắm.", "Nhồi thịt vào đậu, chiên mặt thịt trước đến khi vàng rồi trở nhẹ.", "Phi hành, cho cà chua vào nấu mềm, nêm vừa ăn.", "Cho đậu vào rim 8 phút, rắc hành lá và ngò."]}, {"n": "Chả lá lốt", "g": "Món mặn", "r": "Bắc", "ing": "thịt bò bằm", "q": 80, "steps": ["Trộn thịt bò bằm với hành tím, nước mắm, đường và tiêu, ướp 10 phút. Lá lốt rửa sạch, lau khô.", "Cuốn thịt trong lá lốt, mặt bóng của lá hướng ra ngoài.", "Chiên lửa vừa 6 đến 8 phút, trở đều đến khi chả chín.", "Gắp ra để ráo dầu, ăn nóng."]}, {"n": "Cá rô kho tộ", "g": "Món mặn", "r": "Nam", "ing": "cá rô", "q": 120, "steps": ["Cá làm sạch vảy và ruột, rửa muối, để ráo, khứa nhẹ hai bên.", "Ướp cá với nước mắm, đường, tiêu và hành tím 15 phút.", "Thắng nước màu, xếp cá vào, thêm nước xâm xấp và kho lửa nhỏ 25 phút.", "Khi nước sánh, nêm lại, rắc tiêu và hành lá."]}, {"n": "Tôm rim thịt", "g": "Món mặn", "r": "Trung", "ing": "tôm", "q": 70, "steps": ["Tôm cắt râu, rút chỉ đen. Thịt thái nhỏ, ướp ít nước mắm và tiêu.", "Rang thịt đến khi săn và ra mỡ.", "Cho tôm, nước mắm và đường vào rim lửa vừa 6 đến 8 phút đến khi tôm đỏ và săn.", "Rắc hành lá, tiêu. Không rim lâu vì tôm sẽ cứng."]}, {"n": "Mực xào cần tỏi", "g": "Món mặn", "r": "Trung", "ing": "mực", "q": 100, "steps": ["Mực làm sạch, thái khoanh, để thật ráo. Cần tây cắt khúc.", "Phi tỏi với lửa lớn, cho mực vào xào 1 đến 2 phút đến khi vừa săn, nêm vừa ăn.", "Cho cần tây vào đảo thêm 1 phút.", "Tắt bếp ngay, rắc tiêu. Xào lâu mực sẽ dai."]}, {"n": "Bò kho", "g": "Món mặn", "r": "Nam", "ing": "bò nạm", "q": 110, "steps": ["Bò cắt miếng khoảng 4 cm, ướp gia vị bò kho, sả, gừng và nước mắm 30 phút.", "Phi sả và tỏi, cho bò vào xào săn.", "Thêm nước ngập thịt, hầm lửa nhỏ 40 đến 50 phút.", "Cho cà rốt vào hầm thêm 15 phút, nêm lại và thêm rau thơm."]}, {"n": "Vịt kho gừng", "g": "Món mặn", "r": "Nam", "ing": "vịt", "q": 120, "steps": ["Vịt chặt miếng, chà gừng và muối, rửa sạch, để ráo.", "Ướp vịt với nước mắm, đường, gừng và hành tím 20 phút.", "Xào vịt đến khi săn, thêm ít nước và kho 25 đến 30 phút.", "Khi nước sánh, nêm lại, rắc tiêu và hành lá."]}, {"n": "Cá thu sốt cà chua", "g": "Món mặn", "r": "Bắc", "ing": "cá thu", "q": 110, "steps": ["Cá rửa sạch, thấm khô, ướp muối và tiêu.", "Chiên cá vàng hai mặt rồi gắp ra.", "Phi hành, nấu cà chua thành sốt, nêm chua ngọt mặn vừa ăn.", "Cho cá vào rim 6 đến 8 phút, thêm thì là và hành lá."]}, {"n": "Trứng chiên thịt bằm", "g": "Món mặn", "r": "Cả 3 miền", "ing": "trứng", "q": 1, "steps": ["Xào thịt bằm với hành đến khi chín và tơi, để nguội bớt.", "Đánh trứng với nước mắm, tiêu và hành lá, trộn thịt vào.", "Chiên lửa nhỏ, đậy nắp 4 phút rồi trở hoặc gập trứng, chiên đến khi chín hẳn.", "Cắt miếng vừa ăn."]}, {"n": "Chả trứng hấp", "g": "Món mặn", "r": "Nam", "ing": "trứng", "q": 1, "steps": ["Ngâm miến và mộc nhĩ, cắt nhỏ. Trộn thịt bằm, trứng, hành, nước mắm và tiêu.", "Cho hỗn hợp vào tô chịu nhiệt, dàn phẳng mặt.", "Hấp lửa vừa 25 phút. Xiên tăm vào giữa, tăm không dính trứng sống là đạt.", "Để nguội 5 phút, rắc tiêu và hành lá rồi cắt miếng."]}, {"n": "Đậu hũ sốt cà chua", "g": "Món chay", "r": "Bắc", "ing": "đậu hũ", "q": 90, "steps": ["Đậu hũ cắt miếng, chiên vàng các mặt.", "Phi hành, nấu cà chua mềm thành sốt, nêm nước tương, muối và đường.", "Cho đậu vào rim 5 phút để thấm sốt.", "Rắc hành lá hoặc ngò."]}, {"n": "Cà tím kho đậu hũ", "g": "Món chay", "r": "Nam", "ing": "cà tím", "q": 100, "steps": ["Cà tím cắt khúc, ngâm nước muối loãng rồi để ráo. Đậu hũ chiên sơ.", "Phi hành tỏi, cho cà tím vào xào đến khi mềm.", "Thêm đậu hũ, nước tương, đường và ít nước, kho 8 đến 10 phút.", "Nêm lại, rắc hành lá và tiêu."]}, {"n": "Nấm kho tiêu", "g": "Món chay", "r": "Nam", "ing": "nấm rơm", "q": 100, "steps": ["Nấm rơm cắt chân, ngâm nước muối loãng, rửa sạch và để ráo.", "Ướp nấm với nước tương, đường, tiêu và hành 10 phút.", "Kho lửa vừa 8 đến 10 phút đến khi nấm thấm và nước sánh.", "Thêm tiêu và hành lá."]}, {"n": "Rau củ kho chay", "g": "Món chay", "r": "Nam", "ing": "rau củ", "q": 150, "steps": ["Cà rốt và củ cải cắt miếng. Đậu hũ chiên sơ.", "Phi hành, xào rau củ, nêm nước tương và đường.", "Thêm nước, kho 12 đến 15 phút đến khi rau củ mềm vừa, cho đậu hũ vào kho cùng.", "Nêm lại, rắc tiêu và hành lá."]}, {"n": "Đậu hũ chiên sả ớt", "g": "Món chay", "r": "Trung", "ing": "đậu hũ", "q": 90, "steps": ["Đậu hũ cắt miếng, thấm khô và chiên vàng giòn.", "Phi sả, ớt và tỏi đến thơm, tránh để cháy.", "Cho đậu vào xóc với muối, đường hoặc ít nước tương trong 1 phút.", "Rắc hành lá, ăn nóng."]}, {"n": "Canh chua chay", "g": "Món chay", "r": "Nam", "ing": "đậu hũ", "q": 70, "steps": ["Cắt thơm, cà chua, đậu bắp và đậu hũ. Giá và rau thơm rửa sạch.", "Nấu nước me, cho thơm và cà chua vào.", "Cho đậu bắp và đậu hũ, nấu 4 đến 5 phút, nêm chua ngọt mặn bằng muối hoặc nước tương.", "Cho giá và rau thơm, tắt bếp."]}, {"n": "Miến xào chay", "g": "Món chay", "r": "Bắc", "ing": "miến", "q": 60, "steps": ["Ngâm miến trong nước ấm 10 phút, cắt ngắn. Nấm, cà rốt và cải thái sợi.", "Phi hành tỏi, xào nấm, cà rốt và cải.", "Cho miến, nước tương, đường và ít nước, đảo 3 đến 4 phút.", "Rắc hành lá và tiêu. Không xào lâu vì miến dễ nát."]}, {"n": "Cải thìa sốt nấm", "g": "Món chay", "r": "Cả 3 miền", "ing": "cải thìa", "q": 120, "steps": ["Cải thìa rửa sạch, chần 1 phút trong nước sôi có muối, xếp ra đĩa.", "Xào nấm hương với tỏi, nêm nước tương và đường.", "Thêm ít nước và bột bắp pha loãng, khuấy đến khi sốt sánh.", "Rưới sốt lên cải, rắc tiêu."]}, {"n": "Khổ qua xào trứng", "g": "Món chay", "r": "Nam", "ing": "khổ qua", "q": 100, "steps": ["Khổ qua bỏ ruột, thái mỏng, ngâm nước muối 10 phút rồi rửa sạch, để ráo.", "Xào khổ qua lửa lớn 3 phút.", "Cho trứng đã đánh và nêm vào, đảo đến khi trứng vừa chín.", "Rắc tiêu và hành lá."]}, {"n": "Bí đỏ kho đậu phộng", "g": "Món chay", "r": "Trung", "ing": "bí đỏ", "q": 130, "steps": ["Bí đỏ cắt miếng. Đậu phộng ngâm nước hoặc rang sơ.", "Phi hành, cho bí, đậu phộng, nước tương, đường và ít nước vào nồi.", "Kho lửa nhỏ 12 đến 15 phút đến khi bí mềm nhưng không nát.", "Nêm lại, rắc hành lá và tiêu."]}, {"n": "Canh chua cá", "g": "Món canh", "r": "Nam", "ing": "cá basa", "q": 100, "steps": ["Cá rửa sạch, ướp ít muối. Thơm, cà chua, đậu bắp, giá và rau thơm sơ chế sẵn.", "Nấu nước me sôi, cho cá vào 6 đến 8 phút, vớt bọt và không đảo mạnh.", "Cho thơm, cà chua và đậu bắp, nấu thêm 3 phút, nêm chua ngọt mặn.", "Cho giá và rau thơm, tắt bếp."]}, {"n": "Canh khổ qua nhồi thịt", "g": "Món canh", "r": "Nam", "ing": "khổ qua", "q": 90, "steps": ["Khổ qua cắt khúc, bỏ ruột. Trộn thịt bằm với hành, tiêu và nước mắm rồi nhồi chặt.", "Đun nước sôi, cho khổ qua vào nấu lửa nhỏ 20 đến 25 phút, vớt bọt.", "Nêm vừa ăn, kiểm tra thịt đã chín hẳn.", "Rắc hành lá và ngò."]}, {"n": "Canh bí đỏ thịt bằm", "g": "Món canh", "r": "Cả 3 miền", "ing": "bí đỏ", "q": 120, "steps": ["Bí đỏ cắt miếng. Thịt bằm ướp hành, tiêu rồi vo viên.", "Nấu nước, cho bí vào 8 phút.", "Cho thịt viên vào nấu 5 đến 7 phút đến khi chín, vớt bọt và nêm.", "Rắc hành lá và ngò."]}, {"n": "Canh rau ngót thịt bằm", "g": "Món canh", "r": "Bắc", "ing": "rau ngót", "q": 80, "steps": ["Rau ngót tuốt lá, rửa sạch, vò nhẹ. Thịt bằm ướp hành và tiêu.", "Nấu nước, cho thịt vào khuấy tơi, sôi thì vớt bọt.", "Cho rau ngót, nấu sôi lại 2 đến 3 phút và nêm.", "Tắt bếp ngay để rau giữ màu xanh."]}, {"n": "Canh cua rau đay mồng tơi", "g": "Món canh", "r": "Bắc", "ing": "cua đồng", "q": 80, "steps": ["Cua giã, lọc lấy nước, nêm ít muối. Mồng tơi, rau đay rửa sạch, mướp thái miếng.", "Đun nước cua lửa vừa, khuấy nhẹ đến khi riêu nổi, hạ lửa và vớt riêu ra.", "Cho mồng tơi, rau đay và mướp vào, nấu sôi 2 đến 3 phút, nêm vừa ăn.", "Cho riêu trở lại nồi, tắt bếp."]}, {"n": "Canh sườn nấu sấu", "g": "Món canh", "r": "Bắc", "ing": "sườn heo", "q": 90, "steps": ["Sườn chần, rửa sạch, hầm 25 phút và vớt bọt.", "Cho sấu và cà chua vào nấu 5 phút.", "Dầm sấu từ từ đến độ chua vừa ý, nêm lại.", "Rắc hành lá và ngò."]}, {"n": "Canh gà lá giang", "g": "Món canh", "r": "Nam", "ing": "gà", "q": 110, "steps": ["Gà chặt miếng, ướp ít muối. Sả đập dập.", "Nấu gà với sả 18 đến 20 phút, vớt bọt.", "Cho lá giang vò nhẹ vào, nêm chua mặn và cay tùy khẩu vị.", "Tắt bếp khi lá vừa tái."]}, {"n": "Canh hến nấu bầu", "g": "Món canh", "r": "Trung", "ing": "hến", "q": 80, "steps": ["Hến luộc, đãi thịt, giữ phần nước trong đã lắng. Bầu thái sợi.", "Đun nước hến, cho bầu vào nấu 3 phút.", "Cho thịt hến, nấu sôi lại 1 đến 2 phút và nêm.", "Rắc rau răm và tiêu."]}, {"n": "Canh cải xanh nấu gừng", "g": "Món canh", "r": "Bắc", "ing": "cải xanh", "q": 100, "steps": ["Cải xanh rửa sạch, cắt khúc. Gừng thái sợi.", "Đun nước với gừng, nêm vừa ăn.", "Cho cải vào, nấu sôi 2 đến 3 phút.", "Tắt bếp ngay để cải giữ màu xanh."]}, {"n": "Canh khoai mỡ tôm", "g": "Món canh", "r": "Nam", "ing": "khoai mỡ", "q": 120, "steps": ["Khoai mỡ gọt vỏ, cắt miếng. Tôm bóc vỏ, rút chỉ, ướp ít muối và tiêu.", "Nấu khoai 10 đến 12 phút đến khi mềm, tán nhẹ một phần để canh sánh.", "Cho tôm vào nấu 3 phút đến khi đỏ và chín, nêm vừa ăn.", "Rắc ngò om và tiêu."]}, {"n": "Canh mướp nấu tôm", "g": "Món canh", "r": "Nam", "ing": "mướp", "q": 120, "steps": ["Mướp gọt vỏ, cắt miếng. Tôm bóc vỏ, rút chỉ, ướp ít muối.", "Nấu nước, cho tôm vào 2 phút.", "Cho mướp, nấu sôi 2 đến 3 phút và nêm.", "Rắc hành lá."]}, {"n": "Canh đậu hũ hẹ", "g": "Món canh", "r": "Bắc", "ing": "đậu hũ", "q": 80, "steps": ["Đậu hũ cắt miếng, hẹ cắt khúc, cà chua cắt múi.", "Nấu nước dùng, cho cà chua và đậu hũ vào 4 phút.", "Cho hẹ, nấu sôi lại 1 phút và nêm.", "Rắc tiêu."]}, {"n": "Rau muống xào tỏi", "g": "Món rau xào", "r": "Bắc", "ing": "rau muống", "q": 130, "steps": ["Rau muống nhặt, rửa sạch, chần 30 giây rồi để ráo.", "Phi tỏi, xào rau lửa lớn 2 phút, nêm vừa ăn.", "Tắt bếp, thêm tỏi phi lên trên."]}, {"n": "Bắp cải xào cà chua", "g": "Món rau xào", "r": "Bắc", "ing": "bắp cải", "q": 140, "steps": ["Bắp cải thái sợi, rửa sạch, để ráo. Cà chua cắt múi.", "Xào cà chua đến khi mềm.", "Cho bắp cải, xào lửa lớn 4 phút và nêm.", "Rắc hành lá."]}, {"n": "Đậu que xào tỏi", "g": "Món rau xào", "r": "Cả 3 miền", "ing": "đậu que", "q": 120, "steps": ["Đậu que tước xơ, cắt khúc, chần 2 phút.", "Phi tỏi, xào đậu 3 phút, nêm vừa ăn.", "Tắt bếp khi đậu còn xanh và giòn."]}, {"n": "Bông cải xào thịt bò", "g": "Món rau xào", "r": "Cả 3 miền", "ing": "bông cải", "q": 120, "steps": ["Bông cải cắt miếng, chần 1 đến 2 phút. Thịt bò thái mỏng, ướp tỏi, nước tương và ít dầu.", "Xào bò lửa lớn đến khi vừa chín, gắp ra.", "Xào bông cải với tỏi 2 phút, cho bò trở lại đảo 1 phút và nêm."]}, {"n": "Cải ngọt xào nấm", "g": "Món rau xào", "r": "Nam", "ing": "cải ngọt", "q": 130, "steps": ["Cải ngọt rửa sạch, cắt khúc. Nấm thái miếng.", "Xào nấm với tỏi 2 phút.", "Cho cải, xào lửa lớn 3 phút và nêm."]}, {"n": "Mướp xào lòng gà", "g": "Món rau xào", "r": "Bắc", "ing": "mướp", "q": 120, "steps": ["Lòng gà làm sạch với muối và gừng, rửa kỹ, thái miếng. Mướp gọt vỏ, cắt miếng.", "Xào lòng gà lửa lớn 5 đến 7 phút đến khi chín hẳn, nêm vừa ăn.", "Cho mướp vào xào 3 phút.", "Rắc hành lá và tiêu."]}, {"n": "Giá hẹ xào đậu hũ", "g": "Món rau xào", "r": "Nam", "ing": "giá", "q": 100, "steps": ["Đậu hũ chiên vàng, cắt miếng. Giá và hẹ rửa sạch, để ráo.", "Phi hành tỏi, cho đậu hũ vào đảo đều.", "Cho giá và hẹ, xào lửa lớn 1 đến 2 phút, nêm và tắt bếp."]}, {"n": "Su su xào trứng", "g": "Món rau xào", "r": "Bắc", "ing": "su su", "q": 130, "steps": ["Su su gọt vỏ, thái sợi. Trứng đánh với ít nước mắm và tiêu.", "Xào su su với tỏi 4 phút đến khi mềm vừa.", "Gạt su su sang một bên, cho trứng vào đảo tơi rồi trộn đều.", "Rắc hành lá và tiêu."]}, {"n": "Bí xanh xào tỏi", "g": "Món rau xào", "r": "Cả 3 miền", "ing": "bí xanh", "q": 140, "steps": ["Bí xanh gọt vỏ, bỏ ruột, thái miếng.", "Phi tỏi, xào bí lửa lớn 4 phút.", "Nêm vừa ăn, rắc hành lá. Không nấu đến nhũn."]}, {"n": "Rau lang xào tỏi", "g": "Món rau xào", "r": "Trung", "ing": "rau lang", "q": 130, "steps": ["Rau lang nhặt, rửa sạch, chần 1 phút rồi để ráo.", "Phi tỏi, xào rau lửa lớn 2 phút, nêm vừa ăn.", "Tắt bếp khi rau vừa mềm, thêm tỏi phi nếu thích."]}, {"n": "Khổ qua xào thịt bò", "g": "Món rau xào", "r": "Nam", "ing": "khổ qua", "q": 100, "steps": ["Khổ qua thái mỏng, ngâm nước muối rồi rửa sạch. Thịt bò thái mỏng, ướp tỏi và nước tương.", "Xào bò lửa lớn đến khi vừa chín, gắp ra.", "Xào khổ qua 3 phút, cho bò trở lại đảo 1 phút và nêm."]}, {"n": "Cà tím xào lá lốt", "g": "Món rau xào", "r": "Bắc", "ing": "cà tím", "q": 130, "steps": ["Cà tím thái miếng, ngâm nước muối loãng rồi để ráo.", "Xào cà tím với tỏi lửa vừa 5 đến 6 phút đến khi mềm.", "Nêm vừa ăn, cho lá lốt và hành vào đảo đều rồi tắt bếp."]}];
+/* ===== MỞ RỘNG NGÂN HÀNG MÓN ĂN 3 MIỀN + CÁ KHO =====
+   Giữ nguyên 49 món cũ. Món mới: 1.440 món theo cơ cấu
+   50% rau củ quả nấm, 20% canh/súp, 15% cá tôm cua hải sản,
+   10% thịt trứng đậu phụ, 5% món nhẹ. Trong hải sản có 180 món cá kho. */
+const OLD_COUNT=D.length;
+const BANK={veg:'Rau củ quả nấm',soup:'Canh, súp và món nước',sea:'Cá, tôm, cua và hải sản',meat:'Thịt, trứng và đậu phụ',light:'Món nhẹ và món phụ'};
+const FLAVOR={Bắc:'Vị Bắc: mặn dịu, ít ngọt, thơm riềng, gừng, tương hoặc mẻ, nước kho cạn sánh.',Trung:'Vị Trung: đậm đà, cay ớt, thơm nghệ, mặn rõ và ít ngọt.',Nam:'Vị Nam: mặn ngọt hài hòa, nước màu, nước dừa hoặc khóm, tiêu thơm, nước kho sánh.', 'Cả 3 miền':'Vị gia đình cả 3 miền, nêm vừa ăn theo khẩu vị nhà mình.'};
+const PAIR={veg:'Ăn kèm món mặn kho hoặc canh chua.',soup:'Ăn kèm món kho mặn và rau luộc.',sea:'Ăn kèm cơm trắng, rau luộc và canh chua hoặc canh rau.',meat:'Ăn kèm canh rau và rau xào tỏi.',light:'Ăn kèm món kho mặn và canh nóng.'};
+const NUTRI={veg:'Giàu chất xơ, vitamin và khoáng chất, năng lượng vừa phải.',soup:'Nhiều nước và rau củ, giúp bữa ăn nhẹ và dễ tiêu.',sea:'Giàu đạm chất lượng cao, canxi và chất béo tốt từ cá.',meat:'Giàu đạm, sắt và vitamin nhóm B, nên ăn kèm nhiều rau.',light:'Món phụ kích thích vị giác, bổ sung chất xơ và vị chua thanh.'};
+function normName(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function baseMeta(x){
+  x.prov=x.prov||(x.r==='Cả 3 miền'?'Phổ biến cả 3 miền':'Nhiều tỉnh miền '+x.r);
+  x.season=x.season||'Quanh năm';x.time=x.time||'Chuẩn bị 15 phút · Nấu 25 phút';
+  x.diff=x.diff||'Dễ';x.nutri=x.nutri||NUTRI[x.cat];x.pair=x.pair||PAIR[x.cat];
+  x.flavor=x.flavor||FLAVOR[x.r];x.veg=!!x.veg;x.isKho=!!x.isKho;x.fish=x.fish||'';
+  x.method=x.method||'Kho';x.extra=x.extra||'hành, tỏi, gia vị cơ bản';
+  return x;
+}
+/* Bổ sung phân loại cho món cũ, không sửa tên, nguyên liệu hay công thức cũ */
+D.forEach(x=>{
+  x.cat=x.g==='Món canh'?'soup':x.g==='Món rau xào'?'veg':(/^(cá|tôm|mực|cua)/.test(x.ing)?'sea':'meat');
+  if(x.g==='Món chay')x.cat=/^Canh/.test(x.n)?'soup':'veg';
+  const m=x.n.match(/(kho|xào|canh|chiên|hấp|rim|sốt|luộc|trộn|rang|nướng)/i);
+  x.method=m?cap(m[1].toLowerCase()):'Kho';
+  x.fish=x.ing.startsWith('cá ')?x.ing:'';
+  x.isKho=!!x.fish&&/kho/i.test(x.n);
+  x.veg=x.g==='Món chay'||x.g==='Món rau xào';
+  baseMeta(x);
+});
+const NEW=[],seenDish=new Set(D.map(x=>normName(x.n)+'|'+x.r));
+function addDish(x){
+  const key=normName(x.n)+'|'+x.r;
+  if(seenDish.has(key))return false;
+  seenDish.add(key);NEW.push(baseMeta(x));return true;
+}
+function fillTo(candidates,target){
+  let added=0;
+  for(const x of candidates){if(added>=target)break;if(addDish(x))added++}
+  return added;
+}
+/* ---------- CÁ KHO 3 MIỀN ---------- */
+const KHO_M={
+ rieng:['Kho riềng','riềng thái lát, gừng, hành khô','Lót riềng dưới đáy nồi, xếp cá lên trên, thêm nước sôi xâm xấp và kho lửa nhỏ đến khi nước sánh, cá thơm mùi riềng.',55],
+ tuong:['Kho tương','tương bần, gừng, hành khô','Cho tương đã pha loãng vào xâm xấp cá, kho lửa nhỏ, thỉnh thoảng rưới nước tương lên mặt cá.',45],
+ dua:['Kho dưa chua','dưa cải chua, cà chua, hành lá','Xếp dưa chua xen kẽ cá, thêm nước dưa pha loãng, kho đến khi dưa mềm và cá thấm vị chua mặn.',40],
+ chuoi:['Kho chuối xanh','chuối xanh, nghệ, lá lốt','Chuối xanh ngâm nước muối rồi xếp cùng cá, kho lửa nhỏ đến khi chuối dẻo và nước kho sánh.',45],
+ nghe:['Kho nghệ','nghệ tươi giã, hành tím, ớt','Ướp cá với nghệ cho vàng đều, kho lửa nhỏ đến khi nước kho vàng sánh và hết mùi tanh.',40],
+ tieu:['Kho tiêu','tiêu xay, hành tím, nước màu','Kho cá với nước màu và tiêu, để lửa nhỏ cho nước cạn dần, rắc thêm tiêu khi tắt bếp.',40],
+ me:['Kho mẻ','mẻ chua, nghệ, hành lá, thì là','Pha mẻ với nước, lọc bỏ xác, cho vào kho cùng cá đến khi vị chua thanh thấm đều.',35],
+ tram:['Kho trám','trám xanh, gừng, hành khô','Trám đập dập xếp cùng cá, kho lửa nhỏ đến khi trám bùi và nước kho có vị chua nhẹ.',50],
+ cachua:['Kho cà chua','cà chua chín, hành tím, ớt','Xào cà chua thành sốt, cho cá vào kho lửa nhỏ đến khi sốt sánh đỏ và cá thấm vị.',35],
+ thom:['Kho thơm','thơm (dứa), cà chua, hành lá','Xào thơm cho ra nước chua ngọt, xếp cá vào kho đến khi thơm mềm và nước kho sánh.',35],
+ manngot:['Kho mặn ngọt','nước mắm, đường, ớt, hành tím','Kho cá với nước mắm và đường thắng nhẹ, để lửa nhỏ đến khi mặn ngọt cân bằng và nước keo lại.',40],
+ mang:['Kho măng','măng tươi luộc kỹ, ớt, hành tím','Xếp măng xen kẽ cá, kho lửa nhỏ đến khi măng thấm nước cá và còn độ giòn.',45],
+ otxanh:['Kho ớt xanh','ớt xanh, hành tím, tỏi','Giã ớt xanh với tỏi, ướp cá rồi kho lửa nhỏ cho vị cay thơm thấm vào thịt cá.',35],
+ khe:['Kho khế','khế chua, hành tím, ớt','Xếp khế thái lát cùng cá, kho đến khi khế mềm và vị chua thanh ngấm vào cá.',35],
+ to:['Kho tộ','nước màu, tiêu, hành lá, ớt','Kho cá trong tộ đất lửa nhỏ, trở nhẹ một lần, để nước kho keo sánh bám quanh cá.',40],
+ nuocdua:['Kho nước dừa','nước dừa tươi, nước màu, tiêu','Cho nước dừa xâm xấp cá, kho lửa nhỏ đến khi nước dừa cạn sánh và cá béo thơm.',45],
+ rauram:['Kho rau răm','rau răm, tiêu, hành tím','Kho cá gần cạn thì cho rau răm vào, đảo nhẹ và tắt bếp để giữ mùi thơm.',30],
+ mia:['Kho mía','mía lau chẻ khúc, nước dừa, hành tím','Lót mía dưới đáy nồi, xếp cá lên, kho rệu lửa nhỏ nhiều giờ cho xương mềm và vị ngọt dịu.',120],
+ gung:['Kho gừng','gừng thái sợi, hành tím, tiêu','Ướp cá với gừng, kho lửa nhỏ đến khi nước sánh và vị cay ấm của gừng thấm đều.',35],
+ tieuxanh:['Kho tiêu xanh','tiêu xanh nguyên chùm, hành tím, nước màu','Đập dập nhẹ tiêu xanh, kho cùng cá lửa nhỏ đến khi nước keo và thơm nồng.',40],
+ tuonghot:['Kho tương hột','tương hột, gừng, hành lá','Dầm nhẹ tương hột, cho vào kho cùng cá, nêm lại vì tương đã mặn sẵn.',35],
+ meNam:['Kho me','nước cốt me, đường, ớt, rau răm','Pha nước me chua ngọt, kho cá lửa nhỏ đến khi nước sánh và vị chua dịu.',35],
+ saot:['Kho sả ớt','sả băm, ớt, tỏi, hành tím','Phi sả ớt thơm, cho cá vào kho lửa nhỏ đến khi nước cạn và sả bám quanh cá.',35],
+ man:['Kho mặn','nước mắm ngon, ớt, hành tím','Kho cá với nước mắm và ít nước, để lửa nhỏ cho cá săn và đậm vị.',35]
+};
+const FISH={
+ Bắc:[['trắm','lớn',120],['chép','lớn',120],['rô đồng','nhỏ',120],['trê','vừa',120],['bống','nhỏ',110],['diếc','nhỏ',110],['mè','lớn',120],['quả','lớn',120],['chạch','nhỏ',110],['trôi','lớn',120]],
+ Trung:[['nục','vừa',120],['ngừ','lớn',120],['thu','lớn',110],['cơm','nhỏ',100],['dìa','vừa',120],['lóc','lớn',120],['bống','nhỏ',110],['hố','vừa',110],['phèn','nhỏ',110],['bạc má','vừa',120],['chim','vừa',120],['đối','vừa',110]],
+ Nam:[['lóc','lớn',120],['hú','lớn',120],['basa','lớn',120],['kèo','nhỏ',110],['rô','vừa',120],['bống','nhỏ',110],['linh','nhỏ',110],['trê','vừa',120],['diêu hồng','lớn',120],['tra','lớn',120],['sặc','nhỏ',100],['chốt','nhỏ',100],['lòng tong','nhỏ',100],['he','vừa',110],['mè vinh','vừa',110],['tai tượng','lớn',120]]
+};
+const KHO_REGION_METHODS={
+ Bắc:['rieng','tuong','dua','chuoi','nghe','tieu','me','tram'],
+ Trung:['cachua','thom','nghe','mang','manngot','tieu','otxanh','khe'],
+ Nam:['to','nuocdua','thom','tuonghot','rauram','mia','gung','tieuxanh','meNam','saot']
+};
+const REGION_SEASONING={Bắc:'2 thìa nước mắm, 1 thìa đường, 1/2 thìa muối, tiêu',Trung:'2,5 thìa nước mắm, 1/2 thìa đường, ớt cay, tiêu',Nam:'2 thìa nước mắm, 1,5 thìa đường, nước màu, tiêu'};
+function khoDish(name,region,fishName,size,q,methodKey,prov,season,note){
+  const m=KHO_M[methodKey];
+  const prep=size==='lớn'?'Cá làm sạch, cắt khúc dày 3 đến 4 cm, rửa nước muối loãng rồi để ráo.':size==='nhỏ'?'Cá làm sạch ruột, để nguyên con, rửa nước muối loãng, để ráo và chiên sơ nếu cá quá mềm.':'Cá làm sạch, cắt khúc vừa ăn, rửa nước muối loãng rồi để ráo.';
+  return {n:name,g:'Món mặn',r:region,cat:'sea',ing:'cá '+fishName,q:q,fish:'cá '+fishName,isKho:true,
+    method:m[0],extra:m[1],prov:prov,season:season,
+    time:'Chuẩn bị 15 phút · Nấu '+m[3]+' phút',diff:m[3]>=90?'Khó':'Trung bình',
+    steps:[prep,'Ướp cá 20 phút với '+m[1]+', '+REGION_SEASONING[region]+'.',m[2],(note?note+' ':'')+'Nêm lại vừa ăn, rắc hành lá hoặc tiêu, ăn nóng với cơm trắng.']};
+}
+const NAMED_KHO=[
+ ['Cá kho riềng','Bắc','trắm','lớn',120,'rieng','','Quanh năm',''],
+ ['Cá kho làng Vũ Đại','Bắc','trắm đen','lớn',130,'rieng','Làng Đại Hoàng (Vũ Đại), Hà Nam cũ','Đông','Bản gia đình rút gọn: kho niêu đất lửa nhỏ nhiều giờ, lót riềng gừng, thêm nước cốt cua đồng nếu có.'],
+ ['Cá trắm kho chuối xanh','Bắc','trắm','lớn',120,'chuoi','','Quanh năm',''],
+ ['Cá kho dưa chua','Bắc','chép','lớn',120,'dua','','Đông',''],
+ ['Cá kho tương','Bắc','diếc','nhỏ',110,'tuong','','Quanh năm',''],
+ ['Cá rô kho tộ kiểu Bắc','Bắc','rô đồng','nhỏ',120,'to','','Quanh năm','Kiểu Bắc nêm mặn dịu, ít ngọt hơn kho tộ miền Nam.'],
+ ['Cá trê kho nghệ','Bắc','trê','vừa',120,'nghe','','Quanh năm',''],
+ ['Cá bống kho tiêu','Bắc','bống','nhỏ',110,'tieu','','Quanh năm',''],
+ ['Cá nục kho cà chua','Trung','nục','vừa',120,'cachua','Ven biển miền Trung','Hè',''],
+ ['Cá ngừ kho thơm','Trung','ngừ','lớn',120,'thom','Ven biển miền Trung','Hè',''],
+ ['Cá bống kho tiêu kiểu miền Trung','Trung','bống','nhỏ',110,'tieu','','Quanh năm','Kho khô, nhiều tiêu và ớt, mặn ngọt cay nồng.'],
+ ['Cá thu kho mặn ngọt','Trung','thu','lớn',110,'manngot','Ven biển miền Trung','Quanh năm',''],
+ ['Cá cơm kho nghệ','Trung','cơm','nhỏ',100,'nghe','Ven biển miền Trung','Quanh năm',''],
+ ['Cá dìa kho','Trung','dìa','vừa',120,'man','Huế, Đà Nẵng và ven biển miền Trung','Quanh năm',''],
+ ['Cá lóc kho nghệ','Trung','lóc','lớn',120,'nghe','','Quanh năm',''],
+ ['Cá kho măng','Trung','nục','vừa',120,'mang','','Quanh năm',''],
+ ['Cá lóc kho tộ','Nam','lóc','lớn',120,'to','','Quanh năm',''],
+ ['Cá hú kho tộ','Nam','hú','lớn',120,'to','Đồng bằng sông Cửu Long','Quanh năm',''],
+ ['Cá basa kho tiêu','Nam','basa','lớn',120,'tieu','Đồng bằng sông Cửu Long','Quanh năm',''],
+ ['Cá kèo kho rau răm','Nam','kèo','nhỏ',110,'rauram','Đồng bằng sông Cửu Long','Quanh năm',''],
+ ['Cá rô kho tộ','Nam','rô','vừa',120,'to','','Quanh năm',''],
+ ['Cá bống kho tiêu','Nam','bống','nhỏ',110,'tieu','','Quanh năm','Kiểu Nam có nước màu và vị ngọt nhẹ.'],
+ ['Cá linh kho mía','Nam','linh','nhỏ',110,'mia','An Giang, Đồng Tháp','Thu','Món mùa nước nổi, kho rệu với mía cho xương mềm.'],
+ ['Cá trê kho gừng','Nam','trê','vừa',120,'gung','','Quanh năm',''],
+ ['Cá kho nước dừa','Nam','lóc','lớn',120,'nuocdua','Đồng bằng sông Cửu Long','Quanh năm',''],
+ ['Cá kho khóm (dứa)','Nam','hú','lớn',120,'thom','Đồng bằng sông Cửu Long','Quanh năm',''],
+ ['Cá kho tiêu xanh','Nam','lóc','lớn',120,'tieuxanh','','Quanh năm',''],
+ ['Cá kho tương hột','Nam','rô','vừa',120,'tuonghot','','Quanh năm','']
+];
+let khoAdded=0;
+NAMED_KHO.forEach(a=>{if(addDish(khoDish(a[0],a[1],a[2],a[3],a[4],a[5],a[6]||undefined,a[7],a[8])))khoAdded++});
+const KHO_TARGET={Bắc:52,Trung:60,Nam:68};
+Object.keys(KHO_TARGET).forEach(region=>{
+  const already=NEW.filter(x=>x.isKho&&x.r===region).length;
+  const fishes=FISH[region],methods=KHO_REGION_METHODS[region],cand=[];
+  for(let k=0;k<methods.length;k++)fishes.forEach((f,i)=>{
+    const mk=methods[(i+k)%methods.length];
+    cand.push(khoDish('Cá '+f[0]+' '+KHO_M[mk][0].toLowerCase(),region,f[0],f[1],f[2],mk,
+      f[0]==='linh'?'An Giang, Đồng Tháp':undefined,f[0]==='linh'?'Thu':'Quanh năm',''));
+  });
+  khoAdded+=fillTo(cand,KHO_TARGET[region]-already);
+});
+/* Hải sản khác ngoài cá kho: 36 món */
+const SEA_ITEMS=[['tôm sú','Nam'],['tôm đồng','Cả 3 miền'],['cua đồng','Bắc'],['cua biển','Nam'],['mực ống','Trung'],['mực lá','Trung'],['nghêu','Nam'],['sò huyết','Nam'],['hến','Trung'],['ốc bươu','Bắc'],['cá thu','Trung'],['cá diêu hồng','Nam']];
+const SEA_M=[['rim mặn ngọt','nước mắm, đường, tiêu','Rim lửa vừa đến khi nước keo và bám đều.',20],['rang muối','muối hạt, tỏi, ớt','Rang lửa lớn với muối tỏi đến khi thơm và săn mặt.',15],['hấp sả','sả, gừng, lá chanh','Hấp lửa lớn đến khi vừa chín tới, giữ vị ngọt tự nhiên.',15],['xào tỏi','tỏi, hành lá, tiêu','Xào lửa lớn nhanh tay với tỏi thơm.',12],['sốt me','nước cốt me, đường, tỏi','Áo đều sốt me chua ngọt, đun đến khi sánh.',18],['nướng muối ớt','muối, ớt, tỏi, dầu ăn','Nướng đến khi mặt ngoài xém thơm, thịt bên trong còn ẩm.',20]];
+const seaCand=[];
+for(let k=0;k<SEA_M.length;k++)SEA_ITEMS.forEach((it,i)=>{
+  const m=SEA_M[(i+k)%SEA_M.length];
+  seaCand.push({n:cap(it[0])+' '+m[0],g:'Món mặn',r:it[1],cat:'sea',ing:it[0],q:110,method:cap(m[0]),extra:m[1],
+    fish:it[0].startsWith('cá ')?it[0]:'',time:'Chuẩn bị 15 phút · Nấu '+m[3]+' phút',diff:'Trung bình',
+    steps:['Sơ chế sạch '+it[0]+', để ráo, ướp nhẹ muối tiêu 10 phút.','Chuẩn bị '+m[1]+'.',m[2],'Nêm lại vừa ăn, ăn nóng với cơm hoặc chấm muối tiêu chanh.']});
+});
+fillTo(seaCand,216-khoAdded);
+/* ---------- RAU CỦ QUẢ NẤM: 720 món ---------- */
+const VEG_M={
+ xaoToi:['xào tỏi','tỏi băm, dầu ăn','Phi tỏi thơm, cho rau vào xào lửa lớn nhanh tay đến khi vừa chín tới.',8,'Món rau xào'],
+ xaoNam:['xào nấm','nấm rơm hoặc nấm hương, tỏi','Xào nấm trước cho thơm rồi cho rau vào xào lửa lớn.',10,'Món rau xào'],
+ xaoDau:['xào đậu hũ','đậu hũ chiên, tỏi, hành lá','Xào rau gần chín thì cho đậu hũ vào đảo nhẹ cho thấm.',10,'Món rau xào'],
+ xaoGung:['xào gừng','gừng thái sợi, tỏi','Phi gừng tỏi thơm rồi xào lửa lớn đến khi rau còn xanh giòn.',8,'Món rau xào'],
+ xaoSa:['xào sả ớt','sả băm, ớt, tỏi','Phi sả ớt thơm, xào lửa lớn cho vị cay thơm bám đều.',10,'Món rau xào'],
+ luoc:['luộc','muối, gừng hoặc chanh','Luộc nước sôi có chút muối đến khi vừa chín, vớt ra để ráo, chấm chao, tương hoặc nước mắm tỏi ớt.',7,'Món rau xào'],
+ hap:['hấp','gừng, hành lá','Hấp lửa lớn đến khi vừa mềm, rưới chút dầu hành hoặc nước tương tỏi.',10,'Món rau xào'],
+ hapGung:['hấp gừng','gừng thái sợi, hành lá','Hấp cùng gừng đến khi thơm và vừa chín tới.',12,'Món rau xào'],
+ hapLa:['hấp lá chuối','lá chuối, gừng, sả','Gói lá chuối, hấp đến khi thơm mùi lá và chín mềm.',15,'Món chay'],
+ tron:['trộn dầu giấm','giấm hoặc chanh, đường, tỏi, ớt','Trộn đều với nước dầu giấm chua ngọt, để 5 phút cho thấm.',8,'Món rau xào'],
+ goi:['gỏi chua ngọt','chanh, đường, tỏi, ớt, đậu phộng rang','Trộn chua ngọt, rắc đậu phộng và rau thơm, ăn ngay khi còn giòn.',10,'Món rau xào'],
+ khoTieu:['kho tiêu chay','nước tương, tiêu, hành tím, nước màu','Kho lửa nhỏ với nước tương và tiêu đến khi thấm và nước sánh nhẹ.',20,'Món chay'],
+ omTuong:['om tương','tương bần hoặc tương hột, gừng','Om lửa nhỏ với tương pha loãng đến khi mềm và thấm vị.',20,'Món chay'],
+ sotCa:['sốt cà chua','cà chua chín, hành tím, tỏi','Xào cà chua thành sốt rồi cho rau vào đảo đến khi áo đều sốt.',12,'Món rau xào'],
+ nuong:['nướng','dầu ăn, muối, tiêu, tỏi','Nướng đến khi mặt ngoài xém thơm, bên trong mềm ngọt.',15,'Món rau xào'],
+ rim:['rim mặn ngọt','nước tương, đường, tiêu','Rim lửa nhỏ đến khi nước keo và vị mặn ngọt bám đều.',18,'Món chay'],
+ khoChao:['kho chao','chao, đường, ớt, hành tím','Kho lửa nhỏ với chao tán nhuyễn đến khi béo thơm và thấm vị.',20,'Món chay']
+};
+const VEG_POOL={
+ L:['xaoToi','xaoNam','xaoDau','xaoGung','luoc','hap','tron','goi','xaoChao','omTuong','khoTieu','sotCa'],
+ F:['xaoToi','xaoNam','xaoDau','khoTieu','omTuong','sotCa','hap','nuong','rim','goi','xaoSa','khoChao'],
+ R:['khoTieu','omTuong','hap','nuong','xaoToi','xaoNam','rim','sotCa','tron','khoChao','xaoSa','luoc'],
+ M:['xaoToi','khoTieu','hapGung','nuong','omTuong','sotCa','xaoSa','rim','tron','khoChao','xaoDau','hapLa']
+};
+VEG_M.xaoChao=['xào chao','chao, tỏi, ớt','Tán chao với chút nước, xào lửa lớn cho béo thơm bám đều rau.',8,'Món rau xào'];
+const VEG=[
+ ['rau muống','L','Cả 3 miền','Hè',130],['rau lang','L','Cả 3 miền','Quanh năm',130],['rau ngót','L','Bắc','Hè',100],
+ ['mồng tơi','L','Cả 3 miền','Hè',120],['rau dền đỏ','L','Cả 3 miền','Hè',120],['cải xanh','L','Bắc','Đông',130],
+ ['cải ngọt','L','Cả 3 miền','Quanh năm',130],['cải thìa','L','Cả 3 miền','Quanh năm',130],['cải bó xôi','L','Bắc','Đông',120],
+ ['tần ô','L','Cả 3 miền','Đông',110],['cải xoong','L','Bắc','Đông',110],['rau sam','L','Nam','Hè',110],
+ ['rau càng cua','L','Nam','Hè',100],['rau má','L','Cả 3 miền','Hè',100],['diếp cá','L','Cả 3 miền','Quanh năm',80],
+ ['lá lốt','L','Bắc','Quanh năm',60],['rau bí','L','Bắc','Hè',130],['ngọn su su','L','Bắc','Thu',130],
+ ['rau nhút','L','Nam','Hè',110,'Vĩnh Phúc và miền Tây'],['bông súng','L','Nam','Thu',120,'Đồng bằng sông Cửu Long'],
+ ['kèo nèo','L','Nam','Hè',110,'Đồng bằng sông Cửu Long'],['rau đắng đất','L','Nam','Thu',90,'Đồng bằng sông Cửu Long'],
+ ['bông điên điển','L','Nam','Thu',80,'An Giang, Đồng Tháp'],['hoa thiên lý','L','Bắc','Hè',90],
+ ['bí xanh','F','Cả 3 miền','Quanh năm',140],['bí đỏ','F','Cả 3 miền','Quanh năm',140],['bầu','F','Cả 3 miền','Hè',140],
+ ['mướp','F','Cả 3 miền','Hè',130],['khổ qua','F','Nam','Quanh năm',110],['cà tím','F','Cả 3 miền','Quanh năm',130],
+ ['cà chua','F','Cả 3 miền','Quanh năm',120],['đậu que','F','Cả 3 miền','Quanh năm',120],['đậu đũa','F','Nam','Hè',120],
+ ['đậu bắp','F','Nam','Quanh năm',110],['bông cải xanh','F','Cả 3 miền','Đông',130],['bông cải trắng','F','Cả 3 miền','Đông',130],
+ ['bắp cải','F','Bắc','Đông',140],['su su','F','Bắc','Quanh năm',130],['ớt chuông','F','Cả 3 miền','Quanh năm',100],
+ ['dưa leo','F','Cả 3 miền','Quanh năm',120],['hoa chuối','F','Cả 3 miền','Quanh năm',110],['chuối xanh','F','Bắc','Quanh năm',120],
+ ['mít non','F','Trung','Quanh năm',130],['đu đủ xanh','F','Cả 3 miền','Quanh năm',120],['măng tươi','F','Bắc','Hè',120],
+ ['bắp non','F','Cả 3 miền','Quanh năm',110],['cần tây','F','Cả 3 miền','Quanh năm',100],['hẹ','F','Cả 3 miền','Quanh năm',80],
+ ['su hào','R','Bắc','Đông',130],['cà rốt','R','Cả 3 miền','Quanh năm',120],['củ cải trắng','R','Bắc','Đông',130],
+ ['củ dền','R','Cả 3 miền','Quanh năm',120],['khoai tây','R','Cả 3 miền','Quanh năm',140],['khoai lang','R','Cả 3 miền','Quanh năm',140],
+ ['khoai môn','R','Cả 3 miền','Quanh năm',130],['khoai mỡ','R','Nam','Quanh năm',130],['sắn','R','Cả 3 miền','Quanh năm',140],
+ ['củ sen','R','Nam','Thu',120],['ngó sen','R','Nam','Thu',110],['hành tây','R','Cả 3 miền','Quanh năm',100],
+ ['nấm rơm','M','Nam','Quanh năm',110],['nấm hương','M','Bắc','Quanh năm',90],['nấm bào ngư','M','Cả 3 miền','Quanh năm',110],
+ ['nấm kim châm','M','Cả 3 miền','Quanh năm',90],['nấm đùi gà','M','Cả 3 miền','Quanh năm',110],['nấm mỡ','M','Cả 3 miền','Quanh năm',100],
+ ['nấm mèo','M','Cả 3 miền','Quanh năm',60],['nấm mối','M','Nam','Hè',100,'Đồng bằng sông Cửu Long'],
+ ['nấm tràm','M','Trung','Thu',100,'Phú Quốc, Bình Thuận và miền Trung'],['nấm sò','M','Bắc','Quanh năm',110],
+ ['nấm hải sản','M','Cả 3 miền','Quanh năm',100],['rong biển','M','Trung','Quanh năm',40,'Ven biển miền Trung']
+];
+const vegCand=[];
+for(let k=0;k<12;k++)VEG.forEach((v,i)=>{
+  const pool=VEG_POOL[v[1]],mk=pool[(i+k)%pool.length],m=VEG_M[mk];
+  if(v[0].startsWith('nấm')&&mk==='xaoNam')return;
+  if(v[0]==='cà chua'&&mk==='sotCa')return;
+  vegCand.push({n:cap(v[0])+' '+m[0],g:m[4],r:v[2],cat:'veg',ing:v[0],q:v[4],method:cap(m[0]),extra:m[1],
+    prov:v[5],season:v[3],veg:true,time:'Chuẩn bị 10 phút · Nấu '+m[3]+' phút',diff:'Dễ',
+    steps:['Nhặt rửa sạch '+v[0]+', cắt khúc hoặc thái miếng vừa ăn, để ráo.','Chuẩn bị '+m[1]+'.',m[2],'Nêm muối, nước tương hoặc nước mắm chay vừa ăn, dùng nóng.']});
+});
+fillTo(vegCand,720);
+/* ---------- CANH, SÚP: 288 món ---------- */
+const SOUP_BASE=VEG.filter((v,i)=>i%2===0).slice(0,36);
+const SOUP_PRO=[['tôm',60],['thịt bằm',60],['đậu hũ',80],['trứng',1],['cua đồng',70],['hến',70],['cá basa',90],['gà',90]];
+const soupCand=[];
+for(let k=0;k<SOUP_PRO.length;k++){
+  SOUP_BASE.forEach((v,i)=>{
+    const p=SOUP_PRO[(i+k)%SOUP_PRO.length];
+    soupCand.push({n:'Canh '+v[0]+(p[0]==='thịt bằm'?' thịt bằm':' nấu '+p[0]),g:'Món canh',r:v[2],cat:'soup',ing:v[0],q:v[4],
+      method:'Nấu canh',extra:p[0]+', hành lá, gia vị',prov:v[5],season:v[3],veg:p[0]==='đậu hũ',
+      time:'Chuẩn bị 12 phút · Nấu 15 phút',diff:'Dễ',
+      steps:['Sơ chế '+v[0]+' và '+p[0]+', để riêng.','Phi hành thơm, xào sơ '+p[0]+' với chút nước mắm hoặc muối cho thấm.','Thêm khoảng 1,2 lít nước, sôi thì cho '+v[0]+' vào, nấu đến khi vừa chín tới.','Nêm vừa ăn, rắc hành lá, ăn nóng.']});
+  });
+  if(k<6){
+    const supBase=[['bắp','Nam'],['nấm','Cả 3 miền'],['bí đỏ','Cả 3 miền'],['khoai tây','Cả 3 miền'],['cà rốt','Cả 3 miền'],['bông cải','Cả 3 miền'],['đậu Hà Lan','Bắc'],['cà chua','Cả 3 miền'],['khoai môn','Nam'],['bí xanh','Cả 3 miền'],['rau củ','Cả 3 miền'],['măng tây','Cả 3 miền']];
+    const supPro=['gà','tôm','nấm','trứng','đậu hũ','thịt bằm'];
+    supBase.forEach((b,i)=>{
+      const p=supPro[(i+k)%supPro.length];
+      soupCand.push({n:'Súp '+b[0]+' '+p,g:'Món canh',r:b[1],cat:'soup',ing:b[0],q:110,method:'Nấu súp',
+        extra:p+', hành lá, tiêu, bột năng',veg:p==='đậu hũ'||p==='nấm',time:'Chuẩn bị 12 phút · Nấu 20 phút',diff:'Dễ',
+        steps:['Sơ chế '+b[0]+' và '+p+', cắt hạt lựu hoặc thái nhỏ.','Nấu nước dùng, cho '+b[0]+' vào nấu mềm, thêm '+p+' nấu chín.','Hòa bột năng với nước, cho từ từ vào khuấy đến khi súp sánh nhẹ.','Nêm vừa ăn, rắc tiêu và hành lá.']});
+    });
+  }
+}
+fillTo(soupCand,288);
+/* ---------- THỊT, TRỨNG, ĐẬU PHỤ: 144 món ---------- */
+const MEAT_ITEMS=[['thịt ba chỉ','thit','Nam',90],['thịt nạc vai','thit','Bắc',100],['sườn heo','thit','Cả 3 miền',110],['thịt bò','thit','Cả 3 miền',100],['bắp bò','thit','Bắc',110],['gà ta','thit','Cả 3 miền',120],['ức gà','thit','Cả 3 miền',110],['vịt','thit','Nam',120],['thịt heo bằm','thit','Cả 3 miền',90],['thịt bò bằm','thit','Cả 3 miền',90],['giò heo','thit','Nam',120],['tai heo','thit','Bắc',90],['lòng gà','thit','Bắc',90],['gan heo','thit','Cả 3 miền',90],['thịt dê','thit','Trung',110],['sườn bò','thit','Trung',120],['cánh gà','thit','Cả 3 miền',120],['đùi gà','thit','Cả 3 miền',120],['trứng gà','trung','Cả 3 miền',1],['trứng vịt','trung','Nam',1],['trứng cút','trung','Cả 3 miền',4],['đậu hũ trắng','dau','Cả 3 miền',90],['đậu hũ chiên','dau','Cả 3 miền',90],['đậu phụ non','dau','Bắc',90]];
+const MEAT_M={
+ thit:[['kho tiêu','tiêu, nước màu, hành tím','Kho lửa nhỏ đến khi nước keo sánh.',35],['kho gừng','gừng, hành tím, tiêu','Kho lửa nhỏ cho vị gừng thấm đều.',35],['rim mặn ngọt','nước mắm, đường, tỏi','Rim đến khi nước mặn ngọt keo lại.',25],['xào sả ớt','sả băm, ớt, tỏi','Xào lửa lớn với sả ớt thơm.',15],['sốt cà chua','cà chua, hành tím','Áo đều sốt cà chua, đun đến khi sánh.',20],['om tương','tương bần, gừng','Om lửa nhỏ với tương pha loãng.',30],['nướng','tỏi, sả, mật ong hoặc đường','Nướng đến khi xém thơm, chín đều.',20],['hấp gừng','gừng, hành lá, tiêu','Hấp đến khi vừa chín, thơm mùi gừng.',20]],
+ trung:[['chiên hành','hành lá, tiêu, nước mắm','Đánh trứng với hành, chiên lửa vừa đến khi vàng thơm.',8],['hấp','hành lá, tiêu, nước mắm','Hấp lửa nhỏ đến khi mặt trứng mịn và chín đều.',15],['sốt cà chua','cà chua, hành tím','Cho trứng vào sốt cà chua, đun nhẹ cho thấm.',12],['kho tiêu','tiêu, nước màu, hành tím','Kho lửa nhỏ đến khi nước keo bám quanh trứng.',20],['rim mặn ngọt','nước mắm, đường, tỏi','Rim đến khi mặn ngọt cân bằng.',15],['xào khổ qua','khổ qua, hành lá','Xào khổ qua gần chín rồi cho trứng vào đảo đều.',10],['luộc dầm mắm','nước mắm tỏi ớt','Luộc chín, bóc vỏ, dầm với nước mắm tỏi ớt.',12],['om tương','tương hột, gừng','Om lửa nhỏ với tương cho thấm vị.',18]],
+ dau:[['sốt cà chua','cà chua, hành lá','Áo đều sốt cà chua, đun nhẹ cho thấm.',12],['kho tiêu','tiêu, nước tương, hành tím','Kho lửa nhỏ đến khi nước sánh và tiêu thơm.',18],['chiên sả ớt','sả băm, ớt, tỏi','Chiên vàng rồi áo sả ớt phi thơm.',15],['om tương','tương bần, gừng','Om lửa nhỏ với tương pha loãng.',18],['hấp gừng','gừng, hành lá, nước tương','Hấp đến khi nóng mềm, rưới nước tương gừng.',12],['rim mặn ngọt','nước tương, đường, tỏi','Rim đến khi nước keo mặn ngọt.',15],['xào nấm','nấm rơm, tỏi, hành lá','Xào nấm thơm rồi cho đậu vào đảo nhẹ.',12],['sốt nấm','nấm hương, hành tím, nước tương','Nấu sốt nấm sánh rồi rưới lên đậu.',15]]
+};
+const meatCand=[];
+for(let k=0;k<8;k++)MEAT_ITEMS.forEach((it,i)=>{
+  const pool=MEAT_M[it[1]],m=pool[(i+k)%pool.length];
+  meatCand.push({n:cap(it[0])+' '+m[0],g:it[1]==='dau'?'Món chay':'Món mặn',r:it[2],cat:'meat',ing:it[0],q:it[3],
+    method:cap(m[0]),extra:m[1],veg:it[1]==='dau',time:'Chuẩn bị 12 phút · Nấu '+m[3]+' phút',diff:'Dễ',
+    steps:['Sơ chế '+it[0]+', cắt miếng vừa ăn hoặc chuẩn bị theo món.','Ướp hoặc chuẩn bị '+m[1]+' cùng muối, tiêu, nước mắm hoặc nước tương.','Chế biến: '+m[2],'Nêm lại vừa ăn, dùng nóng với cơm.']});
+});
+fillTo(meatCand,144);
+/* ---------- MÓN NHẸ VÀ MÓN PHỤ: 72 món ---------- */
+const lightCand=[];
+const GOI_BASE=[['đu đủ xanh','Cả 3 miền'],['xoài xanh','Nam'],['cóc','Nam'],['dưa leo','Cả 3 miền'],['bắp cải','Bắc'],['hoa chuối','Cả 3 miền'],['rau càng cua','Nam'],['bông súng','Nam'],['ngó sen','Nam'],['cà rốt','Cả 3 miền'],['gà xé','Cả 3 miền'],['tôm','Nam']];
+['Gỏi ','Nộm ',''].forEach((prefix,si)=>{
+  GOI_BASE.forEach(b=>{
+    lightCand.push({n:prefix?prefix+b[0]:cap(b[0])+' trộn chua ngọt',g:'Món rau xào',r:b[1],cat:'light',ing:b[0],q:100,
+      method:prefix?prefix.trim():'Trộn',extra:'chanh, đường, tỏi, ớt, đậu phộng rang, rau thơm',veg:!['gà xé','tôm'].includes(b[0]),
+      season:b[0]==='bông súng'?'Thu':'Quanh năm',time:'Chuẩn bị 15 phút · Nấu 0 phút',diff:'Dễ',
+      steps:['Sơ chế '+b[0]+', thái sợi hoặc cắt miếng vừa ăn, ngâm nước đá nếu cần giòn.','Pha nước trộn chanh, đường, tỏi, ớt và nước mắm hoặc muối chay.','Trộn đều, để 5 phút cho thấm.','Rắc đậu phộng rang và rau thơm, ăn ngay.']});
+  });
+});
+const PICKLE_BASE=[['cà pháo','Bắc'],['dưa cải','Bắc'],['củ kiệu','Nam'],['hành tím','Bắc'],['giá đỗ','Cả 3 miền'],['đu đủ xanh','Cả 3 miền'],['cà rốt','Cả 3 miền'],['su hào','Bắc']];
+['muối chua','ngâm mắm tỏi','trộn chua ngọt'].forEach(style=>{
+  PICKLE_BASE.forEach(b=>{
+    lightCand.push({n:cap(b[0])+' '+style,g:'Món rau xào',r:b[1],cat:'light',ing:b[0],q:90,method:cap(style),
+      extra:'muối, đường, giấm hoặc nước mắm, tỏi, ớt',veg:style!=='ngâm mắm tỏi',time:'Chuẩn bị 15 phút · Nấu 0 phút',diff:'Dễ',
+      steps:['Sơ chế '+b[0]+', rửa sạch, để ráo.','Pha nước muối chua hoặc nước ngâm vừa vị.','Ngâm hoặc trộn đều, để thấm ít nhất 30 phút.','Ăn kèm món kho, món chiên để đỡ ngán.']});
+  });
+});
+const ROLL_BASE=[['đậu hũ','Cả 3 miền'],['tôm','Nam'],['thịt heo luộc','Cả 3 miền'],['cá chiên','Trung'],['nấm','Cả 3 miền'],['trứng chiên','Cả 3 miền']];
+['cuốn rau sống','cuốn chay','cuốn mắm nêm'].forEach(style=>{
+  ROLL_BASE.forEach(b=>{
+    lightCand.push({n:cap(b[0])+' '+style,g:style==='cuốn chay'?'Món chay':'Món rau xào',r:b[1],cat:'light',ing:b[0],q:80,
+      method:'Cuốn',extra:'bánh tráng, rau sống, bún, nước chấm',veg:style==='cuốn chay'||b[0]==='nấm'||b[0]==='đậu hũ',
+      time:'Chuẩn bị 20 phút · Nấu 10 phút',diff:'Trung bình',
+      steps:['Chuẩn bị '+b[0]+' chín vừa ăn, rau sống rửa sạch, bún trụng qua nước sôi.','Làm ẩm bánh tráng, xếp rau, bún và '+b[0]+'.','Cuốn chặt tay, cắt đôi nếu cuốn lớn.','Chấm nước mắm chua ngọt, tương đậu hoặc mắm nêm tùy khẩu vị.']});
+  });
+});
+fillTo(lightCand,72);
+D.push(...NEW);
+const BANK_STATS={old:OLD_COUNT,added:NEW.length,total:D.length,
+  byCat:Object.fromEntries(Object.keys(BANK).map(k=>[k,NEW.filter(x=>x.cat===k).length])),
+  khoTotal:D.filter(x=>x.isKho).length,
+  khoByRegion:Object.fromEntries(['Bắc','Trung','Nam'].map(r=>[r,D.filter(x=>x.isKho&&x.r===r).length]))};
+
+let group='Tất cả',listLimit=60,menu=[],peopleCount=4;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function hist(){try{const h=JSON.parse(localStorage.getItem('hnag')||'[]');return Array.isArray(h)?h.filter(x=>x&&typeof x.n==='string'&&Number.isFinite(x.t)):[]}catch(e){return[]}}
+function recent(name){return hist().some(x=>x.n===name&&Date.now()-x.t<7*864e5)}
+function pick(groupName,excludeNames,excludeIngs){
+  excludeNames=excludeNames||[];excludeIngs=excludeIngs||[];
+  let pool=D.map((x,i)=>i).filter(i=>D[i].g===groupName&&!excludeNames.includes(D[i].n));
+  if(groupName==='Món chay'){
+    const mainDishes=pool.filter(i=>!/^(Canh|Miến)\b/.test(D[i].n));
+    if(mainDishes.length)pool=mainDishes;
+  }
+  const tiers=[
+    pool.filter(i=>!recent(D[i].n)&&!excludeIngs.includes(D[i].ing)),
+    pool.filter(i=>!excludeIngs.includes(D[i].ing)),
+    pool.filter(i=>!recent(D[i].n)),
+    pool
+  ];
+  const chosen=tiers.find(t=>t.length);
+  return chosen?chosen[Math.floor(Math.random()*chosen.length)]:null;
+}
+function qtyHtml(x){
+  if(x.ing==='trứng')return '<span class="nowrap">'+Math.max(2,Math.round(x.q*peopleCount))+' quả trứng</span>';
+  const rounded=Math.max(50,Math.round(x.q*peopleCount/50)*50);
+  const amount=rounded>=1000?(rounded/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' kg':rounded+' g';
+  return esc(x.ing)+' <span class="nowrap">'+amount+'</span>';
+}
+function card(idx,pos){
+  const x=D[idx];
+  const change=pos===undefined?'':'<button type="button" class="light" onclick="changeDish('+pos+')">↻ Đổi món</button>';
+  return '<article class="card"><div class="card-meta"><span class="tag">'+esc(x.g)+'</span><span class="muted">'+esc(x.r)+(!x.prov.startsWith('Nhiều tỉnh')&&!x.prov.startsWith('Phổ biến')?' · '+esc(x.prov):'')+(recent(x.n)?' · đã ăn gần đây':'')+'</span></div><h3'+(x.n.length>=29?' class="long"':'')+'>'+esc(x.n)+'</h3><p>Cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b></p><div class="actions'+(pos===undefined?' two':'')+'"><button type="button" class="primary" onclick="recipe('+idx+')">Công thức</button>'+change+'<button type="button" class="light" onclick="eat('+idx+')">Nấu ngay</button></div></article>';
+}
+function suggest(){
+  menu=[];
+  ['Món mặn','Món chay','Món canh','Món rau xào'].forEach(g=>{
+    const idx=pick(g,menu.map(i=>D[i].n),menu.map(i=>D[i].ing));
+    if(idx!==null)menu.push(idx);
+  });
+  renderMenu();
+}
+function renderMenu(){$('menu').innerHTML=menu.map((idx,pos)=>card(idx,pos)).join('')}
+function changeDish(pos){
+  const others=menu.filter((_,i)=>i!==pos);
+  const idx=pick(D[menu[pos]].g,menu.map(i=>D[i].n),others.map(i=>D[i].ing));
+  if(idx!==null){menu[pos]=idx;renderMenu()}
+}
+function dishArt(x){
+  const seed=[...x.n].reduce((a,c)=>a+c.charCodeAt(0),0);
+  const bg={Bắc:'#DCE9DE',Trung:'#F6DFC8',Nam:'#FBE8B8','Cả 3 miền':'#E4EFE2'}[x.r]||'#E4EFE2';
+  const main=x.cat==='sea'?'#B96A35':x.cat==='veg'?'#3E7C4F':x.cat==='soup'?'#D9903A':x.cat==='meat'?'#A6533A':'#6FA05A';
+  let food='';
+  if(x.cat==='sea')food='<path d="M95 105 Q170 55 265 100 Q300 78 322 62 Q315 105 322 148 Q298 132 265 112 Q170 155 95 105 Z" fill="'+main+'"/><circle cx="135" cy="98" r="7" fill="#1F2421"/><path d="M175 82 Q205 105 175 128 M215 80 Q245 104 215 130" stroke="#F8F5F0" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  else if(x.cat==='soup')food='<path d="M80 92 H320 Q305 152 245 162 H155 Q95 152 80 92 Z" fill="#2F5D46"/><ellipse cx="200" cy="92" rx="120" ry="20" fill="'+main+'"/><circle cx="155" cy="90" r="13" fill="#3E7C4F"/><circle cx="215" cy="96" r="11" fill="#C94F38"/><circle cx="255" cy="88" r="10" fill="#F2C14E"/>';
+  else if(x.cat==='veg'||x.cat==='light')food='<path d="M200 145 Q120 120 105 55 Q175 62 200 125 Q225 55 298 48 Q288 122 200 145 Z" fill="'+main+'"/><path d="M200 145 Q200 90 200 45" stroke="#2F5D46" stroke-width="7" stroke-linecap="round"/><circle cx="145" cy="118" r="17" fill="#E9A23B"/><circle cx="258" cy="118" r="17" fill="#C94F38"/>';
+  else food='<ellipse cx="200" cy="112" rx="105" ry="42" fill="'+main+'"/><path d="M125 104 Q200 78 278 104 M132 126 Q200 102 270 126" stroke="#F8F5F0" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="160" cy="72" r="12" fill="#3E7C4F"/><circle cx="240" cy="72" r="12" fill="#C94F38"/>';
+  return '<svg class="art" viewBox="0 0 400 190" role="img" aria-label="Hình minh họa '+esc(x.n)+'"><rect width="400" height="190" fill="'+bg+'"/><ellipse cx="200" cy="158" rx="150" ry="18" fill="#FFFFFF" opacity=".75"/><path d="M150 38 q8 -14 0 -26 M205 40 q8 -14 0 -26 M260 38 q8 -14 0 -26" stroke="#9DB4A4" stroke-width="6" fill="none" stroke-linecap="round"/>'+food+'</svg>';
+}
+function recipe(idx){
+  const x=D[idx];
+  $('dlgBody').innerHTML='<h2 id="dlgTitle">'+esc(x.n)+'</h2>'+dishArt(x)+'<p class="artcap">Hình minh họa món ăn, màu sắc thay đổi theo miền và nhóm món.</p>'
+  +'<p><b>'+esc(x.g)+' · '+esc(BANK[x.cat])+' · Miền '+esc(x.r)+'</b></p>'
+  +'<div class="info">'
+  +'<div><b>Xuất xứ / phổ biến</b>'+esc(x.prov)+'</div>'
+  +'<div><b>Phương pháp</b>'+esc(x.method)+(x.fish?' · '+esc(x.fish):'')+'</div>'
+  +'<div><b>Thời gian</b>'+esc(x.time)+'</div>'
+  +'<div><b>Độ khó · Mùa</b>'+esc(x.diff)+' · '+esc(x.season)+(x.veg?' · Món chay':'')+'</div>'
+  +'<div><b>Dinh dưỡng</b>'+esc(x.nutri)+'</div>'
+  +'<div><b>Gợi ý ăn kèm</b>'+esc(x.pair)+'</div>'
+  +'</div>'
+  +'<p>'+esc(x.flavor)+'</p>'
+  +'<p>Nguyên liệu chính cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b>. Nguyên liệu phụ: '+esc(x.extra)+'. Gia vị cơ bản: nước mắm hoặc nước tương, muối, đường, tiêu, hành, tỏi tùy món.</p>'
+  +'<p class="muted">Lượng gia vị trong các bước tính cho 4 người, anh tăng giảm theo số người và nêm lại theo khẩu vị.</p><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>';
+  const dlg=$('dlg');
+  if(!dlg.open)dlg.showModal();
+  dlg.scrollTop=0;$('dlgBody').focus({preventScroll:true});
+}
+function eat(idx){
+  const x=D[idx],h=hist();
+  h.unshift({n:x.n,t:Date.now()});
+  try{localStorage.setItem('hnag',JSON.stringify(h.slice(0,100)));$('saved').textContent='Đã lưu '+x.n;$('saved').title='Đã lưu '+x.n}
+  catch(e){$('saved').textContent='Chưa lưu được';$('saved').title='Chưa lưu được'}
+  renderHist();renderMenu();renderDishes();
+}
+function renderHist(){
+  const h=hist();
+  $('hist').innerHTML=h.length?h.map(x=>'<div class="card"><b>'+esc(x.n)+'</b><p class="muted">'+new Date(x.t).toLocaleDateString('vi-VN')+'</p></div>').join(''):'<div class="card">Chưa có món nào.</div>';
+}
+function renderDishes(){
+  const q=normName($('q').value.trim());
+  const region=$('fRegion').value,bank=$('fBank').value,fish=$('fFish').value,method=$('fMethod').value,season=$('fSeason').value,vegOnly=$('fVeg').value==='1';
+  const p=D.map((x,i)=>i).filter(i=>{
+    const x=D[i];
+    if(group==='Cá kho'?!x.isKho:(group!=='Tất cả'&&x.g!==group))return false;
+    if(region&&x.r!==region)return false;
+    if(bank==='kho'?!x.isKho:(bank&&x.cat!==bank))return false;
+    if(fish&&x.fish!==fish)return false;
+    if(method&&x.method!==method)return false;
+    if(season&&x.season!==season&&x.season!=='Quanh năm')return false;
+    if(vegOnly&&!x.veg)return false;
+    if(q&&!normName(x.n+' '+x.ing+' '+x.prov+' '+x.method+' '+x.fish+' '+BANK[x.cat]+' '+x.r).includes(q))return false;
+    return true;
+  });
+  const shown=p.slice(0,listLimit);
+  $('count').textContent=p.length+' món'+(p.length>shown.length?' · đang hiện '+shown.length:'');
+  $('list').innerHTML=shown.length?shown.map(i=>card(i)).join(''):'<div class="card">Không tìm thấy món. Anh thử bỏ bớt bộ lọc hoặc gõ tên ngắn hơn.</div>';
+  $('more').hidden=p.length<=shown.length;
+}
+function tab(id,btn){
+  ['home','dishes','history'].forEach(x=>{$(x).hidden=x!==id});
+  document.body.classList.toggle('home-active',id==='home');
+  document.querySelectorAll('nav button').forEach(b=>{const on=b===btn;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+}
+function setPeople(delta){
+  peopleCount=Math.min(10,Math.max(1,peopleCount+delta));
+  $('peopleValue').textContent=peopleCount;
+  $('peopleMinus').disabled=peopleCount===1;
+  $('peoplePlus').disabled=peopleCount===10;
+  renderMenu();renderDishes();
+}
+const groups=['Tất cả','Món mặn','Món chay','Món canh','Món rau xào','Cá kho'];
+$('chips').innerHTML=groups.map((g,i)=>'<button type="button" data-group="'+i+'" aria-pressed="'+(i===0)+'" class="'+(i===0?'on':'')+'">'+g+'</button>').join('');
+document.querySelectorAll('#chips button').forEach(btn=>btn.addEventListener('click',()=>{
+  group=groups[Number(btn.dataset.group)];listLimit=60;
+  document.querySelectorAll('#chips button').forEach(b=>{const on=b===btn;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  renderDishes();
+}));
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+[...new Set(D.filter(x=>x.isKho).map(x=>x.fish))].sort((a,b)=>a.localeCompare(b,'vi')).forEach(f=>{const o=document.createElement('option');o.textContent=f;$('fFish').appendChild(o)});
+[...new Set(D.map(x=>x.method))].sort((a,b)=>a.localeCompare(b,'vi')).forEach(m=>{const o=document.createElement('option');o.textContent=m;$('fMethod').appendChild(o)});
+suggest();renderDishes();renderHist();
+</script>
+</body>
+</html>
