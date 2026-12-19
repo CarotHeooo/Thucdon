@@ -8,11 +8,11 @@
 *{box-sizing:border-box}
 html{font-size:17px}
 html,body{max-width:100%;overflow-x:hidden}
-body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:17px;line-height:1.45;background:linear-gradient(180deg,#F5ECDE 0%,#EFE4D2 100%);color:#2B1E17;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:17px;line-height:1.45;background:linear-gradient(180deg,#F3F8F2 0%,#E9F2E8 100%);color:#172920;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit}
 button,a.nav-link{border:0;border-radius:13px;padding:10px 12px;font-size:16px;font-weight:700;line-height:1.25;cursor:pointer;min-height:44px;text-decoration:none}
 button:disabled{opacity:.45;cursor:default}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #D4943A;outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #D9A441;outline-offset:2px}
 header{padding:calc(8px + env(safe-area-inset-top)) 12px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1040px;width:100%;margin:auto}
 h1{margin:0;font-size:23px;line-height:1.25;letter-spacing:-.02em;white-space:nowrap}
 main{max-width:1040px;width:100%;margin:auto;padding:0 12px calc(24px + env(safe-area-inset-bottom))}
@@ -22,38 +22,39 @@ body.home-active main{flex:1;min-height:0;padding-bottom:calc(104px + env(safe-a
 section[hidden]{display:none!important}
 .intro{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 2px 6px;flex:none;flex-wrap:wrap}
 .intro h2{margin:0;font-size:20px;line-height:1.35;white-space:nowrap}
-.intro p{margin:0;color:#6E5649;font-size:13.5px;line-height:1.35;white-space:nowrap;font-weight:600}
+.intro p{margin:0;color:#4A6355;font-size:13.5px;line-height:1.35;white-space:nowrap;font-weight:600}
 .intro-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.share-pill{background:#FAF3E8;border:1px solid #D9C8B0;color:#4B3226;font-size:13px;font-weight:700;padding:5px 11px;min-height:34px;border-radius:99px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.share-pill{background:#F4F9F3;border:1px solid #C1D6C3;color:#1E4D37;font-size:13px;font-weight:700;padding:5px 11px;min-height:34px;border-radius:99px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .dlg-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;flex:none}
 .dlg-actions button{min-height:48px;width:100%}
-nav{position:sticky;top:calc(6px + env(safe-area-inset-top));width:calc(100% - 24px);max-width:1016px;margin:2px auto 8px;background:linear-gradient(135deg,#4B3226 0%,#6A4837 100%);border-bottom:2px solid #D4943A;border-radius:18px;display:flex;gap:4px;padding:4px;box-shadow:0 8px 20px rgba(75,50,38,.20);z-index:20;flex:none}
+.cook-time{color:#4A6355;font-size:12.5px;font-weight:700;margin-left:auto;white-space:nowrap;flex:none}
+nav{position:sticky;top:calc(6px + env(safe-area-inset-top));width:calc(100% - 24px);max-width:1016px;margin:2px auto 8px;background:linear-gradient(135deg,#1E4D37 0%,#2F6E50 100%);border-bottom:2px solid #D9A441;border-radius:18px;display:flex;gap:4px;padding:4px;box-shadow:0 8px 20px rgba(30,77,55,.20);z-index:20;flex:none}
 nav button,nav a.nav-link{flex:1;min-height:44px;background:transparent;color:#fff;font-size:15px;padding:7px 4px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;letter-spacing:-.01em}
-nav button.on,nav a.nav-link.on{background:#FAF3E8;color:#4B3226}
+nav button.on,nav a.nav-link.on{background:#F4F9F3;color:#1E4D37}
 nav a.nav-link.breakfast-nav{background:transparent;color:#fff}
 nav a.nav-link.breakfast-nav:hover{background:rgba(255,255,255,.14)}
 nav .ico{width:17px;height:17px;flex:none}
-.control{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:1016px;margin:auto;background:linear-gradient(135deg,#4B3226 0%,#6A4837 100%);border-top:2px solid #D4943A;color:#FFFDF8;border-radius:19px;padding:8px 10px;display:flex;align-items:stretch;gap:10px;box-shadow:0 8px 20px rgba(75,50,38,.24);z-index:15}
+.control{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:1016px;margin:auto;background:linear-gradient(135deg,#1E4D37 0%,#2F6E50 100%);border-top:2px solid #D9A441;color:#FFFFFF;border-radius:19px;padding:8px 10px;display:flex;align-items:stretch;gap:10px;box-shadow:0 8px 20px rgba(30,77,55,.24);z-index:15}
 .people-block{display:flex;flex-direction:column;justify-content:center;gap:3px}
 .people-label{font-size:14px;line-height:1.15;font-weight:700}
-.stepper{display:flex;align-items:center;gap:6px;background:#FFFDF9;color:#2B1E17;border-radius:13px;padding:4px}
-.stepper button{width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;background:#F3EADE;color:#4B3226;font-size:24px;line-height:1}
+.stepper{display:flex;align-items:center;gap:6px;background:#FFFFFF;color:#172920;border-radius:13px;padding:4px}
+.stepper button{width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;background:#E8F2E9;color:#1E4D37;font-size:24px;line-height:1}
 #peopleValue{min-width:30px;text-align:center;font-size:19px;font-weight:800}
-.quay{flex:1;min-height:60px;padding:8px;background:#FAF3E8;color:#4B3226;font-size:18px;font-weight:800}
+.quay{flex:1;min-height:60px;padding:8px;background:#F4F9F3;color:#1E4D37;font-size:18px;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:0}
 #menu{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}
 @media(min-width:800px){.grid{grid-template-columns:1fr 1fr}#menu{grid-template-rows:repeat(2,minmax(0,1fr))}}
-.card{background:#FFFDF9;border:1px solid #E3D5C0;border-radius:18px;padding:9px 12px;box-shadow:0 2px 10px rgba(75,50,38,.06);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.card{background:#FFFFFF;border:1px solid #D3E2D4;border-radius:18px;padding:9px 12px;box-shadow:0 2px 10px rgba(30,77,55,.06);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .card>*{flex:none}
 .card-meta{display:flex;align-items:center;gap:8px;min-height:22px}
-.tag{display:inline-block;background:#F3EADE;color:#4B3226;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap}
+.tag{display:inline-block;background:#E8F2E9;color:#1E4D37;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap}
 .tag.fish{background:#DFEBEE;color:#20505C}
 .tag.veg{background:#E2EFE2;color:#24542E}
 .tag.soup{background:#FBEBC9;color:#754F0D}
 .tag.meat{background:#F6DFD1;color:#7A341C}
 .tag.warn{background:#FCE5DC;color:#8D331B}
 .tag.gold{background:#FBE9BE;color:#6E4B00}
-.muted{color:#6E5649;font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.muted{color:#4A6355;font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card h3{margin:3px 0 2px;font-size:19px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card h3.long{font-size:16px}
 .card p{margin:0 0 6px;font-size:15px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -61,20 +62,20 @@ nav .ico{width:17px;height:17px;flex:none}
 .actions{display:grid;grid-template-columns:1.18fr 1.08fr .94fr;gap:7px;margin-top:auto}
 .actions.two{grid-template-columns:repeat(2,1fr)}
 .actions button{min-height:44px;padding:6px 4px;font-size:15px;line-height:1.35;white-space:nowrap;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px}
-.primary{background:#5B3B2C;color:#FFFDF8}
-.light{background:#F3EADE;color:#4B3226;border:1px solid #DECDB6}
+.primary{background:#255E43;color:#FFFFFF}
+.light{background:#E8F2E9;color:#1E4D37;border:1px solid #C5D9C7}
 .amber{background:#E9A23B;color:#1F2421}
 section>h2{font-size:21px;line-height:1.3;margin:8px 0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:9px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{white-space:nowrap;background:#FFFDF9;border:1px solid #DECDB6;color:#4B3226;font-size:15px;min-height:44px;padding:8px 15px;flex:none}
-.chips button.on{background:#5B3B2C;color:#FFFDF8;border-color:#5B3B2C}
-.search-input{width:100%;font-size:16px;min-height:48px;padding:10px 14px;border:1.5px solid #D9C8B0;border-radius:13px;background:#FBF7F0;color:#2B1E17}
+.chips button{white-space:nowrap;background:#FFFFFF;border:1px solid #C5D9C7;color:#1E4D37;font-size:15px;min-height:44px;padding:8px 15px;flex:none}
+.chips button.on{background:#255E43;color:#FFFFFF;border-color:#255E43}
+.search-input{width:100%;font-size:16px;min-height:48px;padding:10px 14px;border:1.5px solid #C1D6C3;border-radius:13px;background:#F5FAF5;color:#172920}
 #more,#moreVeg{width:100%;min-height:50px;margin:12px 0 4px}
 .veg-hero{background:#EDF3E8;border:1px solid #CEDCC4;border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 12px;flex-wrap:wrap}
 .veg-hero p{margin:2px 0 0;font-size:14px;color:#3E553A}
 .veg-hero h2{margin:0;font-size:19px;color:#234525}
-dialog{border:0;border-radius:22px;width:min(94vw,640px);max-height:88dvh;overflow:hidden;padding:18px;color:#2B1E17;background:#FFFDF9;border:1px solid #E3D5C0}
+dialog{border:0;border-radius:22px;width:min(94vw,640px);max-height:88dvh;overflow:hidden;padding:18px;color:#172920;background:#FFFFFF;border:1px solid #D3E2D4}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgba(0,0,0,.53)}
 #dlgBody{outline:none;overflow:auto;min-height:0;padding-right:2px}
@@ -84,9 +85,9 @@ dialog ol{margin:10px 0;padding-left:22px;font-size:16px;line-height:1.55}
 dialog li{margin:8px 0;padding-left:4px}
 .close{width:100%;min-height:50px;margin-top:12px;flex:none}
 .art{width:100%;height:auto;display:block;border-radius:16px;margin:0 0 6px}
-.artcap{font-size:13px;color:#6E5649;margin:0 0 10px}
+.artcap{font-size:13px;color:#4A6355;margin:0 0 10px}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.info div{background:#FBF7F0;border:1px solid #E6D8C4;border-radius:12px;padding:9px 10px;font-size:14px;line-height:1.4}
+.info div{background:#F5FAF5;border:1px solid #D7E5D8;border-radius:12px;padding:9px 10px;font-size:14px;line-height:1.4}
 .info b{display:block;font-size:12px;color:#2F5D46;margin-bottom:2px;text-transform:uppercase;letter-spacing:.02em}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:#1F2421;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:100;opacity:0;pointer-events:none;transition:opacity .2s ease;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1}
@@ -162,7 +163,7 @@ button:active,.nav-link:active{transform:scale(.98)}
 }
 </style>
 <meta name="description" content="Gợi ý mâm cơm mỗi ngày (mặn, cá, rau, canh, chay) và 66 quán ăn sáng đã xác minh tại 6 quận TP.HCM.">
-<meta name="theme-color" content="#2F5D46">
+<meta name="theme-color" content="#1E4D37">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -246,7 +247,7 @@ button:active,.nav-link:active{transform:scale(.98)}
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <div id="dlgBody" tabindex="-1"></div>
   <div class="dlg-actions">
-    <button type="button" class="light" onclick="shareCurrentDish()">↗ Chia sẻ món này</button>
+    <button type="button" class="light" onclick="shareCurrentDish()">↗ Chia sẻ</button>
     <button type="button" class="primary" onclick="document.getElementById('dlg').close()">Đóng</button>
   </div>
 </dialog>
@@ -557,6 +558,19 @@ D.forEach(x=>{
   if(/rim/i.test(x.n)&&Array.isArray(x.steps)){
     x.steps=x.steps.map(st=>String(st).replace(/\bxào lửa lớn\b/gi,'rim lửa vừa'));
   }
+  if(Array.isArray(x.steps)){
+    x.steps=x.steps.map(st=>{
+      if(!/cắt miếng vừa ăn/i.test(st))return st;
+      const ing=String(x.ing||'');
+      if(/bằm/i.test(ing))return 'Chuẩn bị '+ing+', để ráo rồi đảo tơi hoặc vo viên tùy món.';
+      if(/trứng/i.test(ing))return 'Rửa sạch vỏ '+ing+' (luộc chín bóc vỏ hoặc đánh tan tùy món).';
+      if(/gà xé/i.test(ing))return 'Luộc chín thịt gà, để nguội rồi xé sợi vừa ăn.';
+      if(/tôm/i.test(ing))return 'Rửa sạch tôm, cắt râu, rút chỉ đen và để ráo.';
+      if(/cánh gà/i.test(ing))return 'Rửa sạch cánh gà với muối và gừng, để ráo (chặt đôi nếu cánh lớn).';
+      if(/rau càng cua/i.test(ing))return 'Nhặt sạch rau càng cua, rửa nhẹ tay để khỏi dập rồi để ráo.';
+      return st;
+    });
+  }
   if(x.g==='Món chay'){x.menuGroup='Món chay';}
   else if(isFishOrSea(x)&&x.g!=='Món canh'){x.menuGroup='Món cá';}
   else if(x.g==='Món canh'||x.cat==='soup'){x.menuGroup='Món canh';}
@@ -618,7 +632,18 @@ function card(idx,pos,isVegCard){
   const x=D[idx];
   const change=pos===undefined?'':'<button type="button" class="light" onclick="'+(isVegCard?'changeVegDish':'changeDish')+'('+pos+')">↻ Đổi món</button>';
   const label=isVegCard?'Món chay':x.menuGroup;
-  return '<article class="card"><div class="card-meta"><span class="'+tagClass(label)+'">'+esc(label)+'</span><span class="muted">'+esc(x.r)+(!x.prov.startsWith('Nhiều tỉnh')&&!x.prov.startsWith('Phổ biến')?' · '+esc(x.prov):'')+'</span></div><h3'+(x.n.length>=29?' class="long"':'')+'>'+esc(x.n)+'</h3><p>Cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b></p><div class="actions'+(pos===undefined?' two':'')+'"><button type="button" class="primary" onclick="recipe('+idx+')">Công thức</button>'+change+'<button type="button" class="light" onclick="eat('+idx+')">Nấu ngay</button></div></article>';
+  return '<article class="card"><div class="card-meta"><span class="'+tagClass(label)+'">'+esc(label)+'</span><span class="muted">'+esc(x.r)+(!x.prov.startsWith('Nhiều tỉnh')&&!x.prov.startsWith('Phổ biến')?' · '+esc(x.prov):'')+'</span><span class="cook-time">⏱ '+cookMinutes(x)+'p</span></div><h3'+(x.n.length>=29?' class="long"':'')+'>'+esc(x.n)+'</h3><p>Cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b></p><div class="actions'+(pos===undefined?' two':'')+'"><button type="button" class="primary" onclick="recipe('+idx+')">Công thức</button>'+change+'<button type="button" class="light" onclick="eat('+idx+')">Nấu ngay</button></div></article>';
+}
+function cookMinutes(x){
+  const m=String(x.time||'').match(/Nấu\s*(\d+)\s*phút/i);
+  if(m)return parseInt(m[1],10);
+  const bm=baseMethod(x);
+  if(bm==='kho'||bm==='om')return 30;
+  if(bm==='rim'||bm==='nuong'||bm==='sot')return 20;
+  return 12;
+}
+function isHighSodium(x){
+  return /(^|[\s,])(kho|rim|ram|rang muối|om tương|chao)($|[\s,])/i.test(String(x.n||'')+' '+String(x.method||''));
 }
 function baseMethod(x){
   const m=String(x.method||x.n||'').toLowerCase();
@@ -660,6 +685,11 @@ function isCulinaryDailyOk(x){
     if(/^súp\b/i.test(n))return false;
     if(/rau càng cua/i.test(n))return false;
   }
+  if(x.menuGroup==='Món mặn'||x.menuGroup==='Món cá'){
+    if(/(gan heo|tai heo|lòng gà)/i.test(n)&&/(om tương|hấp gừng|sốt cà chua|nướng)/i.test(n))return false;
+    if(/trứng/i.test(n)&&/om tương/i.test(n))return false;
+    if(/nghêu rim mặn ngọt/i.test(n))return false;
+  }
   return true;
 }
 function isLightSoup(x){
@@ -677,11 +707,24 @@ function smartPick(groupName,existingIdxs,avoidNames){
   const clean=base.filter(i=>isCulinaryDailyOk(D[i]));
   const pool=clean.length?clean:base;
 
+  const hasSlow=existing.some(x=>cookMinutes(x)>=25);
+  const hasSalty=existing.some(x=>isHighSodium(x));
+
   const noIng=pool.filter(i=>!exIngs.includes(D[i].ing));
   const noMethod=noIng.filter(i=>!exMethods.includes(baseMethod(D[i])));
   const noAroma=noMethod.filter(i=>!dishAromatics(D[i]).some(a=>exAroma.includes(a)));
 
-  let preferred=noAroma;
+  let bal=noAroma;
+  if(hasSalty&&(groupName==='Món mặn'||groupName==='Món cá')){
+    const lessSalty=bal.filter(i=>!isHighSodium(D[i]));
+    if(lessSalty.length)bal=lessSalty;
+  }
+  if(hasSlow){
+    const faster=bal.filter(i=>cookMinutes(D[i])<=20);
+    if(faster.length)bal=faster;
+  }
+
+  let preferred=bal;
   if(groupName==='Món rau'){
     const lightVeg=preferred.filter(i=>['luoc','hap','tron'].includes(baseMethod(D[i])));
     const crispVeg=preferred.filter(i=>['luoc','xao','tron'].includes(baseMethod(D[i])));
@@ -692,9 +735,12 @@ function smartPick(groupName,existingIdxs,avoidNames){
     if(lightS.length)preferred=lightS;
   }
 
+  const noSaltyFallback=hasSalty&&(groupName==='Món mặn'||groupName==='Món cá')?noIng.filter(i=>!isHighSodium(D[i])):[];
   const tiers=[
     preferred.filter(i=>!recent(D[i].n)),
     preferred,
+    noSaltyFallback.filter(i=>!recent(D[i].n)),
+    noSaltyFallback,
     noMethod.filter(i=>!recent(D[i].n)),
     noMethod,
     noIng.filter(i=>!recent(D[i].n)),
@@ -711,6 +757,20 @@ function suggest(){
     if(idx!==null)menu.push(idx);
   });
   renderMenu();
+}
+function renderMealBalance(){
+  const el=$('mealBalance');if(!el||!menu.length)return;
+  const ds=menu.map(i=>D[i]);
+  const maxMin=Math.max(...ds.map(x=>cookMinutes(x)));
+  const saltyCount=ds.filter(x=>isHighSodium(x)).length;
+  const hasPlant=ds.some(x=>/(đậu hũ|nấm|đậu|rau)/i.test(x.n+' '+x.ing));
+  const saltPill=saltyCount<=1
+    ? '<span class="mb-pill ok">🧂 '+saltyCount+' món đậm · cân bằng</span>'
+    : '<span class="mb-pill warn">🧂 '+saltyCount+' món đậm · nêm canh nhạt</span>';
+  const fiberPill=hasPlant
+    ? '<span class="mb-pill ok">🥬 Đủ rau & chất xơ</span>'
+    : '<span class="mb-pill warn">🥬 Thêm rau xanh</span>';
+  el.innerHTML='<span class="mb-pill">⏱ ~'+maxMin+'p nấu song song</span>'+saltPill+fiberPill;
 }
 function renderMenu(){$('menu').innerHTML=menu.map((idx,pos)=>card(idx,pos,false)).join('')}
 function changeDish(pos){
@@ -858,5 +918,6 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 suggest();renderDishes();suggestVeg();renderVegDishes();
 
 </script>
+<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
 </body>
 </html>
