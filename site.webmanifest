@@ -4,7 +4,7 @@
   "description": "Gợi ý mâm cơm mỗi ngày (mặn, cá, rau, canh, chay) và 66 quán ăn sáng đã xác minh tại 6 quận TP.HCM.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F3F8F2",
+  "background_color": "#E2EAD2",
   "theme_color": "#1E4D37",
   "icons": [
     {
