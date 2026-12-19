@@ -620,10 +620,94 @@ function card(idx,pos,isVegCard){
   const label=isVegCard?'Món chay':x.menuGroup;
   return '<article class="card"><div class="card-meta"><span class="'+tagClass(label)+'">'+esc(label)+'</span><span class="muted">'+esc(x.r)+(!x.prov.startsWith('Nhiều tỉnh')&&!x.prov.startsWith('Phổ biến')?' · '+esc(x.prov):'')+'</span></div><h3'+(x.n.length>=29?' class="long"':'')+'>'+esc(x.n)+'</h3><p>Cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b></p><div class="actions'+(pos===undefined?' two':'')+'"><button type="button" class="primary" onclick="recipe('+idx+')">Công thức</button>'+change+'<button type="button" class="light" onclick="eat('+idx+')">Nấu ngay</button></div></article>';
 }
+function baseMethod(x){
+  const m=String(x.method||x.n||'').toLowerCase();
+  if(/\bkho\b/.test(m))return 'kho';
+  if(/\brim\b|\bram\b/.test(m))return 'rim';
+  if(/\bxào\b/.test(m))return 'xao';
+  if(/\bchiên\b|\brán\b/.test(m))return 'chien';
+  if(/\bnướng\b/.test(m))return 'nuong';
+  if(/\bhấp\b/.test(m))return 'hap';
+  if(/\bluộc\b/.test(m))return 'luoc';
+  if(/\bsốt\b/.test(m))return 'sot';
+  if(/\btrộn\b|\bgỏi\b|\bnộm\b/.test(m))return 'tron';
+  if(/\bom\b/.test(m))return 'om';
+  if(/\brang\b/.test(m))return 'rang';
+  return 'khac';
+}
+function dishAromatics(x){
+  const txt=(x.n+' '+(x.extra||'')).toLowerCase();
+  const res=[];
+  if(/\bsả\b/.test(txt))res.push('sa');
+  if(/\bgừng\b/.test(txt))res.push('gung');
+  if(/\bnghệ\b/.test(txt))res.push('nghe');
+  if(/\bcà chua\b/.test(txt))res.push('cachua');
+  return res;
+}
+function isCulinaryDailyOk(x){
+  const n=String(x.n||'').toLowerCase();
+  const ing=String(x.ing||'').toLowerCase();
+  // Loại bỏ lá gia vị đem luộc/hấp/nướng làm đĩa rau chính kỳ quặc
+  if(/^(lá lốt|diếp cá|ngò|tía tô|húng|kinh giới|rau răm)\b/i.test(ing)&&x.menuGroup!=='Món canh')return false;
+  if(/\b(lá lốt luộc|diếp cá hấp|diếp cá luộc|diếp cá xào|chuối xanh nướng)\b/i.test(n))return false;
+  if(x.menuGroup==='Món rau'){
+    // Đĩa rau gia đình không lẫn món ngâm/muối/cuốn hoặc đạm động vật (tránh thừa đạm khi đã có Mặn + Cá)
+    if(/\b(ngâm|muối|cuốn|gỏi|nộm)\b/i.test(n))return false;
+    if(/\b(tôm|cua|mực|cá|thịt|bò|gà|heo|vịt|lòng|gan|trứng)\b/i.test(n+' '+ing))return false;
+  }
+  if(x.menuGroup==='Món canh'){
+    // Tránh súp khai vị và các món canh ghép lạ
+    if(/^súp\b/i.test(n))return false;
+    if(/rau càng cua/i.test(n))return false;
+  }
+  return true;
+}
+function isLightSoup(x){
+  return /\b(cải|bầu|bí|mướp|rau ngót|mồng tơi|chua|dền|rau đay|cà chua|đậu hũ)\b/i.test(x.n);
+}
+function smartPick(groupName,existingIdxs,avoidNames){
+  const existing=existingIdxs.map(i=>D[i]);
+  const exIngs=existing.map(x=>x.ing);
+  const exMethods=existing.map(x=>baseMethod(x));
+  const exAroma=existing.reduce((a,x)=>a.concat(dishAromatics(x)),[]);
+  const hasRich=exMethods.some(m=>['kho','rim','chien','nuong','sot'].includes(m));
+  const hasFriedOrGrill=exMethods.some(m=>['chien','nuong','rang'].includes(m));
+
+  const base=D.map((x,i)=>i).filter(i=>D[i].menuGroup===groupName&&!avoidNames.includes(D[i].n));
+  const clean=base.filter(i=>isCulinaryDailyOk(D[i]));
+  const pool=clean.length?clean:base;
+
+  const noIng=pool.filter(i=>!exIngs.includes(D[i].ing));
+  const noMethod=noIng.filter(i=>!exMethods.includes(baseMethod(D[i])));
+  const noAroma=noMethod.filter(i=>!dishAromatics(D[i]).some(a=>exAroma.includes(a)));
+
+  let preferred=noAroma;
+  if(groupName==='Món rau'){
+    const lightVeg=preferred.filter(i=>['luoc','hap','tron'].includes(baseMethod(D[i])));
+    const crispVeg=preferred.filter(i=>['luoc','xao','tron'].includes(baseMethod(D[i])));
+    if(hasRich&&lightVeg.length)preferred=lightVeg;
+    else if(hasFriedOrGrill&&crispVeg.length)preferred=crispVeg;
+  }else if(groupName==='Món canh'&&hasRich){
+    const lightS=preferred.filter(i=>isLightSoup(D[i]));
+    if(lightS.length)preferred=lightS;
+  }
+
+  const tiers=[
+    preferred.filter(i=>!recent(D[i].n)),
+    preferred,
+    noMethod.filter(i=>!recent(D[i].n)),
+    noMethod,
+    noIng.filter(i=>!recent(D[i].n)),
+    noIng,
+    pool
+  ];
+  const chosen=tiers.find(t=>t.length);
+  return chosen?chosen[Math.floor(Math.random()*chosen.length)]:null;
+}
 function suggest(){
   menu=[];
   ['Món mặn','Món cá','Món rau','Món canh'].forEach(g=>{
-    const idx=pick(g,menu.map(i=>D[i].n),menu.map(i=>D[i].ing));
+    const idx=smartPick(g,menu,menu.map(i=>D[i].n));
     if(idx!==null)menu.push(idx);
   });
   renderMenu();
@@ -631,7 +715,7 @@ function suggest(){
 function renderMenu(){$('menu').innerHTML=menu.map((idx,pos)=>card(idx,pos,false)).join('')}
 function changeDish(pos){
   const others=menu.filter((_,i)=>i!==pos);
-  const idx=pick(D[menu[pos]].menuGroup,menu.map(i=>D[i].n),others.map(i=>D[i].ing));
+  const idx=smartPick(D[menu[pos]].menuGroup,others,menu.map(i=>D[i].n));
   if(idx!==null){menu[pos]=idx;renderMenu()}
 }
 function suggestVeg(){
