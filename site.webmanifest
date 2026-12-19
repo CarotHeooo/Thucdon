@@ -1,0 +1,21 @@
+{
+  "name": "Hôm Nay Ăn Gì & Ăn Sáng TP.HCM",
+  "short_name": "Hôm Nay Ăn Gì",
+  "description": "Gợi ý mâm cơm mỗi ngày (mặn, cá, rau, canh, chay) và 66 quán ăn sáng đã xác minh tại 6 quận TP.HCM.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5ECDE",
+  "theme_color": "#2F5D46",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

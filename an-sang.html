@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ăn Sáng TP.HCM — Hôm Nay Ăn Gì</title>
+<meta name="description" content="66 quán ăn sáng đã xác minh tại 6 quận TP.HCM (Quận 1, 4, 5, 7, 8, 10). Lọc theo món, quận, giá, sao và mở Google Maps chỉ đường.">
+<meta name="theme-color" content="#4B3226">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Hôm Nay Ăn Gì">
+<meta property="og:title" content="Ăn Sáng TP.HCM — 66 Quán Ngon 6 Quận Đã Xác Minh">
+<meta property="og:description" content="Phở, bún bò, bánh mì, cơm tấm, hủ tiếu, chay, cà phê sáng tại Q1, Q4, Q5, Q7, Q8, Q10. Ưu tiên quán nhiều review và sao cao.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ăn Sáng TP.HCM — 66 Quán Ngon 6 Quận Đã Xác Minh">
+<meta name="twitter:description" content="Phở, bún bò, bánh mì, cơm tấm, hủ tiếu, chay, cà phê sáng tại Q1, Q4, Q5, Q7, Q8, Q10.">
+<meta name="twitter:image" content="assets/og-image.jpg">
 <style>
 *{box-sizing:border-box}
 html{font-size:17px}
@@ -172,8 +190,15 @@ button:active,.nav-link:active{transform:scale(.98)}
 .bf-stat b{display:block;font-size:18px;color:#5B3B2C;line-height:1.15;font-weight:800}
 .bf-stat span{display:block;font-size:11px;color:#735C4F;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bf-filters-card{background:#FFFDF9;border:1px solid #E3D5C0;border-radius:16px;padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:9px;box-shadow:0 2px 10px rgba(75,50,38,.06);width:100%;max-width:100%;overflow:hidden}
-.bf-page .search-input{width:100%;min-width:0;border:1.5px solid #D9C8B0;background:#FBF7F0;color:#2B1E17;border-radius:12px;font-size:15px}
+.bf-search-row{display:flex;align-items:stretch;gap:6px;width:100%;min-width:0}
+.bf-search-box{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
+.bf-page .search-input{width:100%;min-width:0;min-height:46px;padding:10px 36px 10px 12px;border:1.5px solid #D9C8B0;background:#FBF7F0;color:#2B1E17;border-radius:12px;font-size:16px;-webkit-appearance:none;appearance:none}
 .bf-page .search-input:focus-visible{outline:2.5px solid #D4943A;border-color:#6A4837}
+.bf-search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;min-height:28px;padding:0;border:0;border-radius:99px;background:#E5D7C3;color:#4B3226;font-size:16px;font-weight:800;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer}
+.bf-search-clear.show{display:inline-flex}
+.bf-search-btn{flex:none;background:#5B3B2C;color:#FFFDF8;border:0;border-radius:12px;padding:0 14px;min-height:46px;font-size:14.5px;font-weight:800;white-space:nowrap;cursor:pointer}
+.bf-search-hint{display:none;font-size:12.5px;font-weight:700;color:#4B3226;background:#F3EADE;border:1px solid #DECDB6;border-radius:10px;padding:5px 10px;margin-top:-2px}
+.bf-search-hint.show{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .bf-select-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
 @media(min-width:720px){.bf-select-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .bf-select-grid label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:#5E4639;min-width:0}
@@ -242,7 +267,14 @@ button:active,.nav-link:active{transform:scale(.98)}
     <div class="bf-stat"><b id="bfStatFav">0</b><span>Yêu thích</span></div>
   </div>
   <div class="bf-filters-card">
-    <input id="bfSearch" class="search-input" type="search" placeholder="Tìm tên quán, món ăn, đường, phường..." oninput="bfRender()">
+    <div class="bf-search-row">
+      <div class="bf-search-box">
+        <input id="bfSearch" class="search-input" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Tìm tên quán, món ăn, đường, quận" placeholder="Tìm tên quán, món ăn, đường, quận...">
+        <button type="button" class="bf-search-clear" id="bfSearchClear" aria-label="Xóa từ khóa tìm kiếm">×</button>
+      </div>
+      <button type="button" class="bf-search-btn" id="bfSearchBtn">Tìm</button>
+    </div>
+    <div id="bfSearchHint" class="bf-search-hint" aria-live="polite"></div>
     <div class="bf-district-chips" id="bfDistrictChips" aria-label="Lọc theo 6 quận"></div>
     <div class="bf-select-grid">
       <label>Loại món<select id="bfCat" onchange="bfRender()"><option value="">Tất cả loại món</option></select></label>
@@ -411,6 +443,45 @@ function bfInitFilters() {
     const cats = [...new Set(bfState.places.map(p => p.category))].sort((a,b) => a.localeCompare(b, 'vi'));
     catSel.innerHTML = '<option value="">Tất cả loại món</option>' + cats.map(c => `<option value="${bfEsc(c)}">${bfEsc(c)}</option>`).join('');
   }
+  const qEl = document.getElementById('bfSearch');
+  const qClr = document.getElementById('bfSearchClear');
+  const qBtn = document.getElementById('bfSearchBtn');
+  if (qEl && !qEl.dataset.bfBound) {
+    qEl.dataset.bfBound = '1';
+    const syncClear = () => { if (qClr) qClr.classList.toggle('show', qEl.value.length > 0); };
+    const runSearch = (scrollToResults) => {
+      syncClear();
+      bfRender();
+      if (scrollToResults) {
+        qEl.blur();
+        const info = document.getElementById('bfResultInfo');
+        if (info && info.scrollIntoView) info.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    };
+    ['input','change','search','keyup','compositionend'].forEach(ev => qEl.addEventListener(ev, () => runSearch(false)));
+    qEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); runSearch(true); }
+    });
+    if (qClr) qClr.addEventListener('click', () => { qEl.value = ''; runSearch(false); qEl.focus(); });
+    if (qBtn) qBtn.addEventListener('click', () => runSearch(true));
+    syncClear();
+  }
+}
+function bfExpandQuery(raw) {
+  let q = bfNorm(String(raw || '').trim());
+  q = q.replace(/\bq\.?\s*(10|[14578])\b/g, 'quan $1');
+  q = q.replace(/\b(cafe|coffee|cf)\b/g, 'ca phe');
+  q = q.replace(/\b(b\.\s*mi|bm)\b/g, 'banh mi');
+  q = q.replace(/\s+/g, ' ').trim();
+  return q;
+}
+function bfMatchSearch(p, rawQ) {
+  const q = bfExpandQuery(rawQ);
+  if (!q) return true;
+  const hay = bfNorm([p.name, p.address, p.ward_district, p.district, p.category, p.signature_dishes, p.review_summary, p.pros].join(' '));
+  if (hay.includes(q)) return true;
+  const tokens = q.split(' ').filter(Boolean);
+  return tokens.length > 0 && tokens.every(tok => hay.includes(tok));
 }
 function bfToggleFav(id) {
   if (bfFavs.has(id)) { bfFavs.delete(id); bfToast('Đã bỏ yêu thích'); }
@@ -421,7 +492,10 @@ function bfToggleFav(id) {
 function bfRender() {
   const qEl = document.getElementById('bfSearch');
   if (!qEl) return;
-  const q = bfNorm(qEl.value.trim());
+  const rawQ = qEl.value.trim();
+  const q = bfExpandQuery(rawQ);
+  const qClr = document.getElementById('bfSearchClear');
+  if (qClr) qClr.classList.toggle('show', qEl.value.length > 0);
   const cat = document.getElementById('bfCat').value;
   const price = document.getElementById('bfPrice').value;
   const minStar = parseFloat(document.getElementById('bfStar').value || '0');
@@ -442,10 +516,7 @@ function bfRender() {
     if (minStar && Number(p.rating) < minStar) return false;
     if (bfOpenOnly && bfIsOpenNow(p) !== true) return false;
     if (bfFavOnly && !bfFavs.has(p.id)) return false;
-    if (q) {
-      const hay = bfNorm([p.name, p.address, p.ward_district, p.category, p.signature_dishes, p.review_summary].join(' '));
-      if (!hay.includes(q)) return false;
-    }
+    if (q && !bfMatchSearch(p, rawQ)) return false;
     return true;
   });
 
@@ -462,6 +533,16 @@ function bfRender() {
 
   const info = document.getElementById('bfResultInfo');
   if (info) info.textContent = `Hiển thị ${list.length} / ${bfState.places.length} quán · Cập nhật ${BF_VERIFIED_DATE.split('-').reverse().join('/')}`;
+  const hint = document.getElementById('bfSearchHint');
+  if (hint) {
+    if (q) {
+      hint.classList.add('show');
+      hint.innerHTML = `<span>Tìm thấy <b>${list.length}</b> quán cho “${bfEsc(rawQ)}”</span>${list.length === 0 ? '<span>Thử từ ngắn hơn hoặc bỏ bộ lọc quận</span>' : ''}`;
+    } else {
+      hint.classList.remove('show');
+      hint.innerHTML = '';
+    }
+  }
 
   const grid = document.getElementById('bfList');
   if (!list.length) {
