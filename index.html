@@ -42,8 +42,15 @@ nav .ico{width:17px;height:17px;flex:none}
 #peopleValue{min-width:30px;text-align:center;font-size:19px;font-weight:800}
 .quay{flex:1;min-height:60px;padding:8px;background:#EEF3E3;color:#1E4D37;font-size:18px;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:0}
-#menu{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}
-@media(min-width:800px){.grid{grid-template-columns:1fr 1fr}#menu{grid-template-rows:repeat(2,minmax(0,1fr))}}
+#menu{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr)) auto;gap:6px}
+.tag.light{background:#F3E8C8;color:#6E4B00}
+.card.empty-slot{border-style:dashed;background:#F4F8EC;justify-content:center}
+.card.starch-card{padding:7px 12px}
+.starch-row{display:flex;align-items:center;gap:10px}
+.starch-row h3{flex:1}
+.starch-row button{min-height:40px;padding:6px 12px}
+#balanceLine{white-space:normal;text-align:right}
+@media(min-width:800px){.grid{grid-template-columns:1fr 1fr}#menu{grid-template-rows:repeat(2,minmax(0,1fr)) auto}.card.starch-card{grid-column:1/-1}}
 .card{background:#EEF3E3;border:1px solid #C3D2AC;border-radius:18px;padding:9px 12px;box-shadow:0 2px 10px rgba(30,77,55,.06);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .card>*{flex:none}
 .card-meta{display:flex;align-items:center;gap:8px;min-height:22px}
@@ -158,11 +165,46 @@ button:active,.nav-link:active{transform:scale(.98)}
   body.home-active{display:block;height:auto;overflow:visible}
   body.home-active main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
   #home{height:auto}
-  #menu{grid-template-rows:repeat(4,auto)}
+  #menu{grid-template-rows:repeat(4,auto) auto}
   .intro{display:flex}
 }
+
+/* UI fix index15 */
+body.home-active{display:block;height:auto;overflow:visible}
+#home{height:auto}
+header{padding:8px 12px 2px}
+h1{font-size:22px;line-height:1.25;display:flex;align-items:center;gap:8px}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#1E4D37;font-size:19px;flex:none}
+nav{margin:4px 12px 8px;padding:3px}
+nav button,nav a.nav-link{min-height:44px;font-size:14px}
+.intro{display:flex;align-items:center;gap:4px 8px;padding:0 2px 8px}
+.intro h2{order:1;font-size:20px}
+.intro-right{display:contents}
+.share-pill{order:2;margin-left:auto;min-height:36px;padding:6px 12px;background:#FBFDF6}
+#balanceLine{order:3;flex-basis:100%;font-size:13px;color:#3E5636}
+#menu{display:grid;grid-template-columns:1fr;grid-template-rows:none;gap:8px;flex:none}
+#menu .card{background:#FBFDF6;border:1px solid #A9C292;border-radius:16px;padding:10px 12px;overflow:visible;box-shadow:0 2px 8px rgba(30,77,55,.08)}
+.card-meta{min-height:22px}
+.tag{font-size:12.5px;padding:2px 9px}
+.tag.veg{background:#CDE8CF;color:#174D27}
+.tag.meat{background:#F3D3BE;color:#6E2A12}
+.tag.light{background:#EFD99A;color:#5C3D00}
+.tag.soup{background:#F6DFA9;color:#654205}
+.card .muted{font-size:13px;opacity:.72}
+.card h3{font-size:19px;margin:3px 0 2px}
+.card p{font-size:15px;margin-bottom:8px}
+.actions{gap:7px;margin-top:0}
+.actions button{min-height:44px;font-size:14.5px;padding:6px 4px}
+body.home-active main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.control{padding:6px;gap:8px;border-radius:16px;align-items:center}
+.people-label{display:none}
+.stepper{padding:3px}
+.stepper button{width:44px;height:44px;min-height:44px}
+.quay{min-height:52px;font-size:17px;border-radius:13px}
+@media(min-width:800px){#menu{grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-height:500px) and (orientation:landscape){#menu{grid-template-columns:1fr 1fr}.intro{display:flex}}
 </style>
-<meta name="description" content="Gợi ý mâm cơm mỗi ngày (mặn, cá, rau, canh, chay) và 66 quán ăn sáng đã xác minh tại 6 quận TP.HCM.">
+<meta name="description" content="Gợi ý mâm cơm mỗi ngày (mặn, món nhẹ, rau, canh, cơm và chay) và 66 quán ăn sáng đã xác minh tại 6 quận TP.HCM.">
 <meta name="theme-color" content="#1E4D37">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -174,20 +216,20 @@ button:active,.nav-link:active{transform:scale(.98)}
 <meta property="og:url" content="https://carotheooo.github.io/Thucdon/index.html">
 <meta property="og:image:secure_url" content="https://carotheooo.github.io/Thucdon/assets/og-image.jpg">
 <meta property="og:title" content="Hôm Nay Ăn Gì — Mâm Cơm Mỗi Ngày & Ăn Sáng TP.HCM">
-<meta property="og:description" content="Gợi ý mâm cơm mặn, cá, rau, canh, chay mỗi ngày và tra cứu 66 quán ăn sáng đã xác minh tại 6 quận TP.HCM.">
+<meta property="og:description" content="Gợi ý mâm cơm mặn, món nhẹ, rau, canh, cơm và chay mỗi ngày và tra cứu 66 quán ăn sáng đã xác minh tại 6 quận TP.HCM.">
 <meta property="og:image" content="https://carotheooo.github.io/Thucdon/assets/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hôm Nay Ăn Gì — Mâm Cơm Mỗi Ngày & Ăn Sáng TP.HCM">
-<meta name="twitter:description" content="Gợi ý mâm cơm mặn, cá, rau, canh, chay mỗi ngày và 66 quán ăn sáng đã xác minh tại 6 quận TP.HCM.">
+<meta name="twitter:description" content="Gợi ý mâm cơm mặn, món nhẹ, rau, canh, cơm và chay mỗi ngày và 66 quán ăn sáng đã xác minh tại 6 quận TP.HCM.">
 <meta name="twitter:image" content="https://carotheooo.github.io/Thucdon/assets/og-image.jpg">
 <style>.brand-logo-img{width:34px;height:34px;border-radius:9px;vertical-align:-8px;margin-right:8px;box-shadow:0 2px 6px rgba(31,36,33,.18);display:inline-block;object-fit:cover}</style>
 </head>
 <body class="home-active">
 
-<header><h1><img class="brand-logo-img" src="assets/icon-192.png" alt="Logo Hôm Nay Ăn Gì">Hôm Nay Ăn Gì</h1></header>
+<header><h1><span class="brand-mark" aria-hidden="true">🍚</span>Hôm Nay Ăn Gì</h1></header>
 <nav aria-label="Điều hướng chính">
   <button type="button" class="on" onclick="tab('home',this)">Hôm nay</button>
   <button type="button" onclick="tab('dishes',this)">Món ăn</button>
@@ -202,7 +244,7 @@ button:active,.nav-link:active{transform:scale(.98)}
     <div class="intro">
       <h2>Gợi ý hôm nay</h2>
       <div class="intro-right">
-        <p>mặn · cá · rau · canh</p>
+        <p id="balanceLine">mặn · nhẹ · rau · canh · cơm</p>
         <button type="button" class="share-pill" onclick="shareCurrentMenu(false)">↗ Chia sẻ</button>
       </div>
     </div>
@@ -478,6 +520,7 @@ for(let k=0;k<SOUP_PRO.length;k++){
     const supPro=['gà','tôm','nấm','trứng','đậu hũ','thịt bằm'];
     supBase.forEach((b,i)=>{
       const p=supPro[(i+k)%supPro.length];
+      if(b[0]===p)return;
       soupCand.push({n:'Súp '+b[0]+' '+p,g:'Món canh',r:b[1],cat:'soup',ing:b[0],q:110,method:'Nấu súp',
         extra:p+', hành lá, tiêu, bột năng',veg:p==='đậu hũ'||p==='nấm',time:'Chuẩn bị 12 phút · Nấu 20 phút',diff:'Dễ',
         steps:['Sơ chế '+b[0]+' và '+p+', cắt hạt lựu hoặc thái nhỏ.','Nấu nước dùng, cho '+b[0]+' vào nấu mềm, thêm '+p+' nấu chín.','Hòa bột năng với nước, cho từ từ vào khuấy đến khi súp sánh nhẹ.','Nêm vừa ăn, rắc tiêu và hành lá.']});
@@ -529,18 +572,276 @@ const ROLL_BASE=[['đậu hũ','Cả 3 miền'],['tôm','Nam'],['thịt heo lu�
   });
 });
 fillTo(lightCand,72);
+
+/* ---------- MÓN NHẸ BỔ SUNG: gỏi/nộm, đồ chua, đậu hũ/trứng/nấm, rau chấm, cuốn ---------- */
+function lightDish(n,r,ing,q,type,method,extra,opts){
+  opts=opts||{};
+  const stepsByType={
+    thanh:['Sơ chế '+ing+', rửa sạch, thái sợi hoặc cắt miếng vừa ăn, để ráo; ngâm nước đá nếu cần giòn.','Pha nước trộn chua ngọt với '+extra+', nêm nhạt hơn món mặn chính.','Trộn đều, để 5 phút cho thấm nhưng không để ra nước.','Rắc đậu phộng rang hoặc rau thơm nếu có, ăn ngay để giữ độ giòn.'],
+    chua:['Sơ chế '+ing+', rửa sạch, cắt miếng vừa ăn và để thật ráo.','Pha nước ngâm với '+extra+', nêm chua mặn vừa phải.','Ngâm hoặc trộn đều, để thấm ít nhất 30 phút; món muối chua để lâu hơn theo độ chua mong muốn.','Dọn lượng nhỏ ăn kèm món kho hoặc món chiên để chống ngán, không ăn thay rau chính.'],
+    dam:['Sơ chế '+ing+', để ráo; chuẩn bị '+extra+'.','Chế biến theo kiểu '+method.toLowerCase()+' lửa vừa đến khi vừa chín, giữ món mềm và thanh.','Nêm nhạt hơn món mặn chính vì đây là món đạm phụ.','Dọn nóng ăn kèm cơm, rau chính và canh nếu có.'],
+    rau:['Nhặt rửa sạch '+ing+', cắt khúc vừa ăn.','Luộc hoặc hấp với chút muối đến khi vừa chín tới, vớt ra để ráo.','Pha nước chấm với '+extra+', nêm vừa miệng.','Dọn nóng, chấm nhẹ tay để không làm mâm cơm thêm mặn.'],
+    cuon:['Chuẩn bị '+ing+' chín vừa ăn, rau sống rửa sạch, bún trụng qua nước sôi nếu dùng.','Làm ẩm bánh tráng, xếp rau, bún và nhân thành hàng gọn.','Cuốn chặt tay, cắt đôi nếu cuốn lớn.','Chấm nước mắm chua ngọt, tương đậu hoặc nước chấm đi kèm; đã có bún và bánh tráng nên giảm cơm.']
+  };
+  return {n:n,g:'Món nhẹ',r:r,cat:'light',ing:ing,q:q,method:method,extra:extra,
+    veg:!!opts.veg,lightType:type,carb:!!opts.carb,salt:opts.salt||'',
+    prov:opts.prov,season:opts.season||'Quanh năm',
+    time:opts.time||(type==='chua'?'Chuẩn bị 15 phút · Nấu 0 phút':'Chuẩn bị 15 phút · Nấu 10 phút'),
+    diff:opts.diff||'Dễ',steps:stepsByType[type]||stepsByType.thanh};
+}
+const LIGHT2=[];
+const GOI2=[
+ ['Nộm su hào cà rốt','Bắc','su hào',1],['Nộm hoa chuối đậu phộng','Bắc','hoa chuối',1],['Nộm rau muống kinh giới','Bắc','rau muống',1],
+ ['Nộm giá đỗ hẹ','Bắc','giá đỗ',1],['Nộm dưa chuột cà rốt','Bắc','dưa leo',1],['Nộm bắp cải cà rốt','Bắc','bắp cải',1],
+ ['Nộm gà xé phay','Bắc','gà xé',0],['Nộm tai heo hoa chuối','Bắc','tai heo',0],['Nộm sứa dưa chuột','Bắc','sứa',0],
+ ['Nộm đậu que','Bắc','đậu que',1],['Nộm măng tươi','Bắc','măng tươi',1],['Nộm củ sen','Bắc','củ sen',1],
+ ['Nộm rau càng cua trứng','Bắc','rau càng cua',0],['Nộm đu đủ bò khô','Bắc','đu đủ xanh',0],['Nộm xoài xanh tôm khô','Bắc','xoài xanh',0],
+ ['Nộm khế chua','Bắc','khế chua',1],['Nộm bưởi tôm','Bắc','bưởi',0],['Nộm mít non','Bắc','mít non',1],
+ ['Nộm nấm bào ngư','Bắc','nấm bào ngư',1],['Nộm nấm kim châm','Bắc','nấm kim châm',1],['Nộm rong biển dưa chuột','Bắc','rong biển',1],
+ ['Gỏi mít non tôm thịt','Trung','mít non',0],['Gỏi sứa xoài xanh','Trung','sứa',0],['Gỏi hoa chuối tôm','Trung','hoa chuối',0],
+ ['Gỏi rau muống tôm','Trung','rau muống',0],['Gỏi đu đủ tôm','Trung','đu đủ xanh',0],['Gỏi xoài hải sản','Trung','xoài xanh',0],
+ ['Gỏi ngó sen tôm','Trung','ngó sen',0],['Gỏi bắp chuối gà','Trung','hoa chuối',0],['Gỏi đậu rồng','Trung','đậu rồng',1],
+ ['Gỏi măng cụt gà','Trung','măng cụt',0],['Gỏi nấm tràm','Trung','nấm tràm',1],['Gỏi rong biển tôm','Trung','rong biển',0],
+ ['Gỏi dưa leo mực','Trung','dưa leo',0],['Gỏi khế thịt bò','Trung','khế chua',0],['Gỏi rau càng cua tôm','Trung','rau càng cua',0],
+ ['Gỏi ngó sen tôm thịt','Nam','ngó sen',0],['Gỏi củ hủ dừa tôm thịt','Nam','củ hủ dừa',0],['Gỏi bưởi tôm thịt','Nam','bưởi',0],
+ ['Gỏi xoài xanh khô cá sặc','Nam','xoài xanh',0],['Gỏi cóc tôm khô','Nam','cóc',0],['Gỏi đu đủ ba khía','Nam','đu đủ xanh',0],
+ ['Gỏi bông súng tôm','Nam','bông súng',0],['Gỏi rau càng cua thịt bò','Nam','rau càng cua',0],['Gỏi gà bắp cải','Nam','gà xé',0],
+ ['Gỏi vịt bắp cải','Nam','vịt',0],['Gỏi tôm xoài','Nam','tôm',0],['Gỏi mực xoài xanh','Nam','mực ống',0],
+ ['Gỏi nấm bào ngư chua ngọt','Nam','nấm bào ngư',1],['Gỏi đậu đũa tôm khô','Nam','đậu đũa',0],['Gỏi hoa chuối cá cơm','Nam','hoa chuối',0],
+ ['Gỏi măng cụt tôm','Nam','măng cụt',0],['Gỏi dưa leo trứng','Nam','dưa leo',0],['Gỏi cà rốt củ cải','Nam','cà rốt',1],
+ ['Gỏi su hào tôm','Nam','su hào',0],['Gỏi giá hẹ tôm','Nam','giá đỗ',0],['Gỏi đậu que tôm','Nam','đậu que',0],
+ ['Gỏi bông cải xanh','Cả 3 miền','bông cải xanh',1],['Gỏi đậu Hà Lan','Cả 3 miền','đậu Hà Lan',1],['Gỏi măng tây','Cả 3 miền','măng tây',1]
+];
+GOI2.forEach(a=>LIGHT2.push(lightDish(a[0],a[1],a[2],75,'thanh',a[0].startsWith('Nộm')?'Nộm':'Gỏi',
+ 'chanh, đường, tỏi, ớt, đậu phộng rang, rau thơm',{veg:!!a[3],salt:/khô|ba khía|bò khô/.test(a[0])?'cao':'',
+ season:/măng cụt|bông súng/.test(a[0])?'Hè':'Quanh năm'})));
+const CHUA2=[
+ ['Cà pháo muối xổi','Bắc','cà pháo'],['Cà pháo ngâm mắm tỏi','Bắc','cà pháo'],['Dưa cải muối','Bắc','dưa cải'],
+ ['Dưa cải trộn tỏi ớt','Bắc','dưa cải'],['Hành củ muối chua','Bắc','hành củ'],['Hành tím ngâm chua ngọt','Bắc','hành tím'],
+ ['Su hào cà rốt muối xổi','Bắc','su hào'],['Bắp cải muối rau răm','Bắc','bắp cải'],['Cải thảo muối xổi','Bắc','cải thảo'],
+ ['Măng muối chua','Bắc','măng tươi'],['Củ cải trắng ngâm chua','Bắc','củ cải trắng'],['Dưa chuột muối xổi','Bắc','dưa leo'],
+ ['Dưa món thập cẩm','Trung','đu đủ xanh'],['Dưa góp đu đủ cà rốt','Trung','đu đủ xanh'],['Cà pháo muối kiểu Trung','Trung','cà pháo'],
+ ['Măng chua ngâm ớt','Trung','măng tươi'],['Dưa cải muối chua cay','Trung','dưa cải'],['Hành tím ngâm giấm','Trung','hành tím'],
+ ['Đu đủ ngâm chua ngọt','Trung','đu đủ xanh'],['Củ kiệu ngâm chua ngọt','Nam','củ kiệu'],['Dưa giá muối chua','Nam','giá đỗ'],
+ ['Giá hẹ muối chua','Nam','giá đỗ'],['Dưa leo ngâm chua ngọt','Nam','dưa leo'],['Dưa leo muối xổi','Nam','dưa leo'],
+ ['Cà rốt củ cải ngâm chua','Nam','cà rốt'],['Su hào ngâm chua ngọt','Nam','su hào'],['Đu đủ xanh ngâm mắm','Nam','đu đủ xanh'],
+ ['Cà pháo ngâm chua ngọt','Nam','cà pháo'],['Bắp cải ngâm chua ngọt','Nam','bắp cải'],['Rau muống ngâm chua','Nam','rau muống'],
+ ['Ớt tỏi ngâm giấm','Cả 3 miền','ớt'],['Tỏi ngâm giấm','Cả 3 miền','tỏi'],['Dưa hành ngâm chua','Bắc','hành củ'],
+ ['Củ kiệu muối chua','Trung','củ kiệu'],['Dưa món ngâm nước mắm','Trung','củ cải trắng'],['Khế ngâm chua ngọt','Nam','khế chua']
+];
+CHUA2.forEach(a=>LIGHT2.push(lightDish(a[0],a[1],a[2],/ớt tỏi|tỏi ngâm/.test(a[0])?15:45,'chua',
+ /muối/.test(a[0])?'Muối chua':'Ngâm chua','muối, đường, giấm hoặc nước mắm, tỏi, ớt',
+ {veg:!/ngâm mắm|nước mắm/.test(a[0]),salt:/ngâm mắm|nước mắm/.test(a[0])?'cao':''})));
+const DAM2=[
+ ['Đậu hũ non hấp nấm','Cả 3 miền','đậu hũ non',75,'Hấp','nấm hương, hành lá, nước tương',1],
+ ['Đậu hũ non hấp trứng','Cả 3 miền','đậu hũ non',75,'Hấp','trứng gà, hành lá, nước tương',0],
+ ['Đậu hũ hấp hành','Bắc','đậu phụ',75,'Hấp','hành lá, nước tương, tiêu',1],
+ ['Đậu phụ rán tẩm hành','Bắc','đậu phụ',75,'Chiên','hành lá, nước mắm hoặc nước tương',1],
+ ['Đậu hũ chiên chấm tương','Nam','đậu hũ',75,'Chiên','tương hột, ớt, hành lá',1],
+ ['Đậu hũ sốt nấm','Cả 3 miền','đậu hũ',75,'Sốt','nấm hương, hành tím, nước tương',1],
+ ['Đậu hũ trứng hấp nấm','Cả 3 miền','đậu hũ trứng',75,'Hấp','nấm kim châm, hành lá, nước tương',0],
+ ['Trứng hấp đậu hũ','Cả 3 miền','trứng gà',0.5,'Hấp','đậu hũ non, hành lá, tiêu',0],
+ ['Trứng chưng thịt nấm mèo','Nam','trứng vịt',0.5,'Hấp','thịt heo bằm, nấm mèo, hành lá',0],
+ ['Trứng hấp vân','Bắc','trứng gà',0.5,'Hấp','giò sống, nấm hương, cà rốt',0],
+ ['Trứng cuộn hành','Cả 3 miền','trứng gà',0.5,'Chiên','hành lá, tiêu, nước mắm',0],
+ ['Trứng cuộn rong biển','Cả 3 miền','trứng gà',0.5,'Chiên','rong biển, hành lá, mè rang',0],
+ ['Trứng luộc chấm muối tiêu','Cả 3 miền','trứng gà',0.5,'Luộc','muối tiêu chanh, rau răm',0],
+ ['Trứng cút luộc chấm muối tiêu','Nam','trứng cút',2,'Luộc','muối tiêu chanh, rau răm',0],
+ ['Nấm kim châm hấp tỏi','Cả 3 miền','nấm kim châm',70,'Hấp','tỏi, hành lá, nước tương',1],
+ ['Nấm bào ngư hấp gừng','Cả 3 miền','nấm bào ngư',70,'Hấp','gừng, hành lá, nước tương',1],
+ ['Nấm đùi gà áp chảo','Cả 3 miền','nấm đùi gà',70,'Chiên','tỏi, tiêu, nước tương',1],
+ ['Nấm hương hấp đậu hũ','Bắc','nấm hương',60,'Hấp','đậu hũ non, hành lá, gừng',1],
+ ['Chả đậu phụ lá lốt','Bắc','đậu phụ',70,'Chiên','lá lốt, nấm mèo, hành tím',1],
+ ['Đậu hũ cuốn lá lốt','Nam','đậu hũ',70,'Chiên','lá lốt, sả, đậu phộng',1],
+ ['Đậu phộng rang tỏi ớt','Trung','đậu phộng',20,'Rang','tỏi, ớt, muối',1],
+ ['Lạc rang muối','Bắc','đậu phộng',20,'Rang','muối hạt',1],
+ ['Mè rang muối','Bắc','mè',15,'Rang','muối hạt',1],
+ ['Chả cá hấp','Trung','chả cá',60,'Hấp','hành lá, tiêu, nước mắm tỏi ớt',0],
+ ['Chả trứng hấp','Nam','trứng vịt',0.5,'Hấp','thịt heo bằm, nấm mèo, miến',0],
+ ['Giò lụa hấp','Bắc','giò lụa',50,'Hấp','tiêu, nước mắm tỏi ớt',0],
+ ['Chả quế chiên','Bắc','chả quế',50,'Chiên','tiêu, nước mắm tỏi ớt',0],
+ ['Nem chua ăn kèm rau thơm','Trung','nem chua',40,'Trộn','tỏi, ớt, rau thơm',0],
+ ['Đậu hũ non sốt tương gừng','Nam','đậu hũ non',75,'Sốt','nước tương, gừng, hành lá',1],
+ ['Đậu phụ om nấm','Bắc','đậu phụ',75,'Om','nấm hương, tương bần, gừng',1],
+ ['Trứng chiên đậu hũ','Cả 3 miền','trứng gà',0.5,'Chiên','đậu hũ non, hành lá, tiêu',0],
+ ['Nấm rơm hấp đậu hũ','Nam','nấm rơm',70,'Hấp','đậu hũ non, hành lá, tiêu',1]
+];
+DAM2.forEach(a=>LIGHT2.push(lightDish(a[0],a[1],a[2],a[3],'dam',a[4],a[5],
+ {veg:!!a[6],salt:/giò lụa|chả quế|nem chua/.test(a[0])?'cao':''})));
+const RAUCHAM2=[
+ ['Đậu bắp luộc chấm chao','Nam','đậu bắp','chao, ớt, đường'],['Đậu que luộc chấm tương','Bắc','đậu que','tương bần, tỏi, ớt'],
+ ['Bông cải hấp chấm tương','Cả 3 miền','bông cải xanh','nước tương, tỏi, mè rang'],['Su su luộc chấm muối vừng','Bắc','su su','muối vừng'],
+ ['Bắp cải luộc chấm trứng','Bắc','bắp cải','trứng luộc dầm nước mắm'],['Rau muống luộc chấm tương','Bắc','rau muống','tương bần, tỏi, ớt'],
+ ['Khoai lang hấp','Cả 3 miền','khoai lang','muối mè'],['Bắp luộc','Cả 3 miền','bắp nếp','muối mè'],
+ ['Củ sen hấp','Nam','củ sen','nước tương, hành lá'],['Măng tây hấp tỏi','Cả 3 miền','măng tây','tỏi, nước tương'],
+ ['Đậu Hà Lan hấp','Bắc','đậu Hà Lan','muối, tiêu'],['Cà rốt hấp chấm tương','Cả 3 miền','cà rốt','tương đậu, mè rang'],
+ ['Bí xanh hấp chấm tương','Cả 3 miền','bí xanh','nước tương, gừng'],['Bầu hấp chấm chao','Nam','bầu','chao, ớt'],
+ ['Khổ qua hấp chấm chao','Nam','khổ qua','chao, ớt, đường'],['Cà tím hấp mỡ hành','Nam','cà tím','hành lá, nước tương'],
+ ['Đậu đũa luộc chấm chao','Nam','đậu đũa','chao, ớt'],['Rau lang luộc chấm tương','Cả 3 miền','rau lang','tương bần, tỏi'],
+ ['Cải ngọt luộc chấm tương','Cả 3 miền','cải ngọt','nước tương, tỏi'],['Bông cải trắng hấp chấm tương','Cả 3 miền','bông cải trắng','nước tương, mè rang'],
+ ['Ngó sen luộc chấm tương','Nam','ngó sen','tương hột, đậu phộng'],['Măng tươi luộc chấm mắm tôm','Bắc','măng tươi','mắm tôm, chanh, ớt'],
+ ['Chuối xanh luộc chấm tương','Bắc','chuối xanh','tương bần, gừng'],['Khoai môn hấp','Nam','khoai môn','muối mè'],
+ ['Sắn hấp','Cả 3 miền','sắn','muối mè'],['Bắp non hấp','Cả 3 miền','bắp non','muối, tiêu']
+];
+RAUCHAM2.forEach(a=>LIGHT2.push(lightDish(a[0],a[1],a[2],80,'rau',/hấp/.test(a[0])?'Hấp':'Luộc',a[3],
+ {veg:!/trứng|mắm tôm/.test(a[0]+a[3]),carb:/khoai|sắn/.test(a[2])||a[2]==='bắp nếp',salt:/mắm tôm/.test(a[3])?'cao':''})));
+const CUON2=[
+ ['Gỏi cuốn tôm thịt','Nam','tôm',0],['Gỏi cuốn chay đậu hũ nấm','Nam','đậu hũ',1],['Cuốn diếp tôm thịt','Bắc','tôm',0],
+ ['Phở cuốn thịt bò','Bắc','thịt bò',0],['Bánh tráng cuốn thịt luộc','Trung','thịt heo luộc',0],['Cuốn cá hấp rau sống','Trung','cá hấp',0],
+ ['Cuốn nấm rau củ','Cả 3 miền','nấm bào ngư',1],['Bò bía mặn','Nam','lạp xưởng',0],['Bò bía chay','Nam','đậu hũ',1],
+ ['Nem cuốn tôm thịt','Bắc','tôm',0],['Cuốn gà xé rau thơm','Cả 3 miền','gà xé',0],['Cuốn trứng rau sống','Cả 3 miền','trứng chiên',0],
+ ['Cuốn đậu hũ rau sống','Cả 3 miền','đậu hũ',1],['Cuốn cá cơm rau sống','Trung','cá cơm',0],['Cuốn thịt nướng rau sống','Trung','thịt heo nướng',0],
+ ['Cuốn chả cá rau sống','Trung','chả cá',0],['Cuốn nấm kim châm','Cả 3 miền','nấm kim châm',1],['Cuốn rau củ chấm tương đậu','Cả 3 miền','cà rốt',1]
+];
+CUON2.forEach(a=>LIGHT2.push(lightDish(a[0],a[1],a[2],80,'cuon','Cuốn',
+ 'bánh tráng, rau sống, bún, nước chấm',{veg:!!a[3],carb:true,salt:/lạp xưởng/.test(a[2])?'cao':'',diff:'Trung bình'})));
+fillTo(LIGHT2,LIGHT2.length);
+
+
+const LIGHT3=[
+ lightDish('Gỏi vả tôm thịt','Trung','trái vả',75,'thanh','Gỏi','chanh, đường, tỏi, ớt, đậu phộng rang, rau thơm',{}),
+ lightDish('Gỏi mít non cá cơm','Trung','mít non',75,'thanh','Gỏi','chanh, đường, tỏi, ớt, đậu phộng rang, rau thơm',{}),
+ lightDish('Gỏi rau muống mực','Trung','rau muống',75,'thanh','Gỏi','chanh, đường, tỏi, ớt, đậu phộng rang, rau thơm',{}),
+ lightDish('Gỏi đu đủ mực','Trung','đu đủ xanh',75,'thanh','Gỏi','chanh, đường, tỏi, ớt, đậu phộng rang, rau thơm',{}),
+ lightDish('Gỏi hoa chuối cá cơm','Trung','hoa chuối',75,'thanh','Gỏi','chanh, đường, tỏi, ớt, đậu phộng rang, rau thơm',{}),
+ lightDish('Gỏi sứa rau thơm','Trung','sứa',75,'thanh','Gỏi','chanh, đường, tỏi, ớt, đậu phộng rang, rau thơm',{}),
+ lightDish('Măng chua trộn tôm','Trung','măng chua',60,'chua','Trộn','tỏi, ớt, đường, rau thơm',{}),
+ lightDish('Cà pháo ngâm mắm kiểu Trung','Trung','cà pháo',45,'chua','Ngâm chua','nước mắm, tỏi, ớt, đường',{salt:'cao'}),
+ lightDish('Đậu hũ hấp nấm tràm','Trung','đậu hũ',75,'dam','Hấp','nấm tràm, hành lá, nước tương',{veg:true}),
+ lightDish('Trứng hấp nấm tràm','Trung','trứng gà',0.5,'dam','Hấp','nấm tràm, hành lá, tiêu',{}),
+ lightDish('Nấm tràm hấp hành','Trung','nấm tràm',70,'dam','Hấp','hành lá, gừng, nước tương',{veg:true}),
+ lightDish('Rau lang luộc chấm mắm nêm','Trung','rau lang',80,'rau','Luộc','mắm nêm, tỏi, ớt, thơm',{salt:'cao'}),
+ lightDish('Đậu bắp luộc chấm mắm nêm','Trung','đậu bắp',80,'rau','Luộc','mắm nêm, tỏi, ớt, thơm',{salt:'cao'}),
+ lightDish('Cà tím hấp chấm mắm nêm','Trung','cà tím',80,'rau','Hấp','mắm nêm, tỏi, ớt, thơm',{salt:'cao'}),
+ lightDish('Bánh tráng cuốn cá nục hấp','Trung','cá nục',80,'cuon','Cuốn','bánh tráng, rau sống, bún, nước chấm',{carb:true}),
+ lightDish('Cuốn thịt luộc rau sống','Trung','thịt heo luộc',80,'cuon','Cuốn','bánh tráng, rau sống, bún, nước chấm',{carb:true}),
+ lightDish('Gỏi đậu rồng tôm','Trung','đậu rồng',75,'thanh','Gỏi','chanh, đường, tỏi, ớt, đậu phộng rang, rau thơm',{}),
+ lightDish('Gỏi măng tươi tôm','Trung','măng tươi',75,'thanh','Gỏi','chanh, đường, tỏi, ớt, đậu phộng rang, rau thơm',{}),
+ lightDish('Đậu hũ non hấp tôm','Nam','đậu hũ non',75,'dam','Hấp','tôm, hành lá, nước tương',{}),
+ lightDish('Đậu hũ hấp thịt bằm','Cả 3 miền','đậu hũ',75,'dam','Hấp','thịt heo bằm, hành lá, tiêu',{}),
+ lightDish('Trứng hấp tôm','Nam','trứng gà',0.5,'dam','Hấp','tôm, hành lá, tiêu',{}),
+ lightDish('Trứng hấp nấm','Cả 3 miền','trứng gà',0.5,'dam','Hấp','nấm hương, hành lá, tiêu',{}),
+ lightDish('Nấm kim châm hấp trứng','Cả 3 miền','nấm kim châm',70,'dam','Hấp','trứng gà, hành lá, nước tương',{}),
+ lightDish('Chả đậu hũ nấm','Bắc','đậu phụ',70,'dam','Chiên','nấm mèo, nấm hương, hành tím',{veg:true}),
+ lightDish('Đậu phụ sốt nấm hương','Bắc','đậu phụ',75,'dam','Sốt','nấm hương, hành tím, nước tương',{veg:true}),
+ lightDish('Nấm đùi gà hấp sả','Nam','nấm đùi gà',70,'dam','Hấp','sả, gừng, hành lá',{veg:true}),
+ lightDish('Nấm bào ngư hấp lá chuối','Nam','nấm bào ngư',70,'dam','Hấp','lá chuối, gừng, sả',{veg:true}),
+ lightDish('Đậu hũ non hấp rau củ','Cả 3 miền','đậu hũ non',75,'dam','Hấp','cà rốt, đậu Hà Lan, hành lá',{veg:true}),
+ lightDish('Trứng cuộn nấm','Cả 3 miền','trứng gà',0.5,'dam','Chiên','nấm kim châm, hành lá, tiêu',{}),
+ lightDish('Đậu hũ trứng sốt nấm','Nam','đậu hũ trứng',75,'dam','Sốt','nấm linh chi, hành lá, nước tương',{})
+];
+fillTo(LIGHT3,LIGHT3.length);
+
+
+const LIGHT4=[
+ // Salad / cắt mỏng trộn
+ lightDish('Salad xà lách cà chua dưa leo','Cả 3 miền','xà lách',80,'thanh','Trộn','cà chua, dưa leo, hành tây, dầu giấm',{veg:true}),
+ lightDish('Xà lách trộn dầu giấm','Cả 3 miền','xà lách',80,'thanh','Trộn','cà chua, dưa leo, hành tây, dầu giấm',{veg:true}),
+ lightDish('Dưa leo cà chua cắt mỏng trộn dầu giấm','Cả 3 miền','dưa leo',80,'thanh','Trộn','cà chua cắt mỏng, hành tây, dầu giấm',{veg:true}),
+ lightDish('Cà chua cắt mỏng trộn hành tây','Cả 3 miền','cà chua',80,'thanh','Trộn','hành tây cắt mỏng, dầu giấm, rau thơm',{veg:true}),
+ lightDish('Salad xà lách trứng luộc','Cả 3 miền','xà lách',80,'thanh','Trộn','trứng luộc, cà chua, dưa leo, dầu giấm',{}),
+ lightDish('Salad bắp cải cà rốt','Cả 3 miền','bắp cải',80,'thanh','Trộn','cà rốt cắt sợi, dầu giấm, mè rang',{veg:true}),
+ lightDish('Salad đậu que cà chua','Cả 3 miền','đậu que',80,'thanh','Trộn','cà chua, hành tây, dầu giấm',{veg:true}),
+ lightDish('Salad rau càng cua cà chua','Nam','rau càng cua',70,'thanh','Trộn','cà chua, hành tây, dầu giấm',{veg:true}),
+ lightDish('Salad bông cải xanh cà rốt','Cả 3 miền','bông cải xanh',80,'thanh','Trộn','cà rốt, dầu giấm, mè rang',{veg:true}),
+ lightDish('Salad nấm kim châm dưa leo','Cả 3 miền','nấm kim châm',70,'thanh','Trộn','dưa leo, cà rốt, dầu mè, mè rang',{veg:true}),
+ lightDish('Salad đậu hũ non cà chua','Cả 3 miền','đậu hũ non',75,'thanh','Trộn','cà chua, hành tây, nước tương, dầu mè',{veg:true}),
+ lightDish('Salad giá đỗ dưa leo','Cả 3 miền','giá đỗ',80,'thanh','Trộn','dưa leo, cà rốt, dầu giấm',{veg:true}),
+ lightDish('Salad củ sen dưa leo','Nam','củ sen',80,'thanh','Trộn','dưa leo, cà rốt, dầu giấm',{veg:true}),
+ lightDish('Salad ngó sen cà rốt','Nam','ngó sen',80,'thanh','Trộn','cà rốt, rau thơm, dầu giấm',{veg:true}),
+ lightDish('Salad xoài xanh dưa leo','Nam','xoài xanh',80,'thanh','Trộn','dưa leo, rau thơm, nước mắm chua ngọt',{}),
+ lightDish('Salad khoai tây trứng','Cả 3 miền','khoai tây',80,'thanh','Trộn','trứng luộc, dưa leo, sốt mayonnaise',{carb:true}),
+ // Gỏi / nộm thanh
+ lightDish('Gỏi xà lách xoong tôm','Nam','cải xoong',75,'thanh','Gỏi','tôm, chanh, đường, tỏi, ớt, đậu phộng rang',{}),
+ lightDish('Nộm xà lách xoong thịt bò','Bắc','cải xoong',75,'thanh','Nộm','thịt bò, chanh, tỏi, ớt, đậu phộng rang',{}),
+ lightDish('Gỏi rau muống chẻ tôm thịt','Nam','rau muống',75,'thanh','Gỏi','tôm, thịt heo luộc, chanh, tỏi, ớt, đậu phộng rang',{}),
+ lightDish('Gỏi đậu bắp tôm','Nam','đậu bắp',75,'thanh','Gỏi','tôm, chanh, tỏi, ớt, rau thơm',{}),
+ lightDish('Gỏi bầu tôm khô','Nam','bầu',75,'thanh','Gỏi','tôm khô, chanh, tỏi, ớt, rau thơm',{salt:'cao'}),
+ lightDish('Gỏi bí xanh tôm','Cả 3 miền','bí xanh',75,'thanh','Gỏi','tôm, chanh, tỏi, ớt, rau thơm',{}),
+ lightDish('Gỏi dưa leo tôm khô','Nam','dưa leo',75,'thanh','Gỏi','tôm khô, chanh, tỏi, ớt, rau thơm',{salt:'cao'}),
+ lightDish('Nộm su su cà rốt','Bắc','su su',75,'thanh','Nộm','cà rốt, chanh, tỏi, ớt, đậu phộng rang',{veg:true}),
+ lightDish('Nộm củ cải cà rốt','Bắc','củ cải trắng',75,'thanh','Nộm','cà rốt, chanh, tỏi, ớt, rau thơm',{veg:true}),
+ lightDish('Nộm hành tây rau thơm','Cả 3 miền','hành tây',60,'thanh','Nộm','chanh, đường, tỏi, ớt, rau thơm',{veg:true}),
+ lightDish('Gỏi nấm tuyết dưa leo','Cả 3 miền','nấm tuyết',70,'thanh','Gỏi','dưa leo, cà rốt, chanh, tỏi, ớt',{veg:true}),
+ lightDish('Gỏi đậu hũ chiên rau thơm','Cả 3 miền','đậu hũ',75,'thanh','Gỏi','rau thơm, chanh, tỏi, ớt, đậu phộng rang',{veg:true}),
+ lightDish('Gỏi trứng luộc rau thơm','Cả 3 miền','trứng gà',0.5,'thanh','Gỏi','rau thơm, hành tây, chanh, tỏi, ớt',{}),
+ // Hấp nhẹ
+ lightDish('Bầu hấp tôm','Nam','bầu',80,'rau','Hấp','tôm, hành lá, tiêu',{}),
+ lightDish('Bầu hấp thịt bằm','Cả 3 miền','bầu',80,'rau','Hấp','thịt heo bằm, hành lá, tiêu',{}),
+ lightDish('Bí xanh hấp tôm','Cả 3 miền','bí xanh',80,'rau','Hấp','tôm, hành lá, gừng',{}),
+ lightDish('Mướp hấp nấm','Cả 3 miền','mướp',80,'rau','Hấp','nấm rơm, hành lá, tiêu',{veg:true}),
+ lightDish('Đậu hũ non hấp hành gừng','Cả 3 miền','đậu hũ non',75,'dam','Hấp','hành lá, gừng, nước tương',{veg:true}),
+ lightDish('Đậu hũ non hấp tôm nấm','Nam','đậu hũ non',75,'dam','Hấp','tôm, nấm rơm, hành lá',{}),
+ lightDish('Trứng hấp nấm kim châm','Cả 3 miền','trứng gà',0.5,'dam','Hấp','nấm kim châm, hành lá, tiêu',{}),
+ lightDish('Trứng hấp đậu Hà Lan','Bắc','trứng gà',0.5,'dam','Hấp','đậu Hà Lan, hành lá, tiêu',{}),
+ lightDish('Nấm kim châm hấp hành','Cả 3 miền','nấm kim châm',70,'dam','Hấp','hành lá, nước tương, dầu mè',{veg:true}),
+ lightDish('Nấm bào ngư hấp hành gừng','Cả 3 miền','nấm bào ngư',70,'dam','Hấp','hành lá, gừng, nước tương',{veg:true}),
+ lightDish('Bông cải xanh hấp tỏi','Cả 3 miền','bông cải xanh',80,'rau','Hấp','tỏi, nước tương, mè rang',{veg:true}),
+ lightDish('Đậu que hấp tỏi','Cả 3 miền','đậu que',80,'rau','Hấp','tỏi, nước tương',{veg:true}),
+ lightDish('Đậu bắp hấp hành','Nam','đậu bắp',80,'rau','Hấp','hành lá, nước tương',{veg:true}),
+ lightDish('Su su hấp tôm','Bắc','su su',80,'rau','Hấp','tôm, hành lá, tiêu',{}),
+ lightDish('Cải thảo hấp nấm','Bắc','cải thảo',80,'rau','Hấp','nấm hương, hành lá, nước tương',{veg:true}),
+ lightDish('Măng tây hấp trứng','Cả 3 miền','măng tây',80,'rau','Hấp','trứng gà, hành lá, tiêu',{}),
+ lightDish('Cà rốt hấp mè rang','Cả 3 miền','cà rốt',80,'rau','Hấp','mè rang, muối',{veg:true}),
+ // Luộc chấm
+ lightDish('Bầu luộc chấm chao','Nam','bầu',80,'rau','Luộc','chao, ớt, đường',{veg:true}),
+ lightDish('Bầu luộc chấm trứng','Cả 3 miền','bầu',80,'rau','Luộc','trứng luộc dầm nước mắm',{}),
+ lightDish('Bí xanh luộc chấm tương','Cả 3 miền','bí xanh',80,'rau','Luộc','nước tương, tỏi, ớt',{veg:true}),
+ lightDish('Mướp luộc chấm tương','Cả 3 miền','mướp',80,'rau','Luộc','nước tương, tỏi, ớt',{veg:true}),
+ lightDish('Đậu bắp luộc chấm tương','Nam','đậu bắp',80,'rau','Luộc','nước tương, tỏi, ớt',{veg:true}),
+ lightDish('Đậu que luộc chấm chao','Nam','đậu que',80,'rau','Luộc','chao, ớt, đường',{veg:true}),
+ lightDish('Bông cải xanh luộc chấm chao','Nam','bông cải xanh',80,'rau','Luộc','chao, ớt, đường',{veg:true}),
+ lightDish('Cà rốt luộc chấm tương','Cả 3 miền','cà rốt',80,'rau','Luộc','nước tương, mè rang',{veg:true}),
+ lightDish('Su hào luộc chấm muối vừng','Bắc','su hào',80,'rau','Luộc','muối vừng',{veg:true}),
+ lightDish('Củ cải trắng luộc chấm tương','Bắc','củ cải trắng',80,'rau','Luộc','nước tương, gừng',{veg:true}),
+ lightDish('Bắp cải luộc chấm tương','Bắc','bắp cải',80,'rau','Luộc','tương bần, tỏi, ớt',{veg:true}),
+ lightDish('Cải thảo luộc chấm tương','Bắc','cải thảo',80,'rau','Luộc','nước tương, tỏi, ớt',{veg:true}),
+ lightDish('Rau dền luộc chấm tương','Cả 3 miền','rau dền đỏ',80,'rau','Luộc','nước tương, tỏi',{veg:true}),
+ lightDish('Mồng tơi luộc chấm tương','Cả 3 miền','mồng tơi',80,'rau','Luộc','nước tương, tỏi',{veg:true}),
+ lightDish('Rau ngót luộc chấm tương','Bắc','rau ngót',80,'rau','Luộc','nước tương, tỏi',{veg:true}),
+ lightDish('Tần ô luộc chấm tương','Cả 3 miền','tần ô',80,'rau','Luộc','nước tương, tỏi',{veg:true}),
+ lightDish('Cải xoong luộc chấm tương','Bắc','cải xoong',80,'rau','Luộc','nước tương, tỏi',{veg:true}),
+ lightDish('Giá đỗ trụng chấm tương','Cả 3 miền','giá đỗ',80,'rau','Luộc','nước tương, hẹ, tỏi',{veg:true}),
+ lightDish('Hẹ trụng chấm tương','Cả 3 miền','hẹ',60,'rau','Luộc','nước tương, tỏi',{veg:true}),
+ lightDish('Nấm bào ngư luộc chấm tương','Cả 3 miền','nấm bào ngư',70,'rau','Luộc','nước tương, gừng',{veg:true}),
+ lightDish('Nấm đùi gà luộc chấm tương gừng','Cả 3 miền','nấm đùi gà',70,'rau','Luộc','nước tương, gừng',{veg:true}),
+ // Dưa / ngâm nhẹ
+ lightDish('Dưa leo cà rốt ngâm chua ngọt','Cả 3 miền','dưa leo',50,'chua','Ngâm chua','cà rốt, giấm, đường, tỏi, ớt',{veg:true}),
+ lightDish('Dưa bắp cải cà rốt ngâm chua','Bắc','bắp cải',50,'chua','Ngâm chua','cà rốt, giấm, đường, tỏi, ớt',{veg:true}),
+ lightDish('Dưa đậu que ngâm chua','Cả 3 miền','đậu que',50,'chua','Ngâm chua','giấm, đường, tỏi, ớt',{veg:true}),
+ lightDish('Hành tây ngâm chua ngọt','Cả 3 miền','hành tây',40,'chua','Ngâm chua','giấm, đường, tỏi, ớt',{veg:true}),
+ lightDish('Ớt chuông ngâm chua ngọt','Cả 3 miền','ớt chuông',50,'chua','Ngâm chua','giấm, đường, tỏi',{veg:true}),
+ lightDish('Dưa hành tím cà rốt','Bắc','hành tím',40,'chua','Ngâm chua','cà rốt, giấm, đường, tỏi, ớt',{veg:true})
+];
+fillTo(LIGHT4,LIGHT4.length);
+
 D.push(...NEW);
 const BANK_STATS={old:OLD_COUNT,added:NEW.length,total:D.length,
   byCat:Object.fromEntries(Object.keys(BANK).map(k=>[k,NEW.filter(x=>x.cat===k).length])),
   khoTotal:D.filter(x=>x.isKho).length,
   khoByRegion:Object.fromEntries(['Bắc','Trung','Nam'].map(r=>[r,D.filter(x=>x.isKho&&x.r===r).length]))};
 
-/* Phân loại lại hiển thị theo yêu cầu mới: Mặn · Cá · Rau · Canh + Menu Chay riêng */
+/* Phân loại lại: Mặn (gồm cá) · Nhẹ · Rau · Canh + Menu Chay riêng */
 function isFishOrSea(x){
-  return x.cat==='sea'||x.isKho||!!x.fish||/^(cá|tôm|mực|cua|nghêu|sò|hến|ốc)/i.test(x.ing);
+  return x.cat==='sea'||x.isKho||!!x.fish||/^(cá|tôm|mực|cua|nghêu|sò|hến|ốc)\b/i.test(x.ing);
 }
 function isPureVeg(x){
+  if(/^(khổ qua xào trứng|bông cải xào thịt bò|mướp xào lòng gà|su su xào trứng|khổ qua xào thịt bò|thịt heo luộc cuốn chay|cá chiên cuốn chay|trứng chiên cuốn chay|tôm cuốn chay)$/i.test(x.n))return false;
+  if(/mắm nêm|ngâm mắm/i.test(x.n))return false;
   return x.g==='Món chay'||(x.veg&&!isFishOrSea(x));
+}
+function isLightDish(x){
+  if(x.cat==='soup'||x.g==='Món canh')return false;
+  if(x.cat==='light')return true;
+  return /^(gỏi|nộm)\b/i.test(x.n)||/(trộn dầu giấm|trộn chua ngọt|muối chua|ngâm mắm|cuốn rau sống|cuốn chay|cuốn mắm nêm)$/i.test(x.n);
+}
+function lightTypeOf(x){
+  if(x.lightType)return x.lightType;
+  const n=String(x.n||'').toLowerCase();
+  if(/cuốn/.test(n))return 'cuon';
+  if(/muối|ngâm|dưa cải|cà pháo|củ kiệu|dưa giá|dưa món/.test(n))return 'chua';
+  if(/đậu hũ|đậu phụ|trứng|nấm|chả|giò|lạc|đậu phộng/.test(n))return 'dam';
+  return 'thanh';
 }
 D.forEach(x=>{
   // Sửa các món gỏi/nộm/cuốn tôm bị gắn nhầm 'Món rau xào'
@@ -571,14 +872,18 @@ D.forEach(x=>{
       return st;
     });
   }
-  if(x.g==='Món chay'){x.menuGroup='Món chay';}
-  else if(isFishOrSea(x)&&x.g!=='Món canh'){x.menuGroup='Món cá';}
+  if(isLightDish(x)){x.menuGroup='Món nhẹ';x.lightType=lightTypeOf(x);
+    if(!x.carb&&x.lightType==='cuon')x.carb=true;
+    if(x.q>=90)x.q=x.lightType==='chua'?45:(x.lightType==='cuon'||x.lightType==='rau'?80:75);
+  }
   else if(x.g==='Món canh'||x.cat==='soup'){x.menuGroup='Món canh';}
-  else if(x.g==='Món rau xào'||x.cat==='veg'||x.cat==='light'){x.menuGroup='Món rau';}
+  else if(x.g==='Món chay'){x.menuGroup='Món chay';}
+  else if(x.g==='Món rau xào'||x.cat==='veg'){x.menuGroup='Món rau';}
   else {x.menuGroup='Món mặn';}
 });
 
-let group='Món mặn',listLimit=60,vegLimit=60,menu=[],vegMenu=[],peopleCount=4;
+let group='Món mặn',listLimit=60,vegLimit=60,menu=[],vegMenu=[],peopleCount=4,includeLight=true,includeSoup=true,starchIdx=0;
+const SLOT_GROUPS=['Món mặn','Món nhẹ','Món rau','Món canh'];
 const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(msg){
@@ -605,35 +910,100 @@ function pick(groupName,excludeNames,excludeIngs){
   return pickFromPool(pool,excludeNames,excludeIngs);
 }
 function tagClass(g){
-  if(g==='Món cá')return 'tag fish';
+  if(g==='Món nhẹ')return 'tag light';
   if(g==='Món rau'||g==='Món chay')return 'tag veg';
   if(g==='Món canh')return 'tag soup';
   return 'tag meat';
 }
+function currentSlotDish(groupName){
+  const pos=SLOT_GROUPS.indexOf(groupName);
+  const idx=pos>=0?menu[pos]:null;
+  return idx===null||idx===undefined?null:D[idx];
+}
+function portionFactor(x){
+  if(/^trứng(\s+(gà|vịt|cút))?$/i.test(String(x.ing||'').trim()))return x.menuGroup==='Món nhẹ'?1:1/Math.max(x.q,0.5);
+  let target=null;
+  if(x.menuGroup==='Món mặn')target=x.fish?115:90;
+  else if(x.menuGroup==='Món nhẹ')target=lightTypeOf(x)==='chua'?40:(/đậu hũ|đậu phụ/.test(x.ing)?70:60);
+  else if(x.menuGroup==='Món rau')target=110;
+  else if(x.menuGroup==='Món canh')target=80;
+  return target&&x.q>2?target/x.q:1;
+}
+function soupProteinText(x){
+  if(x.menuGroup!=='Món canh')return '';
+  const p=String(x.extra||'').split(',')[0].trim();
+  if(!/^(tôm|thịt bằm|cua đồng|hến|đậu hũ|nấm)$/i.test(p))return '';
+  const light=currentSlotDish('Món nhẹ');
+  if(light&&lightTypeOf(light)==='dam'&&/^(tôm|thịt bằm|cua đồng|hến)$/i.test(p))return '';
+  return ' + '+p+' '+Math.round(25*peopleCount/50)*50+' g';
+}
 function qtyText(x){
   if(/^trứng(\s+(gà|vịt|cút))?$/i.test(String(x.ing||'').trim())){
     const minEgg=/cút/i.test(x.ing)?6:2;
-    return Math.max(minEgg,Math.round(x.q*peopleCount))+' quả '+x.ing;
+    return Math.max(minEgg,Math.round(x.q*peopleCount*portionFactor(x)))+' quả '+x.ing;
   }
-  const rounded=Math.max(50,Math.round(x.q*peopleCount/50)*50);
+  const rounded=Math.max(50,Math.round(x.q*peopleCount*portionFactor(x)/50)*50);
   const amount=rounded>=1000?(rounded/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' kg':rounded+' g';
-  return x.ing+' '+amount;
+  return x.ing+' '+amount+soupProteinText(x);
 }
 function qtyHtml(x){
   if(/^trứng(\s+(gà|vịt|cút))?$/i.test(String(x.ing||'').trim())){
     const minEgg=/cút/i.test(x.ing)?6:2;
-    return '<span class="nowrap">'+Math.max(minEgg,Math.round(x.q*peopleCount))+' quả '+esc(x.ing)+'</span>';
+    return '<span class="nowrap">'+Math.max(minEgg,Math.round(x.q*peopleCount*portionFactor(x)))+' quả '+esc(x.ing)+'</span>';
   }
-  const rounded=Math.max(50,Math.round(x.q*peopleCount/50)*50);
+  const rounded=Math.max(50,Math.round(x.q*peopleCount*portionFactor(x)/50)*50);
   const amount=rounded>=1000?(rounded/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' kg':rounded+' g';
-  return esc(x.ing)+' <span class="nowrap">'+amount+'</span>';
+  return esc(x.ing)+' <span class="nowrap">'+amount+'</span>'+esc(soupProteinText(x));
 }
 function card(idx,pos,isVegCard){
   const x=D[idx];
   const change=pos===undefined?'':'<button type="button" class="light" onclick="'+(isVegCard?'changeVegDish':'changeDish')+'('+pos+')">↻ Đổi món</button>';
   const label=isVegCard?'Món chay':x.menuGroup;
-  return '<article class="card"><div class="card-meta"><span class="'+tagClass(label)+'">'+esc(label)+'</span><span class="muted">'+esc(x.r)+(!x.prov.startsWith('Nhiều tỉnh')&&!x.prov.startsWith('Phổ biến')?' · '+esc(x.prov):'')+'</span><span class="cook-time">⏱ '+cookMinutes(x)+'p</span></div><h3'+(x.n.length>=29?' class="long"':'')+'>'+esc(x.n)+'</h3><p>Cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b></p><div class="actions'+(pos===undefined?' two':'')+'"><button type="button" class="primary" onclick="recipe('+idx+')">Công thức</button>'+change+'<button type="button" class="light" onclick="eat('+idx+')">Nấu ngay</button></div></article>';
+  const third='<button type="button" class="light" onclick="eat('+idx+')">Nấu ngay</button>';
+  return '<article class="card"><div class="card-meta"><span class="'+tagClass(label)+'">'+esc(label)+'</span><span class="muted">'+esc(x.r)+(!x.prov.startsWith('Nhiều tỉnh')&&!x.prov.startsWith('Phổ biến')?' · '+esc(x.prov):'')+'</span><span class="cook-time">⏱ '+cookMinutes(x)+'p</span></div><h3'+(x.n.length>=29?' class="long"':'')+'>'+esc(x.n)+'</h3><p>Cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b></p><div class="actions'+(pos===undefined?' two':'')+'"><button type="button" class="primary" onclick="recipe('+idx+')">Công thức</button>'+change+third+'</div></article>';
 }
+function emptySlotCard(pos){
+  const g=SLOT_GROUPS[pos];
+  const hint=pos===1?'Mâm vẫn đủ mặn và rau. Thêm món nhẹ khi muốn chống ngán hoặc bổ sung đạm phụ.':'Mâm vẫn đủ mặn và rau. Thêm canh khi muốn bữa ăn có món nước thanh.';
+  return '<article class="card empty-slot"><div class="card-meta"><span class="'+tagClass(g)+'">'+esc(g)+' · tùy chọn</span></div><h3>Không dùng '+esc(g.toLowerCase())+'</h3><p>'+esc(hint)+'</p><div class="actions two"><button type="button" class="primary" onclick="toggleSlot('+pos+')">+ Thêm '+esc(g.toLowerCase())+'</button><button type="button" class="light" onclick="suggest()">Quay mâm mới</button></div></article>';
+}
+const STARCHES=[
+ {n:'Cơm trắng',ing:'gạo tẻ',raw:60,cooked:165},
+ {n:'Cơm gạo lứt',ing:'gạo lứt',raw:55,cooked:150},
+ {n:'Cơm độn đậu xanh',ing:'gạo tẻ',raw:50,cooked:155,extra:'đậu xanh',extraQ:15},
+ {n:'Cơm độn khoai lang',ing:'gạo tẻ',raw:45,cooked:160,extra:'khoai lang',extraQ:50},
+ {n:'Khoai lang hấp',ing:'khoai lang',raw:180,cooked:170,ready:true},
+ {n:'Bún tươi',ing:'bún tươi',raw:150,cooked:150,ready:true}
+];
+function starchPerPerson(){
+  const s=STARCHES[starchIdx];
+  let raw=s.raw;
+  if(!s.ready){
+    const light=currentSlotDish('Món nhẹ');
+    const soup=currentSlotDish('Món canh');
+    const main=currentSlotDish('Món mặn');
+    if(light&&light.carb)raw-=15;
+    if(soup&&(/khoai|sắn/.test(soup.ing)||soup.ing==='bắp nếp'||soup.ing==='bắp'))raw-=10;
+    if(main&&isHighSodium(main))raw+=5;
+    raw=Math.max(45,raw);
+  }
+  return raw;
+}
+function starchText(){
+  const s=STARCHES[starchIdx],per=starchPerPerson();
+  const total=per*peopleCount;
+  const totalText=total>=1000?(total/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' kg':total+' g';
+  let txt=s.ing+' '+totalText+' cho '+peopleCount+' người ('+per+' g/người';
+  if(!s.ready)txt+=', chín khoảng '+Math.round(s.cooked*per/s.raw)+' g/người';
+  txt+=')';
+  if(s.extra)txt+=' + '+s.extra+' '+(s.extraQ*peopleCount)+' g';
+  return txt;
+}
+function starchCard(){
+  const s=STARCHES[starchIdx];
+  return '<article class="card starch-card"><div class="starch-row"><div style="flex:1;min-width:0"><div class="card-meta"><span class="tag gold">Cơm / tinh bột</span></div><h3>'+esc(s.n)+'</h3><p><b>'+esc(starchText())+'</b></p></div><button type="button" class="light" onclick="changeStarch()">↻ Đổi</button></div></article>';
+}
+function changeStarch(){starchIdx=(starchIdx+1)%STARCHES.length;renderMenu();}
 function cookMinutes(x){
   const m=String(x.time||'').match(/Nấu\s*(\d+)\s*phút/i);
   if(m)return parseInt(m[1],10);
@@ -643,6 +1013,7 @@ function cookMinutes(x){
   return 12;
 }
 function isHighSodium(x){
+  if(x.salt==='cao')return true;
   return /(^|[\s,])(kho|rim|ram|rang muối|om tương|chao)($|[\s,])/i.test(String(x.n||'')+' '+String(x.method||''));
 }
 function baseMethod(x){
@@ -655,6 +1026,8 @@ function baseMethod(x){
   if(/\bhấp\b/.test(m))return 'hap';
   if(/\bluộc\b/.test(m))return 'luoc';
   if(/\bsốt\b/.test(m))return 'sot';
+  if(/\bcuốn\b/.test(m))return 'cuon';
+  if(/\bmuối\b|\bngâm\b/.test(m))return 'chua';
   if(/\btrộn\b|\bgỏi\b|\bnộm\b/.test(m))return 'tron';
   if(/\bom\b/.test(m))return 'om';
   if(/\brang\b/.test(m))return 'rang';
@@ -676,16 +1049,33 @@ function isCulinaryDailyOk(x){
   if(/^(lá lốt|diếp cá|ngò|tía tô|húng|kinh giới|rau răm)\b/i.test(ing)&&x.menuGroup!=='Món canh')return false;
   if(/\b(lá lốt luộc|diếp cá hấp|diếp cá luộc|diếp cá xào|chuối xanh nướng)\b/i.test(n))return false;
   if(x.menuGroup==='Món rau'){
-    // Đĩa rau gia đình không lẫn món ngâm/muối/cuốn hoặc đạm động vật (tránh thừa đạm khi đã có Mặn + Cá)
+    // Cơ cấu chốt là rau xào: đĩa rau chính chỉ xào, luộc hoặc hấp; trộn/gỏi/nướng/sốt là món phụ
+    if(!['xao','luoc','hap'].includes(baseMethod(x)))return false;
     if(/\b(ngâm|muối|cuốn|gỏi|nộm)\b/i.test(n))return false;
-    if(/\b(tôm|cua|mực|cá|thịt|bò|gà|heo|vịt|lòng|gan|trứng)\b/i.test(n+' '+ing))return false;
+    if(/\b(tôm|cua|mực|cá|thịt|bò|gà|heo|vịt|lòng|gan|trứng)\b/i.test(n+' '+ing)&&!/nấm đùi gà|rau càng cua/.test(n+' '+ing))return false;
+    // Không lấy rau gia vị, củ tinh bột hoặc nguyên liệu mùa vụ hiếm làm đĩa rau chính
+    if(/chao/i.test(n))return false;
+    if(/^(hẹ|sắn|khoai tây|khoai lang|khoai mỡ|khoai môn|chuối xanh|nấm mèo|rong biển|cà chua|bông điên điển|rau đắng đất|lá lốt|diếp cá|bông súng|kèo nèo|rau nhút|hoa thiên lý|rau sam|rau má|rau càng cua)$/i.test(ing))return false;
   }
   if(x.menuGroup==='Món canh'){
-    // Tránh súp khai vị và các món canh ghép lạ
+    // Tránh súp khai vị và các món canh ghép lạ; canh là món thanh, không thêm đạm thứ ba kiểu cá/gà/trứng ghép máy móc
     if(/^súp\b/i.test(n))return false;
-    if(/rau càng cua/i.test(n))return false;
+    if(/rau càng cua|diếp cá|lá lốt/i.test(n))return false;
+    if(/^canh .+ nấu (cá basa|gà|trứng)$/i.test(n))return false;
+    if(/^(hẹ|sắn|khoai tây|khoai lang|chuối xanh|nấm mèo|rong biển)$/i.test(ing))return false;
   }
-  if(x.menuGroup==='Món mặn'||x.menuGroup==='Món cá'){
+  if(x.menuGroup==='Món nhẹ'){
+    if(/mắm nêm|ba khía|khô cá|bò khô|nem chua|giò lụa|chả quế|gỏi cá trích/i.test(n))return false;
+    if(/cuốn chay/i.test(n)&&/thịt|cá|tôm|trứng/i.test(n))return false;
+    if(/^(ớt|tỏi)$/i.test(ing))return false;
+  }
+  if(x.menuGroup==='Món mặn'){
+    if(cookMinutes(x)>60)return false;
+    // Hải sản nguyên vỏ không đủ làm món mặn chính duy nhất của mâm
+    if(/^(nghêu|sò huyết|ốc bươu|hến|cua đồng|cua biển)$/i.test(ing))return false;
+    // Nội tạng, tai, dê và trứng luộc không làm món mặn chính cho mâm gia đình hằng ngày
+    if(/^(gan heo|tai heo|lòng gà|thịt dê)$/i.test(ing))return false;
+    if(/^trứng/i.test(ing)&&baseMethod(x)==='luoc')return false;
     if(/(gan heo|tai heo|lòng gà)/i.test(n)&&/(om tương|hấp gừng|sốt cà chua|nướng)/i.test(n))return false;
     if(/trứng/i.test(n)&&/om tương/i.test(n))return false;
     if(/nghêu rim mặn ngọt/i.test(n))return false;
@@ -696,7 +1086,7 @@ function isLightSoup(x){
   return /\b(cải|bầu|bí|mướp|rau ngót|mồng tơi|chua|dền|rau đay|cà chua|đậu hũ)\b/i.test(x.n);
 }
 function smartPick(groupName,existingIdxs,avoidNames){
-  const existing=existingIdxs.map(i=>D[i]);
+  const existing=existingIdxs.filter(i=>i!==null&&i!==undefined).map(i=>D[i]);
   const exIngs=existing.map(x=>x.ing);
   const exMethods=existing.map(x=>baseMethod(x));
   const exAroma=existing.reduce((a,x)=>a.concat(dishAromatics(x)),[]);
@@ -704,18 +1094,23 @@ function smartPick(groupName,existingIdxs,avoidNames){
   const hasFriedOrGrill=exMethods.some(m=>['chien','nuong','rang'].includes(m));
 
   const base=D.map((x,i)=>i).filter(i=>D[i].menuGroup===groupName&&!avoidNames.includes(D[i].n));
-  const clean=base.filter(i=>isCulinaryDailyOk(D[i]));
+  let clean=base.filter(i=>isCulinaryDailyOk(D[i]));
+  if(groupName==='Món canh'){
+    const mainIng=existing.map(x=>x.ing).join(' ');
+    const noDupProtein=clean.filter(i=>{const p=String(D[i].extra||'').split(',')[0].trim();return !p||p==='hành'||p==='đậu hũ'||p==='nấm'||!mainIng.includes(p);});
+    if(noDupProtein.length)clean=noDupProtein;
+  }
   const pool=clean.length?clean:base;
 
   const hasSlow=existing.some(x=>cookMinutes(x)>=25);
   const hasSalty=existing.some(x=>isHighSodium(x));
 
   const noIng=pool.filter(i=>!exIngs.includes(D[i].ing));
-  const noMethod=noIng.filter(i=>!exMethods.includes(baseMethod(D[i])));
+  const noMethod=noIng.filter(i=>(groupName==='Món rau'&&baseMethod(D[i])==='xao')||!exMethods.includes(baseMethod(D[i])));
   const noAroma=noMethod.filter(i=>!dishAromatics(D[i]).some(a=>exAroma.includes(a)));
 
   let bal=noAroma;
-  if(hasSalty&&(groupName==='Món mặn'||groupName==='Món cá')){
+  if(hasSalty&&(groupName==='Món nhẹ'||groupName==='Món canh')){
     const lessSalty=bal.filter(i=>!isHighSodium(D[i]));
     if(lessSalty.length)bal=lessSalty;
   }
@@ -725,22 +1120,76 @@ function smartPick(groupName,existingIdxs,avoidNames){
   }
 
   let preferred=bal;
+  const mainDish=existing.find(x=>x.menuGroup==='Món mặn');
+  const lightDishNow=existing.find(x=>x.menuGroup==='Món nhẹ');
+  if(groupName==='Món mặn'){
+    // Cá đã gộp vào mặn: cân đối cá/hải sản, thịt và trứng để không quay toàn cá kho
+    const sea=preferred.filter(i=>D[i].cat==='sea');
+    const egg=preferred.filter(i=>/^trứng/i.test(D[i].ing));
+    const meat=preferred.filter(i=>D[i].cat!=='sea'&&!/^trứng/i.test(D[i].ing));
+    const roll=Math.random();
+    let catPool=roll<0.42?sea:(roll<0.87?meat:egg);
+    if(catPool===sea&&sea.length){
+      const khoPool=sea.filter(i=>D[i].isKho);
+      const otherSea=sea.filter(i=>!D[i].isKho);
+      catPool=(Math.random()<0.55&&khoPool.length)?khoPool:(otherSea.length?otherSea:khoPool);
+    }
+    if(catPool.length)preferred=catPool;
+  }
+  if(groupName==='Món nhẹ'&&mainDish){
+    const richMain=isHighSodium(mainDish)||['kho','rim','chien','nuong','rang'].includes(baseMethod(mainDish))||/ba chỉ|giò heo|vịt/.test(mainDish.ing);
+    const lr=Math.random();
+    let types;
+    if(richMain)types=lr<0.50?['thanh']:(lr<0.65?['chua']:(lr<0.75?['rau']:['dam']));
+    else types=lr<0.35?['dam']:(lr<0.55?['cuon']:(lr<0.85?['thanh']:['rau']));
+    let byType=preferred.filter(i=>types.includes(lightTypeOf(D[i])));
+    if(byType.length)preferred=byType;
+    // Không trùng đạm chính: mặn cá thì nhẹ không thêm tôm/cá/gà; mặn trứng thì nhẹ không thêm trứng
+    let noDup=preferred;
+    if(mainDish.cat==='sea')noDup=preferred.filter(i=>!/(tôm|cá|mực|gà|thịt|vịt)/i.test(D[i].n+' '+D[i].ing));
+    else if(/^trứng/i.test(mainDish.ing))noDup=preferred.filter(i=>!/trứng/i.test(D[i].n+' '+D[i].ing));
+    else if(/đậu/.test(mainDish.ing))noDup=preferred.filter(i=>!/đậu hũ|đậu phụ/.test(D[i].n+' '+D[i].ing));
+    if(noDup.length)preferred=noDup;
+    if(richMain||['chien','nuong'].includes(baseMethod(mainDish))){
+      const notFried=preferred.filter(i=>baseMethod(D[i])!=='chien');
+      if(notFried.length)preferred=notFried;
+    }
+  }
   if(groupName==='Món rau'){
-    const lightVeg=preferred.filter(i=>['luoc','hap','tron'].includes(baseMethod(D[i])));
-    const crispVeg=preferred.filter(i=>['luoc','xao','tron'].includes(baseMethod(D[i])));
-    if(hasRich&&lightVeg.length)preferred=lightVeg;
-    else if(hasFriedOrGrill&&crispVeg.length)preferred=crispVeg;
-  }else if(groupName==='Món canh'&&hasRich){
-    const lightS=preferred.filter(i=>isLightSoup(D[i]));
-    if(lightS.length)preferred=lightS;
+    const xaoVeg=preferred.filter(i=>baseMethod(D[i])==='xao');
+    const lightVeg=preferred.filter(i=>['luoc','hap'].includes(baseMethod(D[i])));
+    const friedCount=existing.filter(x=>['chien','nuong','rang'].includes(baseMethod(x))).length;
+    const mainFried=mainDish&&['chien','nuong','rang'].includes(baseMethod(mainDish));
+    if(friedCount>=2&&lightVeg.length)preferred=lightVeg;
+    else if(mainFried&&lightVeg.length&&Math.random()<0.55)preferred=lightVeg;
+    else if(lightDishNow&&lightTypeOf(lightDishNow)==='thanh'&&xaoVeg.length)preferred=xaoVeg;
+    else if(xaoVeg.length&&(!lightVeg.length||Math.random()<0.75))preferred=xaoVeg;
+    else if(lightVeg.length)preferred=lightVeg;
+  }else if(groupName==='Món canh'){
+    let soupPool=preferred;
+    if(lightDishNow&&['dam','cuon'].includes(lightTypeOf(lightDishNow))){
+      const noAnimal=soupPool.filter(i=>!/^(tôm|thịt bằm|cua đồng|hến)$/i.test(String(D[i].extra||'').split(',')[0].trim()));
+      if(noAnimal.length)soupPool=noAnimal;
+    }
+    if(lightDishNow&&['thanh','chua'].includes(lightTypeOf(lightDishNow))){
+      const notSour=soupPool.filter(i=>!/canh chua/i.test(D[i].n));
+      if(notSour.length)soupPool=notSour;
+    }
+    if(hasRich||hasSalty){
+      const lightS=soupPool.filter(i=>isLightSoup(D[i]));
+      if(lightS.length)soupPool=lightS;
+    }
+    preferred=soupPool;
   }
 
-  const noSaltyFallback=hasSalty&&(groupName==='Món mặn'||groupName==='Món cá')?noIng.filter(i=>!isHighSodium(D[i])):[];
+  const noSaltyFallback=hasSalty&&(groupName==='Món nhẹ'||groupName==='Món canh')?noIng.filter(i=>!isHighSodium(D[i])):[];
   const tiers=[
     preferred.filter(i=>!recent(D[i].n)),
     preferred,
     noSaltyFallback.filter(i=>!recent(D[i].n)),
     noSaltyFallback,
+    noAroma.filter(i=>!recent(D[i].n)),
+    noAroma,
     noMethod.filter(i=>!recent(D[i].n)),
     noMethod,
     noIng.filter(i=>!recent(D[i].n)),
@@ -751,19 +1200,29 @@ function smartPick(groupName,existingIdxs,avoidNames){
   return chosen?chosen[Math.floor(Math.random()*chosen.length)]:null;
 }
 function suggest(){
-  menu=[];
-  ['Món mặn','Món cá','Món rau','Món canh'].forEach(g=>{
-    const idx=smartPick(g,menu,menu.map(i=>D[i].n));
-    if(idx!==null)menu.push(idx);
+  menu=[null,null,null,null];
+  SLOT_GROUPS.forEach((g,pos)=>{
+    const present=menu.filter(i=>i!==null);
+    menu[pos]=smartPick(g,present,present.map(i=>D[i].n));
   });
   renderMenu();
+}
+function renderBalanceLine(){
+  const el=$('balanceLine');if(!el)return;
+  const main=currentSlotDish('Món mặn'),light=currentSlotDish('Món nhẹ'),veg=currentSlotDish('Món rau'),soup=currentSlotDish('Món canh');
+  if(!main||!veg){el.textContent='mặn · nhẹ · rau · canh';return;}
+  const mainTxt=isHighSodium(main)?'mặn đậm':(['chien','nuong'].includes(baseMethod(main))?'mặn chiên/nướng':'mặn thanh');
+  const lightTxt=!light?'nhẹ':({thanh:'nhẹ thanh chống ngán',chua:'đồ chua lượng nhỏ',dam:'nhẹ bổ sung đạm',rau:'rau chấm thanh',cuon:'cuốn thanh'}[lightTypeOf(light)]||'món nhẹ');
+  const vegTxt='rau '+({xao:'xào',luoc:'luộc',hap:'hấp'}[baseMethod(veg)]||'chính');
+  const soupTxt='canh thanh';
+  el.textContent=mainTxt+' · '+lightTxt+' · '+vegTxt+' · '+soupTxt;
 }
 function renderMealBalance(){
   const el=$('mealBalance');if(!el||!menu.length)return;
   const ds=menu.map(i=>D[i]);
   const maxMin=Math.max(...ds.map(x=>cookMinutes(x)));
   const saltyCount=ds.filter(x=>isHighSodium(x)).length;
-  const hasPlant=ds.some(x=>/(đậu hũ|nấm|đậu|rau)/i.test(x.n+' '+x.ing));
+  const hasPlant=ds.some(x=>/\b(đậu hũ|nấm|đậu|rau)\b/i.test(x.n+' '+x.ing));
   const saltPill=saltyCount<=1
     ? '<span class="mb-pill ok">🧂 '+saltyCount+' món đậm · cân bằng</span>'
     : '<span class="mb-pill warn">🧂 '+saltyCount+' món đậm · nêm canh nhạt</span>';
@@ -772,16 +1231,36 @@ function renderMealBalance(){
     : '<span class="mb-pill warn">🥬 Thêm rau xanh</span>';
   el.innerHTML='<span class="mb-pill">⏱ ~'+maxMin+'p nấu song song</span>'+saltPill+fiberPill;
 }
-function renderMenu(){$('menu').innerHTML=menu.map((idx,pos)=>card(idx,pos,false)).join('')}
+function renderMenu(){
+  $('menu').innerHTML=menu.map((idx,pos)=>idx===null||idx===undefined?emptySlotCard(pos):card(idx,pos,false)).join('');
+  renderBalanceLine();
+}
 function changeDish(pos){
-  const others=menu.filter((_,i)=>i!==pos);
-  const idx=smartPick(D[menu[pos]].menuGroup,others,menu.map(i=>D[i].n));
+  if(pos===1)includeLight=true;
+  if(pos===3)includeSoup=true;
+  const others=menu.filter((v,i)=>i!==pos&&v!==null);
+  const avoid=menu.filter(v=>v!==null).map(i=>D[i].n);
+  const idx=smartPick(SLOT_GROUPS[pos],others,avoid);
   if(idx!==null){menu[pos]=idx;renderMenu()}
+}
+function toggleSlot(pos){
+  if(pos===1){
+    includeLight=!includeLight;
+    if(!includeLight){menu[1]=null;renderMenu();return;}
+    changeDish(1);return;
+  }
+  if(pos===3){
+    includeSoup=!includeSoup;
+    if(!includeSoup){menu[3]=null;renderMenu();return;}
+    changeDish(3);
+  }
 }
 function suggestVeg(){
   const allVeg=D.map((x,i)=>i).filter(i=>isPureVeg(D[i]));
-  const vegMain=allVeg.filter(i=>D[i].menuGroup==='Món chay'&&!/^(Canh|Súp)/i.test(D[i].n));
-  const vegSoup=allVeg.filter(i=>D[i].cat==='soup'||/^Canh/i.test(D[i].n));
+  let vegMain=allVeg.filter(i=>D[i].menuGroup==='Món chay'&&!/^(Canh|Súp)\b/i.test(D[i].n)&&!/^(lá lốt|diếp cá|rau càng cua|hẹ|rong biển)$/i.test(D[i].ing));
+  const vegProtein=vegMain.filter(i=>D[i].ing!=='nấm mèo'&&/(đậu hũ|đậu phụ|nấm|đậu phộng|đậu xanh|đậu đen)/i.test(D[i].n+' '+D[i].ing));
+  if(vegProtein.length)vegMain=vegProtein;
+  const vegSoup=allVeg.filter(i=>(D[i].cat==='soup'||/^Canh\b/i.test(D[i].n))&&!/rau càng cua|diếp cá/i.test(D[i].n));
   const vegSide=allVeg.filter(i=>D[i].cat==='veg'||D[i].cat==='light');
   vegMenu=[];
   [vegMain,vegSide,vegSoup].forEach(pool=>{
@@ -792,8 +1271,13 @@ function suggestVeg(){
 }
 function changeVegDish(pos){
   const allVeg=D.map((x,i)=>i).filter(i=>isPureVeg(D[i]));
+  const pools=[
+    allVeg.filter(i=>D[i].menuGroup==='Món chay'&&!/^(Canh|Súp)\b/i.test(D[i].n)),
+    allVeg.filter(i=>D[i].cat==='veg'||D[i].cat==='light'),
+    allVeg.filter(i=>D[i].cat==='soup'||/^Canh\b/i.test(D[i].n))
+  ];
   const others=vegMenu.filter((_,i)=>i!==pos);
-  const idx=pickFromPool(allVeg,vegMenu.map(i=>D[i].n),others.map(i=>D[i].ing));
+  const idx=pickFromPool((pools[pos]&&pools[pos].length)?pools[pos]:allVeg,vegMenu.map(i=>D[i].n),others.map(i=>D[i].ing));
   if(idx!==null){vegMenu[pos]=idx;renderVegMenu()}
 }
 function renderVegMenu(){
@@ -833,7 +1317,9 @@ function shareCurrentMenu(isVeg){
   const list=isVeg?vegMenu:menu;
   if(!list.length){toast('Chưa có món để chia sẻ.');return;}
   const header=(isVeg?'Thực đơn Món chay':'Mâm cơm hôm nay')+' (cho '+peopleCount+' người):';
-  const lines=list.map(i=>{const x=D[i];return '• '+x.n+' ('+x.menuGroup+' · '+qtyText(x)+')';});
+  const present=list.filter(i=>i!==null&&i!==undefined);
+  const lines=present.map(i=>{const x=D[i];return '• '+x.n+' ('+x.menuGroup+' · '+qtyText(x)+')';});
+  if(!isVeg)lines.push('• '+STARCHES[starchIdx].n+' ('+starchText()+')');
   shareText('Hôm Nay Ăn Gì',header+'\n'+lines.join('\n'),'https://carotheooo.github.io/Thucdon/index.html');
 }
 function shareCurrentDish(){
@@ -851,7 +1337,7 @@ function recipe(idx){
   +'<div><b>Xuất xứ / phổ biến</b>'+esc(x.prov)+'</div>'
   +'<div><b>Phương pháp</b>'+esc(x.method)+(x.fish?' · '+esc(x.fish):'')+'</div>'
   +'<div><b>Thời gian</b>'+esc(x.time)+'</div>'
-  +'<div><b>Độ khó · Mùa</b>'+esc(x.diff)+' · '+esc(x.season)+(x.veg?' · Chay':'')+'</div>'
+  +'<div><b>Độ khó · Mùa</b>'+esc(x.diff)+' · '+esc(x.season)+(x.menuGroup==='Món chay'?' · Chay':'')+'</div>'
   +'<div><b>Dinh dưỡng</b>'+esc(x.nutri)+'</div>'
   +'<div><b>Gợi ý ăn kèm</b>'+esc(x.pair)+'</div>'
   +'</div>'
@@ -907,7 +1393,7 @@ function setPeople(delta){
   $('peoplePlus').disabled=peopleCount===10;
   renderMenu();renderDishes();renderVegMenu();renderVegDishes();
 }
-const groups=['Món mặn','Món cá','Món rau','Món canh'];
+const groups=['Món mặn','Món nhẹ','Món rau','Món canh'];
 $('chips').innerHTML=groups.map((g,i)=>'<button type="button" data-group="'+i+'" aria-pressed="'+(i===0)+'" class="'+(i===0?'on':'')+'">'+g+'</button>').join('');
 document.querySelectorAll('#chips button').forEach(btn=>btn.addEventListener('click',()=>{
   group=groups[Number(btn.dataset.group)];listLimit=60;
