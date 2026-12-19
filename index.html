@@ -7,181 +7,216 @@
 <style>
 *{box-sizing:border-box}
 html{font-size:17px}
-body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:17px;line-height:1.45;background:#F8F5F0;color:#1F2421}
-button,input{font:inherit}
-button{border:0;border-radius:13px;padding:10px 12px;font-size:16px;font-weight:700;line-height:1.25;cursor:pointer;min-height:44px}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:17px;line-height:1.45;background:#F8F5F0;color:#1F2421;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit}
+button,a.nav-link{border:0;border-radius:13px;padding:10px 12px;font-size:16px;font-weight:700;line-height:1.25;cursor:pointer;min-height:44px;text-decoration:none}
 button:disabled{opacity:.45;cursor:default}
-button:focus-visible,input:focus-visible{outline:3px solid #E9A23B;outline-offset:2px}
-header{padding:calc(7px + env(safe-area-inset-top)) 12px 3px;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:980px;width:100%;margin:auto}
-h1{margin:0;font-size:24px;line-height:1.3;letter-spacing:-.02em;white-space:nowrap}
-main{max-width:980px;width:100%;margin:auto;padding:0 12px calc(20px + env(safe-area-inset-bottom))}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #E9A23B;outline-offset:2px}
+header{padding:calc(8px + env(safe-area-inset-top)) 12px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1040px;width:100%;margin:auto}
+h1{margin:0;font-size:23px;line-height:1.25;letter-spacing:-.02em;white-space:nowrap}
+main{max-width:1040px;width:100%;margin:auto;padding:0 12px calc(24px + env(safe-area-inset-bottom))}
 body.home-active{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-body.home-active main{flex:1;min-height:0;padding-bottom:calc(106px + env(safe-area-inset-bottom))}
+body.home-active main{flex:1;min-height:0;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 #home{height:100%;display:flex;flex-direction:column}
 section[hidden]{display:none!important}
-.intro{display:flex;align-items:baseline;gap:10px;padding:0 2px 6px;flex:none}
-.intro h2{margin:0;font-size:20px;line-height:1.4;white-space:nowrap}
-.intro p{margin:0;color:#556158;font-size:14px;line-height:1.35;white-space:nowrap}
-.control{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:956px;margin:auto;background:#2F5D46;color:#fff;border-radius:19px;padding:8px 10px;display:flex;align-items:stretch;gap:11px;box-shadow:0 8px 20px rgba(31,36,33,.20);z-index:10}
+.intro{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 2px 6px;flex:none;flex-wrap:wrap}
+.intro h2{margin:0;font-size:20px;line-height:1.35;white-space:nowrap}
+.intro p{margin:0;color:#556158;font-size:14px;line-height:1.35;white-space:nowrap;font-weight:600}
+nav{position:sticky;top:calc(6px + env(safe-area-inset-top));width:calc(100% - 24px);max-width:1016px;margin:2px auto 8px;background:#2F5D46;border-radius:18px;display:flex;gap:4px;padding:4px;box-shadow:0 8px 20px rgba(31,36,33,.20);z-index:20;flex:none}
+nav button,nav a.nav-link{flex:1;min-height:44px;background:transparent;color:#fff;font-size:15px;padding:7px 4px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;letter-spacing:-.01em}
+nav button.on,nav a.nav-link.on{background:#DCE9DE;color:#1F2421}
+nav a.nav-link.breakfast-nav{background:transparent;color:#fff}
+nav a.nav-link.breakfast-nav:hover{background:rgba(255,255,255,.14)}
+nav .ico{width:17px;height:17px;flex:none}
+.control{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:1016px;margin:auto;background:#2F5D46;color:#fff;border-radius:19px;padding:8px 10px;display:flex;align-items:stretch;gap:10px;box-shadow:0 8px 20px rgba(31,36,33,.20);z-index:15}
 .people-block{display:flex;flex-direction:column;justify-content:center;gap:3px}
-.people-label{font-size:15px;line-height:1.15;font-weight:700}
+.people-label{font-size:14px;line-height:1.15;font-weight:700}
 .stepper{display:flex;align-items:center;gap:6px;background:#fff;color:#1F2421;border-radius:13px;padding:4px}
 .stepper button{width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;background:#DCE9DE;color:#1F2421;font-size:24px;line-height:1}
-#peopleValue{min-width:34px;text-align:center;font-size:19px;font-weight:800}
-.quay{flex:1;min-height:64px;padding:8px;background:#fff;color:#2F5D46;font-size:18px;font-weight:800}
+#peopleValue{min-width:30px;text-align:center;font-size:19px;font-weight:800}
+.quay{flex:1;min-height:60px;padding:8px;background:#fff;color:#2F5D46;font-size:18px;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:0}
 #menu{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}
 @media(min-width:800px){.grid{grid-template-columns:1fr 1fr}#menu{grid-template-rows:repeat(2,minmax(0,1fr))}}
-.card{background:#fff;border:1px solid #E3DCCB;border-radius:18px;padding:8px 12px;box-shadow:0 2px 10px rgba(31,36,33,.06);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.card{background:#fff;border:1px solid #E3DCCB;border-radius:18px;padding:9px 12px;box-shadow:0 2px 10px rgba(31,36,33,.06);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .card>*{flex:none}
 .card-meta{display:flex;align-items:center;gap:8px;min-height:22px}
-.tag{display:inline-block;background:#DCE9DE;color:#2F5D46;padding:1px 9px;border-radius:99px;font-size:14px;font-weight:700;line-height:1.4;white-space:nowrap}
-#saved{max-width:40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;background:#DCE9DE;color:#2F5D46;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap}
+.tag.fish{background:#D9ECFA;color:#1D4E6F}
+.tag.veg{background:#E3F1D6;color:#2C5E2E}
+.tag.soup{background:#FBE9D0;color:#7A4B11}
+.tag.meat{background:#F5DDD8;color:#78342A}
+.tag.warn{background:#FCE5DC;color:#8D331B}
+.tag.gold{background:#FBE9BE;color:#6E4B00}
 .muted{color:#556158;font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card h3{margin:3px 0 2px;font-size:20px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card h3{margin:3px 0 2px;font-size:19px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card h3.long{font-size:16px}
-.card p{margin:0 0 6px;font-size:16px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card p{margin:0 0 6px;font-size:15px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nowrap{white-space:nowrap}
 .actions{display:grid;grid-template-columns:1.18fr 1.08fr .94fr;gap:7px;margin-top:auto}
 .actions.two{grid-template-columns:repeat(2,1fr)}
-.actions button{min-height:44px;padding:6px 2px;font-size:15px;line-height:1.4;white-space:nowrap;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px}
+.actions button{min-height:44px;padding:6px 4px;font-size:15px;line-height:1.35;white-space:nowrap;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px}
 .primary{background:#2F5D46;color:#fff}
 .light{background:#DCE9DE;color:#1F2421}
-section>h2{font-size:22px;line-height:1.3;margin:8px 0}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:9px 0;scrollbar-width:none}
+.amber{background:#E9A23B;color:#1F2421}
+section>h2{font-size:21px;line-height:1.3;margin:8px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:9px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{white-space:nowrap;background:#fff;border:1px solid #E3DCCB;color:#1F2421;font-size:15px;min-height:44px;padding:8px 14px}
-.chips button.on{background:#2F5D46;color:#fff}
-#q{width:100%;font-size:16px;min-height:50px;padding:11px 14px;border:2px solid #7A927F;border-radius:13px;background:#fff;color:#1F2421}
-nav{position:sticky;top:calc(6px + env(safe-area-inset-top));width:calc(100% - 24px);max-width:956px;margin:2px auto 7px;background:#2F5D46;border-radius:18px;display:flex;gap:6px;padding:4px;box-shadow:0 8px 20px rgba(31,36,33,.20);z-index:10;flex:none}
-nav button{flex:1;min-height:44px;background:transparent;color:#fff;font-size:16px;padding:8px 6px;border-radius:13px}
-nav button.on{background:#DCE9DE;color:#1F2421}
-dialog{border:0;border-radius:22px;width:min(92vw,600px);max-height:88dvh;overflow:hidden;padding:20px;color:#1F2421}
+.chips button{white-space:nowrap;background:#fff;border:1px solid #E3DCCB;color:#1F2421;font-size:15px;min-height:44px;padding:8px 15px;flex:none}
+.chips button.on{background:#2F5D46;color:#fff;border-color:#2F5D46}
+.search-input{width:100%;font-size:16px;min-height:48px;padding:10px 14px;border:2px solid #7A927F;border-radius:13px;background:#fff;color:#1F2421}
+#more,#moreVeg{width:100%;min-height:50px;margin:12px 0 4px}
+.veg-hero{background:#E9F3E1;border:1px solid #CFE2C2;border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 12px;flex-wrap:wrap}
+.veg-hero p{margin:2px 0 0;font-size:14px;color:#3E553A}
+.veg-hero h2{margin:0;font-size:19px;color:#234525}
+dialog{border:0;border-radius:22px;width:min(94vw,640px);max-height:88dvh;overflow:hidden;padding:18px;color:#1F2421;background:#fff}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgba(0,0,0,.53)}
 #dlgBody{outline:none;overflow:auto;min-height:0;padding-right:2px}
-dialog h2{margin:0 0 7px;font-size:24px;line-height:1.3}
-dialog p{font-size:17px}
-dialog ol{margin:12px 0;padding-left:24px;font-size:17px;line-height:1.55}
-dialog li{margin:9px 0;padding-left:4px}
-.close{width:100%;min-height:52px;margin-top:14px;flex:none}
-button{transition:transform .12s ease}
-button:active{transform:scale(.98)}
-#menu .card{animation:cardIn .28s ease both}
-#menu .card:nth-child(2){animation-delay:.05s}
-#menu .card:nth-child(3){animation-delay:.1s}
-#menu .card:nth-child(4){animation-delay:.15s}
-@keyframes cardIn{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#menu .card{animation:none}button{transition:none}}
-@media(max-width:380px){h1{font-size:23px}.actions button{font-size:14px}.control{gap:9px}.quay{font-size:17px}}
-@media(min-width:800px) and (min-height:501px){#home{justify-content:center}.intro{padding-bottom:12px}.card{padding:16px 18px}.card h3{font-size:24px}.card p{font-size:18px}.actions button{min-height:52px;font-size:16px}#menu{flex:none;grid-template-rows:repeat(2,auto);gap:12px}}
-@media(max-height:840px){
- header{padding-top:calc(5px + env(safe-area-inset-top));padding-bottom:2px}h1{font-size:22px}
- nav{margin-bottom:6px;padding:3px}nav button{min-height:44px}
- .intro{padding-bottom:5px}.intro h2{font-size:19px}
- body.home-active main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
- .control{padding:8px 9px}.people-label{font-size:14px}.stepper button{width:40px;height:40px;min-height:40px}.quay{min-height:60px;font-size:17px}
- #menu{gap:5px}.card{padding:6px 11px;border-radius:16px}.card-meta{min-height:18px}.tag{font-size:13px;padding:1px 8px}.muted{font-size:13px}
- .card h3{font-size:18px;line-height:1.4;margin:3px 0 1px}.card h3.long{font-size:15px}.card p{font-size:14px;line-height:1.45;margin-bottom:5px}
- .actions{gap:6px}.actions button{min-height:37px;font-size:15px}
-}
-@media(max-height:720px){
- .intro{display:none}
- .people-label{display:none}
- body.home-active main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
- .quay{min-height:48px}
-}
-@media(max-height:680px){
- header{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:1px}h1{font-size:21px}
- nav{margin-bottom:5px}nav button{min-height:42px;font-size:15px}
- body.home-active main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
- #menu{gap:5px}.card{padding:6px 10px}.card-meta{min-height:17px}.tag{font-size:12px;padding:0 7px}.muted{font-size:12px}
- .card h3{font-size:17px;line-height:1.4;margin:3px 0 1px}.card h3.long{font-size:14px}.card p{font-size:13px;line-height:1.45;margin-bottom:4px}
- .actions button{min-height:36px;font-size:14px}
-}
-@media(max-height:500px){
- .grid{grid-template-columns:1fr 1fr}
- #menu{grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}
- header{padding-top:calc(3px + env(safe-area-inset-top));padding-bottom:0}h1{font-size:18px}
- nav{margin-bottom:4px;padding:3px}nav button{min-height:36px;font-size:14px}
- .control{max-width:720px;padding:6px 9px}.stepper{padding:3px}.stepper button{width:36px;height:36px;min-height:36px}.quay{min-height:44px;font-size:16px}
- body.home-active main{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
- .card{padding:5px 10px}.card-meta{min-height:16px}.tag{font-size:11px}.muted{font-size:11px}
- .card h3{font-size:16px;margin:2px 0 0}.card h3.long{font-size:14px}.card p{font-size:12px;margin-bottom:4px}
- .actions button{min-height:32px;font-size:13px}
-}
-@media(max-height:500px) and (min-width:800px){
- .card h3{font-size:17px}.card p{font-size:13px}.actions button{min-height:34px;font-size:14px}
-}
-@media(max-height:639px) and (orientation:portrait){
- body.home-active{display:block;height:auto;overflow:visible}
- body.home-active main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
- #home{height:auto}#menu{grid-template-rows:repeat(4,auto)}
- .intro{display:flex}
-}
-
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
-.filters label{font-size:14px;font-weight:700;color:#37423B;display:flex;flex-direction:column;gap:4px}
-.filters select{width:100%;min-height:48px;font:inherit;font-size:16px;padding:9px 10px;border:2px solid #7A927F;border-radius:13px;background:#fff;color:#1F2421}
-@media(min-width:800px){.filters{grid-template-columns:repeat(3,1fr)}}
-#more{width:100%;min-height:52px;margin:12px 0 4px}
+dialog h2{margin:0 0 7px;font-size:22px;line-height:1.3}
+dialog p{font-size:16px}
+dialog ol{margin:10px 0;padding-left:22px;font-size:16px;line-height:1.55}
+dialog li{margin:8px 0;padding-left:4px}
+.close{width:100%;min-height:50px;margin-top:12px;flex:none}
 .art{width:100%;height:auto;display:block;border-radius:16px;margin:0 0 6px}
 .artcap{font-size:13px;color:#556158;margin:0 0 10px}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.info div{background:#F8F5F0;border:1px solid #E3DCCB;border-radius:12px;padding:9px 10px;font-size:15px;line-height:1.4}
-.info b{display:block;font-size:13px;color:#2F5D46;margin-bottom:2px}
+.info div{background:#F8F5F0;border:1px solid #E3DCCB;border-radius:12px;padding:9px 10px;font-size:14px;line-height:1.4}
+.info b{display:block;font-size:12px;color:#2F5D46;margin-bottom:2px;text-transform:uppercase;letter-spacing:.02em}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:#1F2421;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:100;opacity:0;pointer-events:none;transition:opacity .2s ease;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1}
+button,.nav-link{transition:transform .12s ease}
+button:active,.nav-link:active{transform:scale(.98)}
+#menu .card{animation:cardIn .25s ease both}
+#menu .card:nth-child(2){animation-delay:.04s}
+#menu .card:nth-child(3){animation-delay:.08s}
+#menu .card:nth-child(4){animation-delay:.12s}
+@keyframes cardIn{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#menu .card{animation:none}button,.nav-link{transition:none}}
+@media(max-width:390px){
+  h1{font-size:21px}
+  nav button,nav a.nav-link{font-size:13.5px;padding:6px 2px;gap:2px}
+  nav .ico{width:15px;height:15px}
+  .actions button{font-size:13.5px}
+  .control{gap:8px}
+  .quay{font-size:16px}
+}
+@media(min-width:800px) and (min-height:501px){
+  #home{justify-content:center}
+  .intro{padding-bottom:10px}
+  .card{padding:14px 16px}
+  .card h3{font-size:22px}
+  .card p{font-size:16px}
+  .actions button{min-height:48px;font-size:15px}
+  #menu{flex:none;grid-template-rows:repeat(2,auto);gap:12px}
+}
+@media(max-height:840px){
+  header{padding-top:calc(5px + env(safe-area-inset-top));padding-bottom:2px}
+  h1{font-size:21px}
+  nav{margin-bottom:6px;padding:3px}
+  body.home-active main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .control{padding:7px 9px}
+  .people-label{font-size:13px}
+  .stepper button{width:40px;height:40px;min-height:40px}
+  .quay{min-height:56px;font-size:17px}
+  #menu{gap:5px}
+  .card{padding:6px 11px;border-radius:15px}
+  .card-meta{min-height:18px}
+  .tag{font-size:12px;padding:1px 8px}
+  .muted{font-size:13px}
+  .card h3{font-size:18px;margin:2px 0 1px}
+  .card h3.long{font-size:15px}
+  .card p{font-size:14px;margin-bottom:4px}
+  .actions{gap:6px}
+  .actions button{min-height:38px;font-size:14px}
+}
+@media(max-height:720px){
+  .intro{display:none}
+  .people-label{display:none}
+  body.home-active main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .quay{min-height:46px}
+}
+@media(max-height:500px){
+  .grid{grid-template-columns:1fr 1fr}
+  #menu{grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}
+  header{padding-top:calc(3px + env(safe-area-inset-top));padding-bottom:0}
+  h1{font-size:18px}
+  nav{margin-bottom:4px;padding:3px}
+  nav button,nav a.nav-link{min-height:36px;font-size:13px}
+  .control{max-width:740px;padding:5px 8px}
+  .stepper button{width:36px;height:36px;min-height:36px}
+  .quay{min-height:44px;font-size:15px}
+  body.home-active main{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+}
+@media(max-height:639px) and (orientation:portrait){
+  body.home-active{display:block;height:auto;overflow:visible}
+  body.home-active main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  #home{height:auto}
+  #menu{grid-template-rows:repeat(4,auto)}
+  .intro{display:flex}
+}
 </style>
 </head>
 <body class="home-active">
-<header><h1>Hôm Nay Ăn Gì</h1><span class="tag" id="saved" aria-live="polite">Đã lưu</span></header>
+
+<header><h1>Hôm Nay Ăn Gì</h1></header>
 <nav aria-label="Điều hướng chính">
-<button type="button" class="on" onclick="tab('home',this)">Hôm nay</button>
-<button type="button" onclick="tab('dishes',this)">Món ăn</button>
-<button type="button" onclick="tab('history',this)">Đã ăn</button>
+  <button type="button" class="on" onclick="tab('home',this)">Hôm nay</button>
+  <button type="button" onclick="tab('dishes',this)">Món ăn</button>
+  <button type="button" onclick="tab('veg',this)">Món chay</button>
+  <a class="nav-link breakfast-nav" href="an-sang.html">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+    Ăn sáng
+  </a>
 </nav>
 <main>
-<section id="home">
-<div class="intro">
-<h2>Gợi ý hôm nay</h2>
-<p>mặn · chay · canh · rau</p>
-</div>
-<div class="grid" id="menu"></div>
-<div class="control" aria-label="Bảng quay thực đơn">
-<div class="people-block">
-<span class="people-label" id="peopleLabel">Số người</span>
-<div class="stepper" role="group" aria-label="Số người">
-<button type="button" id="peopleMinus" onclick="setPeople(-1)" aria-label="Giảm số người">−</button>
-<span id="peopleValue" aria-live="polite">4</span>
-<button type="button" id="peoplePlus" onclick="setPeople(1)" aria-label="Tăng số người">+</button>
-</div>
-</div>
-<button type="button" class="quay" onclick="suggest()">Quay thực đơn</button>
-</div>
-</section>
-<section id="dishes" hidden>
-<h2>Món ăn <span id="count"></span></h2>
-<input id="q" type="search" aria-label="Tìm món hoặc nguyên liệu" placeholder="Tìm món, nguyên liệu, tỉnh thành (gõ không dấu cũng được)" oninput="listLimit=60;renderDishes()">
-<div class="chips" id="chips"></div>
-<div class="filters" aria-label="Bộ lọc món ăn">
-<label>Miền<select id="fRegion" onchange="listLimit=60;renderDishes()"><option value="">Tất cả miền</option><option>Bắc</option><option>Trung</option><option>Nam</option><option>Cả 3 miền</option></select></label>
-<label>Nhóm ngân hàng<select id="fBank" onchange="listLimit=60;renderDishes()"><option value="">Tất cả nhóm</option><option value="veg">Rau củ quả nấm</option><option value="soup">Canh, súp và món nước</option><option value="sea">Cá, tôm, cua và hải sản</option><option value="kho">Riêng cá kho</option><option value="meat">Thịt, trứng và đậu phụ</option><option value="light">Món nhẹ và món phụ</option></select></label>
-<label>Loại cá<select id="fFish" onchange="listLimit=60;renderDishes()"><option value="">Tất cả loại cá</option></select></label>
-<label>Cách chế biến<select id="fMethod" onchange="listLimit=60;renderDishes()"><option value="">Tất cả cách chế biến</option></select></label>
-<label>Mùa<select id="fSeason" onchange="listLimit=60;renderDishes()"><option value="">Tất cả mùa</option><option>Xuân</option><option>Hè</option><option>Thu</option><option>Đông</option><option>Quanh năm</option></select></label>
-<label>Chay<select id="fVeg" onchange="listLimit=60;renderDishes()"><option value="">Tất cả</option><option value="1">Chỉ món chay</option></select></label>
-</div>
-<div class="grid" id="list"></div>
-<button type="button" id="more" class="light" onclick="listLimit+=60;renderDishes()" hidden>Xem thêm món</button>
-</section>
-<section id="history" hidden>
-<h2>Đã ăn gần đây</h2>
-<div class="grid" id="hist"></div>
-</section>
+  <section id="home">
+    <div class="intro">
+      <h2>Gợi ý hôm nay</h2>
+      <p>mặn · cá · rau · canh</p>
+    </div>
+    <div class="grid" id="menu"></div>
+    <div class="control" aria-label="Bảng quay thực đơn">
+      <div class="people-block">
+        <span class="people-label" id="peopleLabel">Số người</span>
+        <div class="stepper" role="group" aria-label="Số người">
+          <button type="button" id="peopleMinus" onclick="setPeople(-1)" aria-label="Giảm số người">−</button>
+          <span id="peopleValue" aria-live="polite">4</span>
+          <button type="button" id="peoplePlus" onclick="setPeople(1)" aria-label="Tăng số người">+</button>
+        </div>
+      </div>
+      <button type="button" class="quay" onclick="suggest()">Quay thực đơn</button>
+    </div>
+  </section>
+  <section id="dishes" hidden>
+    <h2>Món ăn · <span id="count"></span></h2>
+    <input id="q" class="search-input" type="search" aria-label="Tìm món hoặc nguyên liệu" placeholder="Tìm món, nguyên liệu, tỉnh thành (gõ không dấu cũng được)" oninput="listLimit=60;renderDishes()">
+    <div class="chips" id="chips" aria-label="Nhóm món ăn"></div>
+    <div class="grid" id="list"></div>
+    <button type="button" id="more" class="light" onclick="listLimit+=60;renderDishes()" hidden>Xem thêm món</button>
+  </section>
+  <section id="veg" hidden>
+    <div class="veg-hero">
+      <div>
+        <h2>Thực đơn Món chay riêng</h2>
+        <p id="vegCount"></p>
+      </div>
+      <button type="button" class="primary" onclick="suggestVeg()">↻ Quay mâm chay</button>
+    </div>
+    <div class="grid" id="vegMenu" style="margin-bottom:14px"></div>
+    <h2 style="margin-top:8px">Tất cả món chay</h2>
+    <input id="qVeg" class="search-input" type="search" style="margin-bottom:10px" aria-label="Tìm món chay" placeholder="Tìm món chay, nấm, đậu hũ, rau củ..." oninput="vegLimit=60;renderVegDishes()">
+    <div class="grid" id="vegList"></div>
+    <button type="button" id="moreVeg" class="light" onclick="vegLimit+=60;renderVegDishes()" hidden>Xem thêm món chay</button>
+  </section>
 </main>
 <dialog id="dlg" aria-labelledby="dlgTitle">
-<div id="dlgBody" tabindex="-1"></div>
-<button type="button" class="primary close" onclick="document.getElementById('dlg').close()">Đóng</button>
+  <div id="dlgBody" tabindex="-1"></div>
+  <button type="button" class="primary close" onclick="document.getElementById('dlg').close()">Đóng</button>
 </dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script>
 const D=[{"n": "Thịt kho trứng", "g": "Món mặn", "r": "Nam", "ing": "thịt ba chỉ", "q": 90, "steps": ["Trứng luộc 8 phút, ngâm nước lạnh rồi bóc vỏ. Thịt cắt miếng khoảng 3 đến 4 cm.", "Ướp thịt với 2 muỗng canh nước mắm, 1 muỗng canh đường, hành tím và tiêu trong 20 phút.", "Thắng 1 muỗng canh đường với ít nước đến màu cánh gián, cho thịt vào đảo đến khi săn.", "Thêm nước dừa hoặc nước xâm xấp, kho lửa nhỏ 30 phút. Cho trứng vào kho thêm 10 phút, nêm lại và rắc tiêu, hành lá."]}, {"n": "Cá kho tộ", "g": "Món mặn", "r": "Nam", "ing": "cá basa", "q": 120, "steps": ["Cá cắt khúc, rửa với muối và chanh, để ráo. Ướp nước mắm, đường, tiêu và hành tím 15 phút.", "Thắng nước màu trong nồi, xếp cá vào và thêm nước xâm xấp.", "Kho lửa nhỏ 20 đến 25 phút, chỉ trở nhẹ một lần để cá không nát.", "Khi nước sánh lại, nêm vừa ăn, rắc tiêu và hành lá."]}, {"n": "Gà kho gừng", "g": "Món mặn", "r": "Nam", "ing": "gà", "q": 120, "steps": ["Gà chặt miếng vừa ăn, ướp nước mắm, đường, gừng thái sợi và hành tím 15 phút.", "Phi thơm gừng và hành, cho gà vào xào đến khi săn.", "Thêm ít nước, kho lửa vừa 18 đến 20 phút đến khi gà chín và nước sánh.", "Nêm lại, rắc tiêu và hành lá."]}, {"n": "Sườn ram mặn", "g": "Món mặn", "r": "Nam", "ing": "sườn heo", "q": 110, "steps": ["Sườn chặt miếng, chần 2 phút rồi rửa sạch.", "Ướp sườn với nước mắm, đường, tỏi và tiêu trong 20 phút.", "Ram lửa vừa với ít nước, trở đều 20 đến 25 phút đến khi sườn chín mềm, vàng và sánh.", "Nêm lại, thêm hành lá và tiêu."]}, {"n": "Thịt rang cháy cạnh", "g": "Món mặn", "r": "Bắc", "ing": "thịt ba chỉ", "q": 90, "steps": ["Thịt ba chỉ thái mỏng khoảng 0,5 cm.", "Rang lửa vừa đến khi thịt xém cạnh và ra mỡ.", "Chắt bớt mỡ, cho hành tím, nêm nước mắm và đường.", "Đảo thêm 2 phút, rắc hành lá và tiêu."]}, {"n": "Đậu hũ nhồi thịt sốt cà chua", "g": "Món mặn", "r": "Bắc", "ing": "đậu hũ", "q": 80, "steps": ["Đậu hũ cắt miếng, khoét bỏ phần ruột. Trộn thịt bằm với ruột đậu, hành, tiêu và ít nước mắm.", "Nhồi thịt vào đậu, chiên mặt thịt trước đến khi vàng rồi trở nhẹ.", "Phi hành, cho cà chua vào nấu mềm, nêm vừa ăn.", "Cho đậu vào rim 8 phút, rắc hành lá và ngò."]}, {"n": "Chả lá lốt", "g": "Món mặn", "r": "Bắc", "ing": "thịt bò bằm", "q": 80, "steps": ["Trộn thịt bò bằm với hành tím, nước mắm, đường và tiêu, ướp 10 phút. Lá lốt rửa sạch, lau khô.", "Cuốn thịt trong lá lốt, mặt bóng của lá hướng ra ngoài.", "Chiên lửa vừa 6 đến 8 phút, trở đều đến khi chả chín.", "Gắp ra để ráo dầu, ăn nóng."]}, {"n": "Cá rô kho tộ", "g": "Món mặn", "r": "Nam", "ing": "cá rô", "q": 120, "steps": ["Cá làm sạch vảy và ruột, rửa muối, để ráo, khứa nhẹ hai bên.", "Ướp cá với nước mắm, đường, tiêu và hành tím 15 phút.", "Thắng nước màu, xếp cá vào, thêm nước xâm xấp và kho lửa nhỏ 25 phút.", "Khi nước sánh, nêm lại, rắc tiêu và hành lá."]}, {"n": "Tôm rim thịt", "g": "Món mặn", "r": "Trung", "ing": "tôm", "q": 70, "steps": ["Tôm cắt râu, rút chỉ đen. Thịt thái nhỏ, ướp ít nước mắm và tiêu.", "Rang thịt đến khi săn và ra mỡ.", "Cho tôm, nước mắm và đường vào rim lửa vừa 6 đến 8 phút đến khi tôm đỏ và săn.", "Rắc hành lá, tiêu. Không rim lâu vì tôm sẽ cứng."]}, {"n": "Mực xào cần tỏi", "g": "Món mặn", "r": "Trung", "ing": "mực", "q": 100, "steps": ["Mực làm sạch, thái khoanh, để thật ráo. Cần tây cắt khúc.", "Phi tỏi với lửa lớn, cho mực vào xào 1 đến 2 phút đến khi vừa săn, nêm vừa ăn.", "Cho cần tây vào đảo thêm 1 phút.", "Tắt bếp ngay, rắc tiêu. Xào lâu mực sẽ dai."]}, {"n": "Bò kho", "g": "Món mặn", "r": "Nam", "ing": "bò nạm", "q": 110, "steps": ["Bò cắt miếng khoảng 4 cm, ướp gia vị bò kho, sả, gừng và nước mắm 30 phút.", "Phi sả và tỏi, cho bò vào xào săn.", "Thêm nước ngập thịt, hầm lửa nhỏ 40 đến 50 phút.", "Cho cà rốt vào hầm thêm 15 phút, nêm lại và thêm rau thơm."]}, {"n": "Vịt kho gừng", "g": "Món mặn", "r": "Nam", "ing": "vịt", "q": 120, "steps": ["Vịt chặt miếng, chà gừng và muối, rửa sạch, để ráo.", "Ướp vịt với nước mắm, đường, gừng và hành tím 20 phút.", "Xào vịt đến khi săn, thêm ít nước và kho 25 đến 30 phút.", "Khi nước sánh, nêm lại, rắc tiêu và hành lá."]}, {"n": "Cá thu sốt cà chua", "g": "Món mặn", "r": "Bắc", "ing": "cá thu", "q": 110, "steps": ["Cá rửa sạch, thấm khô, ướp muối và tiêu.", "Chiên cá vàng hai mặt rồi gắp ra.", "Phi hành, nấu cà chua thành sốt, nêm chua ngọt mặn vừa ăn.", "Cho cá vào rim 6 đến 8 phút, thêm thì là và hành lá."]}, {"n": "Trứng chiên thịt bằm", "g": "Món mặn", "r": "Cả 3 miền", "ing": "trứng", "q": 1, "steps": ["Xào thịt bằm với hành đến khi chín và tơi, để nguội bớt.", "Đánh trứng với nước mắm, tiêu và hành lá, trộn thịt vào.", "Chiên lửa nhỏ, đậy nắp 4 phút rồi trở hoặc gập trứng, chiên đến khi chín hẳn.", "Cắt miếng vừa ăn."]}, {"n": "Chả trứng hấp", "g": "Món mặn", "r": "Nam", "ing": "trứng", "q": 1, "steps": ["Ngâm miến và mộc nhĩ, cắt nhỏ. Trộn thịt bằm, trứng, hành, nước mắm và tiêu.", "Cho hỗn hợp vào tô chịu nhiệt, dàn phẳng mặt.", "Hấp lửa vừa 25 phút. Xiên tăm vào giữa, tăm không dính trứng sống là đạt.", "Để nguội 5 phút, rắc tiêu và hành lá rồi cắt miếng."]}, {"n": "Đậu hũ sốt cà chua", "g": "Món chay", "r": "Bắc", "ing": "đậu hũ", "q": 90, "steps": ["Đậu hũ cắt miếng, chiên vàng các mặt.", "Phi hành, nấu cà chua mềm thành sốt, nêm nước tương, muối và đường.", "Cho đậu vào rim 5 phút để thấm sốt.", "Rắc hành lá hoặc ngò."]}, {"n": "Cà tím kho đậu hũ", "g": "Món chay", "r": "Nam", "ing": "cà tím", "q": 100, "steps": ["Cà tím cắt khúc, ngâm nước muối loãng rồi để ráo. Đậu hũ chiên sơ.", "Phi hành tỏi, cho cà tím vào xào đến khi mềm.", "Thêm đậu hũ, nước tương, đường và ít nước, kho 8 đến 10 phút.", "Nêm lại, rắc hành lá và tiêu."]}, {"n": "Nấm kho tiêu", "g": "Món chay", "r": "Nam", "ing": "nấm rơm", "q": 100, "steps": ["Nấm rơm cắt chân, ngâm nước muối loãng, rửa sạch và để ráo.", "Ướp nấm với nước tương, đường, tiêu và hành 10 phút.", "Kho lửa vừa 8 đến 10 phút đến khi nấm thấm và nước sánh.", "Thêm tiêu và hành lá."]}, {"n": "Rau củ kho chay", "g": "Món chay", "r": "Nam", "ing": "rau củ", "q": 150, "steps": ["Cà rốt và củ cải cắt miếng. Đậu hũ chiên sơ.", "Phi hành, xào rau củ, nêm nước tương và đường.", "Thêm nước, kho 12 đến 15 phút đến khi rau củ mềm vừa, cho đậu hũ vào kho cùng.", "Nêm lại, rắc tiêu và hành lá."]}, {"n": "Đậu hũ chiên sả ớt", "g": "Món chay", "r": "Trung", "ing": "đậu hũ", "q": 90, "steps": ["Đậu hũ cắt miếng, thấm khô và chiên vàng giòn.", "Phi sả, ớt và tỏi đến thơm, tránh để cháy.", "Cho đậu vào xóc với muối, đường hoặc ít nước tương trong 1 phút.", "Rắc hành lá, ăn nóng."]}, {"n": "Canh chua chay", "g": "Món chay", "r": "Nam", "ing": "đậu hũ", "q": 70, "steps": ["Cắt thơm, cà chua, đậu bắp và đậu hũ. Giá và rau thơm rửa sạch.", "Nấu nước me, cho thơm và cà chua vào.", "Cho đậu bắp và đậu hũ, nấu 4 đến 5 phút, nêm chua ngọt mặn bằng muối hoặc nước tương.", "Cho giá và rau thơm, tắt bếp."]}, {"n": "Miến xào chay", "g": "Món chay", "r": "Bắc", "ing": "miến", "q": 60, "steps": ["Ngâm miến trong nước ấm 10 phút, cắt ngắn. Nấm, cà rốt và cải thái sợi.", "Phi hành tỏi, xào nấm, cà rốt và cải.", "Cho miến, nước tương, đường và ít nước, đảo 3 đến 4 phút.", "Rắc hành lá và tiêu. Không xào lâu vì miến dễ nát."]}, {"n": "Cải thìa sốt nấm", "g": "Món chay", "r": "Cả 3 miền", "ing": "cải thìa", "q": 120, "steps": ["Cải thìa rửa sạch, chần 1 phút trong nước sôi có muối, xếp ra đĩa.", "Xào nấm hương với tỏi, nêm nước tương và đường.", "Thêm ít nước và bột bắp pha loãng, khuấy đến khi sốt sánh.", "Rưới sốt lên cải, rắc tiêu."]}, {"n": "Khổ qua xào trứng", "g": "Món chay", "r": "Nam", "ing": "khổ qua", "q": 100, "steps": ["Khổ qua bỏ ruột, thái mỏng, ngâm nước muối 10 phút rồi rửa sạch, để ráo.", "Xào khổ qua lửa lớn 3 phút.", "Cho trứng đã đánh và nêm vào, đảo đến khi trứng vừa chín.", "Rắc tiêu và hành lá."]}, {"n": "Bí đỏ kho đậu phộng", "g": "Món chay", "r": "Trung", "ing": "bí đỏ", "q": 130, "steps": ["Bí đỏ cắt miếng. Đậu phộng ngâm nước hoặc rang sơ.", "Phi hành, cho bí, đậu phộng, nước tương, đường và ít nước vào nồi.", "Kho lửa nhỏ 12 đến 15 phút đến khi bí mềm nhưng không nát.", "Nêm lại, rắc hành lá và tiêu."]}, {"n": "Canh chua cá", "g": "Món canh", "r": "Nam", "ing": "cá basa", "q": 100, "steps": ["Cá rửa sạch, ướp ít muối. Thơm, cà chua, đậu bắp, giá và rau thơm sơ chế sẵn.", "Nấu nước me sôi, cho cá vào 6 đến 8 phút, vớt bọt và không đảo mạnh.", "Cho thơm, cà chua và đậu bắp, nấu thêm 3 phút, nêm chua ngọt mặn.", "Cho giá và rau thơm, tắt bếp."]}, {"n": "Canh khổ qua nhồi thịt", "g": "Món canh", "r": "Nam", "ing": "khổ qua", "q": 90, "steps": ["Khổ qua cắt khúc, bỏ ruột. Trộn thịt bằm với hành, tiêu và nước mắm rồi nhồi chặt.", "Đun nước sôi, cho khổ qua vào nấu lửa nhỏ 20 đến 25 phút, vớt bọt.", "Nêm vừa ăn, kiểm tra thịt đã chín hẳn.", "Rắc hành lá và ngò."]}, {"n": "Canh bí đỏ thịt bằm", "g": "Món canh", "r": "Cả 3 miền", "ing": "bí đỏ", "q": 120, "steps": ["Bí đỏ cắt miếng. Thịt bằm ướp hành, tiêu rồi vo viên.", "Nấu nước, cho bí vào 8 phút.", "Cho thịt viên vào nấu 5 đến 7 phút đến khi chín, vớt bọt và nêm.", "Rắc hành lá và ngò."]}, {"n": "Canh rau ngót thịt bằm", "g": "Món canh", "r": "Bắc", "ing": "rau ngót", "q": 80, "steps": ["Rau ngót tuốt lá, rửa sạch, vò nhẹ. Thịt bằm ướp hành và tiêu.", "Nấu nước, cho thịt vào khuấy tơi, sôi thì vớt bọt.", "Cho rau ngót, nấu sôi lại 2 đến 3 phút và nêm.", "Tắt bếp ngay để rau giữ màu xanh."]}, {"n": "Canh cua rau đay mồng tơi", "g": "Món canh", "r": "Bắc", "ing": "cua đồng", "q": 80, "steps": ["Cua giã, lọc lấy nước, nêm ít muối. Mồng tơi, rau đay rửa sạch, mướp thái miếng.", "Đun nước cua lửa vừa, khuấy nhẹ đến khi riêu nổi, hạ lửa và vớt riêu ra.", "Cho mồng tơi, rau đay và mướp vào, nấu sôi 2 đến 3 phút, nêm vừa ăn.", "Cho riêu trở lại nồi, tắt bếp."]}, {"n": "Canh sườn nấu sấu", "g": "Món canh", "r": "Bắc", "ing": "sườn heo", "q": 90, "steps": ["Sườn chần, rửa sạch, hầm 25 phút và vớt bọt.", "Cho sấu và cà chua vào nấu 5 phút.", "Dầm sấu từ từ đến độ chua vừa ý, nêm lại.", "Rắc hành lá và ngò."]}, {"n": "Canh gà lá giang", "g": "Món canh", "r": "Nam", "ing": "gà", "q": 110, "steps": ["Gà chặt miếng, ướp ít muối. Sả đập dập.", "Nấu gà với sả 18 đến 20 phút, vớt bọt.", "Cho lá giang vò nhẹ vào, nêm chua mặn và cay tùy khẩu vị.", "Tắt bếp khi lá vừa tái."]}, {"n": "Canh hến nấu bầu", "g": "Món canh", "r": "Trung", "ing": "hến", "q": 80, "steps": ["Hến luộc, đãi thịt, giữ phần nước trong đã lắng. Bầu thái sợi.", "Đun nước hến, cho bầu vào nấu 3 phút.", "Cho thịt hến, nấu sôi lại 1 đến 2 phút và nêm.", "Rắc rau răm và tiêu."]}, {"n": "Canh cải xanh nấu gừng", "g": "Món canh", "r": "Bắc", "ing": "cải xanh", "q": 100, "steps": ["Cải xanh rửa sạch, cắt khúc. Gừng thái sợi.", "Đun nước với gừng, nêm vừa ăn.", "Cho cải vào, nấu sôi 2 đến 3 phút.", "Tắt bếp ngay để cải giữ màu xanh."]}, {"n": "Canh khoai mỡ tôm", "g": "Món canh", "r": "Nam", "ing": "khoai mỡ", "q": 120, "steps": ["Khoai mỡ gọt vỏ, cắt miếng. Tôm bóc vỏ, rút chỉ, ướp ít muối và tiêu.", "Nấu khoai 10 đến 12 phút đến khi mềm, tán nhẹ một phần để canh sánh.", "Cho tôm vào nấu 3 phút đến khi đỏ và chín, nêm vừa ăn.", "Rắc ngò om và tiêu."]}, {"n": "Canh mướp nấu tôm", "g": "Món canh", "r": "Nam", "ing": "mướp", "q": 120, "steps": ["Mướp gọt vỏ, cắt miếng. Tôm bóc vỏ, rút chỉ, ướp ít muối.", "Nấu nước, cho tôm vào 2 phút.", "Cho mướp, nấu sôi 2 đến 3 phút và nêm.", "Rắc hành lá."]}, {"n": "Canh đậu hũ hẹ", "g": "Món canh", "r": "Bắc", "ing": "đậu hũ", "q": 80, "steps": ["Đậu hũ cắt miếng, hẹ cắt khúc, cà chua cắt múi.", "Nấu nước dùng, cho cà chua và đậu hũ vào 4 phút.", "Cho hẹ, nấu sôi lại 1 phút và nêm.", "Rắc tiêu."]}, {"n": "Rau muống xào tỏi", "g": "Món rau xào", "r": "Bắc", "ing": "rau muống", "q": 130, "steps": ["Rau muống nhặt, rửa sạch, chần 30 giây rồi để ráo.", "Phi tỏi, xào rau lửa lớn 2 phút, nêm vừa ăn.", "Tắt bếp, thêm tỏi phi lên trên."]}, {"n": "Bắp cải xào cà chua", "g": "Món rau xào", "r": "Bắc", "ing": "bắp cải", "q": 140, "steps": ["Bắp cải thái sợi, rửa sạch, để ráo. Cà chua cắt múi.", "Xào cà chua đến khi mềm.", "Cho bắp cải, xào lửa lớn 4 phút và nêm.", "Rắc hành lá."]}, {"n": "Đậu que xào tỏi", "g": "Món rau xào", "r": "Cả 3 miền", "ing": "đậu que", "q": 120, "steps": ["Đậu que tước xơ, cắt khúc, chần 2 phút.", "Phi tỏi, xào đậu 3 phút, nêm vừa ăn.", "Tắt bếp khi đậu còn xanh và giòn."]}, {"n": "Bông cải xào thịt bò", "g": "Món rau xào", "r": "Cả 3 miền", "ing": "bông cải", "q": 120, "steps": ["Bông cải cắt miếng, chần 1 đến 2 phút. Thịt bò thái mỏng, ướp tỏi, nước tương và ít dầu.", "Xào bò lửa lớn đến khi vừa chín, gắp ra.", "Xào bông cải với tỏi 2 phút, cho bò trở lại đảo 1 phút và nêm."]}, {"n": "Cải ngọt xào nấm", "g": "Món rau xào", "r": "Nam", "ing": "cải ngọt", "q": 130, "steps": ["Cải ngọt rửa sạch, cắt khúc. Nấm thái miếng.", "Xào nấm với tỏi 2 phút.", "Cho cải, xào lửa lớn 3 phút và nêm."]}, {"n": "Mướp xào lòng gà", "g": "Món rau xào", "r": "Bắc", "ing": "mướp", "q": 120, "steps": ["Lòng gà làm sạch với muối và gừng, rửa kỹ, thái miếng. Mướp gọt vỏ, cắt miếng.", "Xào lòng gà lửa lớn 5 đến 7 phút đến khi chín hẳn, nêm vừa ăn.", "Cho mướp vào xào 3 phút.", "Rắc hành lá và tiêu."]}, {"n": "Giá hẹ xào đậu hũ", "g": "Món rau xào", "r": "Nam", "ing": "giá", "q": 100, "steps": ["Đậu hũ chiên vàng, cắt miếng. Giá và hẹ rửa sạch, để ráo.", "Phi hành tỏi, cho đậu hũ vào đảo đều.", "Cho giá và hẹ, xào lửa lớn 1 đến 2 phút, nêm và tắt bếp."]}, {"n": "Su su xào trứng", "g": "Món rau xào", "r": "Bắc", "ing": "su su", "q": 130, "steps": ["Su su gọt vỏ, thái sợi. Trứng đánh với ít nước mắm và tiêu.", "Xào su su với tỏi 4 phút đến khi mềm vừa.", "Gạt su su sang một bên, cho trứng vào đảo tơi rồi trộn đều.", "Rắc hành lá và tiêu."]}, {"n": "Bí xanh xào tỏi", "g": "Món rau xào", "r": "Cả 3 miền", "ing": "bí xanh", "q": 140, "steps": ["Bí xanh gọt vỏ, bỏ ruột, thái miếng.", "Phi tỏi, xào bí lửa lớn 4 phút.", "Nêm vừa ăn, rắc hành lá. Không nấu đến nhũn."]}, {"n": "Rau lang xào tỏi", "g": "Món rau xào", "r": "Trung", "ing": "rau lang", "q": 130, "steps": ["Rau lang nhặt, rửa sạch, chần 1 phút rồi để ráo.", "Phi tỏi, xào rau lửa lớn 2 phút, nêm vừa ăn.", "Tắt bếp khi rau vừa mềm, thêm tỏi phi nếu thích."]}, {"n": "Khổ qua xào thịt bò", "g": "Món rau xào", "r": "Nam", "ing": "khổ qua", "q": 100, "steps": ["Khổ qua thái mỏng, ngâm nước muối rồi rửa sạch. Thịt bò thái mỏng, ướp tỏi và nước tương.", "Xào bò lửa lớn đến khi vừa chín, gắp ra.", "Xào khổ qua 3 phút, cho bò trở lại đảo 1 phút và nêm."]}, {"n": "Cà tím xào lá lốt", "g": "Món rau xào", "r": "Bắc", "ing": "cà tím", "q": 130, "steps": ["Cà tím thái miếng, ngâm nước muối loãng rồi để ráo.", "Xào cà tím với tỏi lửa vừa 5 đến 6 phút đến khi mềm.", "Nêm vừa ăn, cho lá lốt và hành vào đảo đều rồi tắt bếp."]}];
 /* ===== MỞ RỘNG NGÂN HÀNG MÓN ĂN 3 MIỀN + CÁ KHO =====
@@ -464,26 +499,52 @@ const BANK_STATS={old:OLD_COUNT,added:NEW.length,total:D.length,
   khoTotal:D.filter(x=>x.isKho).length,
   khoByRegion:Object.fromEntries(['Bắc','Trung','Nam'].map(r=>[r,D.filter(x=>x.isKho&&x.r===r).length]))};
 
-let group='Tất cả',listLimit=60,menu=[],peopleCount=4;
+/* Phân loại lại hiển thị theo yêu cầu mới: Mặn · Cá · Rau · Canh + Menu Chay riêng */
+function isFishOrSea(x){
+  return x.cat==='sea'||x.isKho||!!x.fish||/^(cá|tôm|mực|cua|nghêu|sò|hến|ốc)/i.test(x.ing);
+}
+function isPureVeg(x){
+  return x.g==='Món chay'||(x.veg&&!isFishOrSea(x));
+}
+D.forEach(x=>{
+  if(x.g==='Món chay'){x.menuGroup='Món chay';}
+  else if(isFishOrSea(x)&&x.g!=='Món canh'){x.menuGroup='Món cá';}
+  else if(x.g==='Món canh'||x.cat==='soup'){x.menuGroup='Món canh';}
+  else if(x.g==='Món rau xào'||x.cat==='veg'||x.cat==='light'){x.menuGroup='Món rau';}
+  else {x.menuGroup='Món mặn';}
+});
+
+let group='Món mặn',listLimit=60,vegLimit=60,menu=[],vegMenu=[],peopleCount=4;
 const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){
+  const t=$('toast');if(!t)return;
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(window.__t);window.__t=setTimeout(()=>t.classList.remove('show'),2200);
+}
 function hist(){try{const h=JSON.parse(localStorage.getItem('hnag')||'[]');return Array.isArray(h)?h.filter(x=>x&&typeof x.n==='string'&&Number.isFinite(x.t)):[]}catch(e){return[]}}
 function recent(name){return hist().some(x=>x.n===name&&Date.now()-x.t<7*864e5)}
-function pick(groupName,excludeNames,excludeIngs){
+function pickFromPool(pool,excludeNames,excludeIngs){
   excludeNames=excludeNames||[];excludeIngs=excludeIngs||[];
-  let pool=D.map((x,i)=>i).filter(i=>D[i].g===groupName&&!excludeNames.includes(D[i].n));
-  if(groupName==='Món chay'){
-    const mainDishes=pool.filter(i=>!/^(Canh|Miến)\b/.test(D[i].n));
-    if(mainDishes.length)pool=mainDishes;
-  }
+  const avail=pool.filter(i=>!excludeNames.includes(D[i].n));
   const tiers=[
-    pool.filter(i=>!recent(D[i].n)&&!excludeIngs.includes(D[i].ing)),
-    pool.filter(i=>!excludeIngs.includes(D[i].ing)),
-    pool.filter(i=>!recent(D[i].n)),
-    pool
+    avail.filter(i=>!recent(D[i].n)&&!excludeIngs.includes(D[i].ing)),
+    avail.filter(i=>!excludeIngs.includes(D[i].ing)),
+    avail.filter(i=>!recent(D[i].n)),
+    avail
   ];
   const chosen=tiers.find(t=>t.length);
   return chosen?chosen[Math.floor(Math.random()*chosen.length)]:null;
+}
+function pick(groupName,excludeNames,excludeIngs){
+  const pool=D.map((x,i)=>i).filter(i=>D[i].menuGroup===groupName);
+  return pickFromPool(pool,excludeNames,excludeIngs);
+}
+function tagClass(g){
+  if(g==='Món cá')return 'tag fish';
+  if(g==='Món rau'||g==='Món chay')return 'tag veg';
+  if(g==='Món canh')return 'tag soup';
+  return 'tag meat';
 }
 function qtyHtml(x){
   if(x.ing==='trứng')return '<span class="nowrap">'+Math.max(2,Math.round(x.q*peopleCount))+' quả trứng</span>';
@@ -491,27 +552,49 @@ function qtyHtml(x){
   const amount=rounded>=1000?(rounded/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' kg':rounded+' g';
   return esc(x.ing)+' <span class="nowrap">'+amount+'</span>';
 }
-function card(idx,pos){
+function card(idx,pos,isVegCard){
   const x=D[idx];
-  const change=pos===undefined?'':'<button type="button" class="light" onclick="changeDish('+pos+')">↻ Đổi món</button>';
-  return '<article class="card"><div class="card-meta"><span class="tag">'+esc(x.g)+'</span><span class="muted">'+esc(x.r)+(!x.prov.startsWith('Nhiều tỉnh')&&!x.prov.startsWith('Phổ biến')?' · '+esc(x.prov):'')+(recent(x.n)?' · đã ăn gần đây':'')+'</span></div><h3'+(x.n.length>=29?' class="long"':'')+'>'+esc(x.n)+'</h3><p>Cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b></p><div class="actions'+(pos===undefined?' two':'')+'"><button type="button" class="primary" onclick="recipe('+idx+')">Công thức</button>'+change+'<button type="button" class="light" onclick="eat('+idx+')">Nấu ngay</button></div></article>';
+  const change=pos===undefined?'':'<button type="button" class="light" onclick="'+(isVegCard?'changeVegDish':'changeDish')+'('+pos+')">↻ Đổi món</button>';
+  const label=isVegCard?'Món chay':x.menuGroup;
+  return '<article class="card"><div class="card-meta"><span class="'+tagClass(label)+'">'+esc(label)+'</span><span class="muted">'+esc(x.r)+(!x.prov.startsWith('Nhiều tỉnh')&&!x.prov.startsWith('Phổ biến')?' · '+esc(x.prov):'')+'</span></div><h3'+(x.n.length>=29?' class="long"':'')+'>'+esc(x.n)+'</h3><p>Cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b></p><div class="actions'+(pos===undefined?' two':'')+'"><button type="button" class="primary" onclick="recipe('+idx+')">Công thức</button>'+change+'<button type="button" class="light" onclick="eat('+idx+')">Nấu ngay</button></div></article>';
 }
 function suggest(){
   menu=[];
-  ['Món mặn','Món chay','Món canh','Món rau xào'].forEach(g=>{
+  ['Món mặn','Món cá','Món rau','Món canh'].forEach(g=>{
     const idx=pick(g,menu.map(i=>D[i].n),menu.map(i=>D[i].ing));
     if(idx!==null)menu.push(idx);
   });
   renderMenu();
 }
-function renderMenu(){$('menu').innerHTML=menu.map((idx,pos)=>card(idx,pos)).join('')}
+function renderMenu(){$('menu').innerHTML=menu.map((idx,pos)=>card(idx,pos,false)).join('')}
 function changeDish(pos){
   const others=menu.filter((_,i)=>i!==pos);
-  const idx=pick(D[menu[pos]].g,menu.map(i=>D[i].n),others.map(i=>D[i].ing));
+  const idx=pick(D[menu[pos]].menuGroup,menu.map(i=>D[i].n),others.map(i=>D[i].ing));
   if(idx!==null){menu[pos]=idx;renderMenu()}
 }
+function suggestVeg(){
+  const allVeg=D.map((x,i)=>i).filter(i=>isPureVeg(D[i]));
+  const vegMain=allVeg.filter(i=>D[i].menuGroup==='Món chay'&&!/^(Canh|Súp)/i.test(D[i].n));
+  const vegSoup=allVeg.filter(i=>D[i].cat==='soup'||/^Canh/i.test(D[i].n));
+  const vegSide=allVeg.filter(i=>D[i].cat==='veg'||D[i].cat==='light');
+  vegMenu=[];
+  [vegMain,vegSide,vegSoup].forEach(pool=>{
+    const idx=pickFromPool(pool.length?pool:allVeg,vegMenu.map(i=>D[i].n),vegMenu.map(i=>D[i].ing));
+    if(idx!==null)vegMenu.push(idx);
+  });
+  renderVegMenu();
+}
+function changeVegDish(pos){
+  const allVeg=D.map((x,i)=>i).filter(i=>isPureVeg(D[i]));
+  const others=vegMenu.filter((_,i)=>i!==pos);
+  const idx=pickFromPool(allVeg,vegMenu.map(i=>D[i].n),others.map(i=>D[i].ing));
+  if(idx!==null){vegMenu[pos]=idx;renderVegMenu()}
+}
+function renderVegMenu(){
+  const el=$('vegMenu');if(!el)return;
+  el.innerHTML=vegMenu.map((idx,pos)=>card(idx,pos,true)).join('');
+}
 function dishArt(x){
-  const seed=[...x.n].reduce((a,c)=>a+c.charCodeAt(0),0);
   const bg={Bắc:'#DCE9DE',Trung:'#F6DFC8',Nam:'#FBE8B8','Cả 3 miền':'#E4EFE2'}[x.r]||'#E4EFE2';
   const main=x.cat==='sea'?'#B96A35':x.cat==='veg'?'#3E7C4F':x.cat==='soup'?'#D9903A':x.cat==='meat'?'#A6533A':'#6FA05A';
   let food='';
@@ -523,19 +606,19 @@ function dishArt(x){
 }
 function recipe(idx){
   const x=D[idx];
-  $('dlgBody').innerHTML='<h2 id="dlgTitle">'+esc(x.n)+'</h2>'+dishArt(x)+'<p class="artcap">Hình minh họa món ăn, màu sắc thay đổi theo miền và nhóm món.</p>'
-  +'<p><b>'+esc(x.g)+' · '+esc(BANK[x.cat])+' · Miền '+esc(x.r)+'</b></p>'
+  $('dlgBody').innerHTML='<h2 id="dlgTitle">'+esc(x.n)+'</h2>'+dishArt(x)+'<p class="artcap">Hình minh họa món ăn theo miền và nhóm món.</p>'
+  +'<p><b>'+esc(x.menuGroup)+' · Miền '+esc(x.r)+'</b></p>'
   +'<div class="info">'
   +'<div><b>Xuất xứ / phổ biến</b>'+esc(x.prov)+'</div>'
   +'<div><b>Phương pháp</b>'+esc(x.method)+(x.fish?' · '+esc(x.fish):'')+'</div>'
   +'<div><b>Thời gian</b>'+esc(x.time)+'</div>'
-  +'<div><b>Độ khó · Mùa</b>'+esc(x.diff)+' · '+esc(x.season)+(x.veg?' · Món chay':'')+'</div>'
+  +'<div><b>Độ khó · Mùa</b>'+esc(x.diff)+' · '+esc(x.season)+(x.veg?' · Chay':'')+'</div>'
   +'<div><b>Dinh dưỡng</b>'+esc(x.nutri)+'</div>'
   +'<div><b>Gợi ý ăn kèm</b>'+esc(x.pair)+'</div>'
   +'</div>'
   +'<p>'+esc(x.flavor)+'</p>'
-  +'<p>Nguyên liệu chính cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b>. Nguyên liệu phụ: '+esc(x.extra)+'. Gia vị cơ bản: nước mắm hoặc nước tương, muối, đường, tiêu, hành, tỏi tùy món.</p>'
-  +'<p class="muted">Lượng gia vị trong các bước tính cho 4 người, anh tăng giảm theo số người và nêm lại theo khẩu vị.</p><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>';
+  +'<p>Nguyên liệu chính cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b>. Nguyên liệu phụ: '+esc(x.extra)+'.</p>'
+  +'<p class="muted">Lượng gia vị trong các bước tính cho 4 người, tăng giảm theo số người và khẩu vị.</p><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>';
   const dlg=$('dlg');
   if(!dlg.open)dlg.showModal();
   dlg.scrollTop=0;$('dlgBody').focus({preventScroll:true});
@@ -543,36 +626,37 @@ function recipe(idx){
 function eat(idx){
   const x=D[idx],h=hist();
   h.unshift({n:x.n,t:Date.now()});
-  try{localStorage.setItem('hnag',JSON.stringify(h.slice(0,100)));$('saved').textContent='Đã lưu '+x.n;$('saved').title='Đã lưu '+x.n}
-  catch(e){$('saved').textContent='Chưa lưu được';$('saved').title='Chưa lưu được'}
-  renderHist();renderMenu();renderDishes();
-}
-function renderHist(){
-  const h=hist();
-  $('hist').innerHTML=h.length?h.map(x=>'<div class="card"><b>'+esc(x.n)+'</b><p class="muted">'+new Date(x.t).toLocaleDateString('vi-VN')+'</p></div>').join(''):'<div class="card">Chưa có món nào.</div>';
+  try{localStorage.setItem('hnag',JSON.stringify(h.slice(0,100)));toast('Đã chọn nấu: '+x.n)}
+  catch(e){toast('Đã chọn: '+x.n)}
 }
 function renderDishes(){
   const q=normName($('q').value.trim());
-  const region=$('fRegion').value,bank=$('fBank').value,fish=$('fFish').value,method=$('fMethod').value,season=$('fSeason').value,vegOnly=$('fVeg').value==='1';
   const p=D.map((x,i)=>i).filter(i=>{
     const x=D[i];
-    if(group==='Cá kho'?!x.isKho:(group!=='Tất cả'&&x.g!==group))return false;
-    if(region&&x.r!==region)return false;
-    if(bank==='kho'?!x.isKho:(bank&&x.cat!==bank))return false;
-    if(fish&&x.fish!==fish)return false;
-    if(method&&x.method!==method)return false;
-    if(season&&x.season!==season&&x.season!=='Quanh năm')return false;
-    if(vegOnly&&!x.veg)return false;
-    if(q&&!normName(x.n+' '+x.ing+' '+x.prov+' '+x.method+' '+x.fish+' '+BANK[x.cat]+' '+x.r).includes(q))return false;
+    if(x.menuGroup!==group)return false;
+    if(q&&!normName(x.n+' '+x.ing+' '+x.prov+' '+x.method+' '+x.fish+' '+x.r).includes(q))return false;
     return true;
   });
   const shown=p.slice(0,listLimit);
   $('count').textContent=p.length+' món'+(p.length>shown.length?' · đang hiện '+shown.length:'');
-  $('list').innerHTML=shown.length?shown.map(i=>card(i)).join(''):'<div class="card">Không tìm thấy món. Anh thử bỏ bớt bộ lọc hoặc gõ tên ngắn hơn.</div>';
+  $('list').innerHTML=shown.length?shown.map(i=>card(i)).join(''):'<div class="card">Không tìm thấy món phù hợp.</div>';
   $('more').hidden=p.length<=shown.length;
 }
+function renderVegDishes(){
+  const q=normName($('qVeg').value.trim());
+  const p=D.map((x,i)=>i).filter(i=>{
+    const x=D[i];
+    if(!isPureVeg(x))return false;
+    if(q&&!normName(x.n+' '+x.ing+' '+x.prov+' '+x.method+' '+x.r).includes(q))return false;
+    return true;
+  });
+  const shown=p.slice(0,vegLimit);
+  $('vegCount').textContent=p.length+' món chay'+(p.length>shown.length?' · đang hiện '+shown.length:'');
+  $('vegList').innerHTML=shown.length?shown.map(i=>card(i,undefined,true)).join(''):'<div class="card">Không tìm thấy món chay phù hợp.</div>';
+  $('moreVeg').hidden=p.length<=shown.length;
+}
 function tab(id,btn){
-  ['home','dishes','history'].forEach(x=>{$(x).hidden=x!==id});
+  ['home','dishes','veg'].forEach(x=>{$(x).hidden=x!==id});
   document.body.classList.toggle('home-active',id==='home');
   document.querySelectorAll('nav button').forEach(b=>{const on=b===btn;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   window.scrollTo(0,0);
@@ -582,9 +666,9 @@ function setPeople(delta){
   $('peopleValue').textContent=peopleCount;
   $('peopleMinus').disabled=peopleCount===1;
   $('peoplePlus').disabled=peopleCount===10;
-  renderMenu();renderDishes();
+  renderMenu();renderDishes();renderVegMenu();renderVegDishes();
 }
-const groups=['Tất cả','Món mặn','Món chay','Món canh','Món rau xào','Cá kho'];
+const groups=['Món mặn','Món cá','Món rau','Món canh'];
 $('chips').innerHTML=groups.map((g,i)=>'<button type="button" data-group="'+i+'" aria-pressed="'+(i===0)+'" class="'+(i===0?'on':'')+'">'+g+'</button>').join('');
 document.querySelectorAll('#chips button').forEach(btn=>btn.addEventListener('click',()=>{
   group=groups[Number(btn.dataset.group)];listLimit=60;
@@ -592,9 +676,8 @@ document.querySelectorAll('#chips button').forEach(btn=>btn.addEventListener('cl
   renderDishes();
 }));
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
-[...new Set(D.filter(x=>x.isKho).map(x=>x.fish))].sort((a,b)=>a.localeCompare(b,'vi')).forEach(f=>{const o=document.createElement('option');o.textContent=f;$('fFish').appendChild(o)});
-[...new Set(D.map(x=>x.method))].sort((a,b)=>a.localeCompare(b,'vi')).forEach(m=>{const o=document.createElement('option');o.textContent=m;$('fMethod').appendChild(o)});
-suggest();renderDishes();renderHist();
+suggest();renderDishes();suggestVeg();renderVegDishes();
+
 </script>
 </body>
 </html>

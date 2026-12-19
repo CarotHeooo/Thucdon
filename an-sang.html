@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ăn Sáng TP.HCM — Hôm Nay Ăn Gì</title>
+<style>
+*{box-sizing:border-box}
+html{font-size:17px}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:17px;line-height:1.45;background:#F8F5F0;color:#1F2421;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit}
+button,a.nav-link{border:0;border-radius:13px;padding:10px 12px;font-size:16px;font-weight:700;line-height:1.25;cursor:pointer;min-height:44px;text-decoration:none}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #E9A23B;outline-offset:2px}
+header{padding:calc(8px + env(safe-area-inset-top)) 12px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1040px;width:100%;margin:auto}
+h1{margin:0;font-size:23px;line-height:1.25;letter-spacing:-.02em;white-space:nowrap}
+main{max-width:1040px;width:100%;margin:auto;padding:0 12px calc(24px + env(safe-area-inset-bottom))}
+body.home-active{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+body.home-active main{flex:1;min-height:0;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+#home{height:100%;display:flex;flex-direction:column}
+section[hidden]{display:none!important}
+.intro{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 2px 6px;flex:none;flex-wrap:wrap}
+.intro h2{margin:0;font-size:20px;line-height:1.35;white-space:nowrap}
+.intro p{margin:0;color:#556158;font-size:14px;line-height:1.35;white-space:nowrap;font-weight:600}
+nav{position:sticky;top:calc(6px + env(safe-area-inset-top));width:calc(100% - 24px);max-width:1016px;margin:2px auto 8px;background:#2F5D46;border-radius:18px;display:flex;gap:4px;padding:4px;box-shadow:0 8px 20px rgba(31,36,33,.20);z-index:20;flex:none}
+nav button,nav a.nav-link{flex:1;min-height:44px;background:transparent;color:#fff;font-size:15px;padding:7px 4px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;letter-spacing:-.01em}
+nav button.on,nav a.nav-link.on{background:#DCE9DE;color:#1F2421}
+nav a.nav-link.breakfast-nav{background:transparent;color:#fff}
+nav a.nav-link.breakfast-nav:hover{background:rgba(255,255,255,.14)}
+nav .ico{width:17px;height:17px;flex:none}
+.control{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:1016px;margin:auto;background:#2F5D46;color:#fff;border-radius:19px;padding:8px 10px;display:flex;align-items:stretch;gap:10px;box-shadow:0 8px 20px rgba(31,36,33,.20);z-index:15}
+.people-block{display:flex;flex-direction:column;justify-content:center;gap:3px}
+.people-label{font-size:14px;line-height:1.15;font-weight:700}
+.stepper{display:flex;align-items:center;gap:6px;background:#fff;color:#1F2421;border-radius:13px;padding:4px}
+.stepper button{width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;background:#DCE9DE;color:#1F2421;font-size:24px;line-height:1}
+#peopleValue{min-width:30px;text-align:center;font-size:19px;font-weight:800}
+.quay{flex:1;min-height:60px;padding:8px;background:#fff;color:#2F5D46;font-size:18px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:0}
+#menu{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}
+@media(min-width:800px){.grid{grid-template-columns:1fr 1fr}#menu{grid-template-rows:repeat(2,minmax(0,1fr))}}
+.card{background:#fff;border:1px solid #E3DCCB;border-radius:18px;padding:9px 12px;box-shadow:0 2px 10px rgba(31,36,33,.06);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.card>*{flex:none}
+.card-meta{display:flex;align-items:center;gap:8px;min-height:22px}
+.tag{display:inline-block;background:#DCE9DE;color:#2F5D46;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap}
+.tag.fish{background:#D9ECFA;color:#1D4E6F}
+.tag.veg{background:#E3F1D6;color:#2C5E2E}
+.tag.soup{background:#FBE9D0;color:#7A4B11}
+.tag.meat{background:#F5DDD8;color:#78342A}
+.tag.warn{background:#FCE5DC;color:#8D331B}
+.tag.gold{background:#FBE9BE;color:#6E4B00}
+.muted{color:#556158;font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card h3{margin:3px 0 2px;font-size:19px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card h3.long{font-size:16px}
+.card p{margin:0 0 6px;font-size:15px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nowrap{white-space:nowrap}
+.actions{display:grid;grid-template-columns:1.18fr 1.08fr .94fr;gap:7px;margin-top:auto}
+.actions.two{grid-template-columns:repeat(2,1fr)}
+.actions button{min-height:44px;padding:6px 4px;font-size:15px;line-height:1.35;white-space:nowrap;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px}
+.primary{background:#2F5D46;color:#fff}
+.light{background:#DCE9DE;color:#1F2421}
+.amber{background:#E9A23B;color:#1F2421}
+section>h2{font-size:21px;line-height:1.3;margin:8px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:9px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{white-space:nowrap;background:#fff;border:1px solid #E3DCCB;color:#1F2421;font-size:15px;min-height:44px;padding:8px 15px;flex:none}
+.chips button.on{background:#2F5D46;color:#fff;border-color:#2F5D46}
+.search-input{width:100%;font-size:16px;min-height:48px;padding:10px 14px;border:2px solid #7A927F;border-radius:13px;background:#fff;color:#1F2421}
+#more,#moreVeg{width:100%;min-height:50px;margin:12px 0 4px}
+.veg-hero{background:#E9F3E1;border:1px solid #CFE2C2;border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 12px;flex-wrap:wrap}
+.veg-hero p{margin:2px 0 0;font-size:14px;color:#3E553A}
+.veg-hero h2{margin:0;font-size:19px;color:#234525}
+dialog{border:0;border-radius:22px;width:min(94vw,640px);max-height:88dvh;overflow:hidden;padding:18px;color:#1F2421;background:#fff}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(0,0,0,.53)}
+#dlgBody{outline:none;overflow:auto;min-height:0;padding-right:2px}
+dialog h2{margin:0 0 7px;font-size:22px;line-height:1.3}
+dialog p{font-size:16px}
+dialog ol{margin:10px 0;padding-left:22px;font-size:16px;line-height:1.55}
+dialog li{margin:8px 0;padding-left:4px}
+.close{width:100%;min-height:50px;margin-top:12px;flex:none}
+.art{width:100%;height:auto;display:block;border-radius:16px;margin:0 0 6px}
+.artcap{font-size:13px;color:#556158;margin:0 0 10px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.info div{background:#F8F5F0;border:1px solid #E3DCCB;border-radius:12px;padding:9px 10px;font-size:14px;line-height:1.4}
+.info b{display:block;font-size:12px;color:#2F5D46;margin-bottom:2px;text-transform:uppercase;letter-spacing:.02em}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:#1F2421;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:100;opacity:0;pointer-events:none;transition:opacity .2s ease;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1}
+button,.nav-link{transition:transform .12s ease}
+button:active,.nav-link:active{transform:scale(.98)}
+#menu .card{animation:cardIn .25s ease both}
+#menu .card:nth-child(2){animation-delay:.04s}
+#menu .card:nth-child(3){animation-delay:.08s}
+#menu .card:nth-child(4){animation-delay:.12s}
+@keyframes cardIn{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#menu .card{animation:none}button,.nav-link{transition:none}}
+@media(max-width:390px){
+  h1{font-size:21px}
+  nav button,nav a.nav-link{font-size:13.5px;padding:6px 2px;gap:2px}
+  nav .ico{width:15px;height:15px}
+  .actions button{font-size:13.5px}
+  .control{gap:8px}
+  .quay{font-size:16px}
+}
+@media(min-width:800px) and (min-height:501px){
+  #home{justify-content:center}
+  .intro{padding-bottom:10px}
+  .card{padding:14px 16px}
+  .card h3{font-size:22px}
+  .card p{font-size:16px}
+  .actions button{min-height:48px;font-size:15px}
+  #menu{flex:none;grid-template-rows:repeat(2,auto);gap:12px}
+}
+@media(max-height:840px){
+  header{padding-top:calc(5px + env(safe-area-inset-top));padding-bottom:2px}
+  h1{font-size:21px}
+  nav{margin-bottom:6px;padding:3px}
+  body.home-active main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .control{padding:7px 9px}
+  .people-label{font-size:13px}
+  .stepper button{width:40px;height:40px;min-height:40px}
+  .quay{min-height:56px;font-size:17px}
+  #menu{gap:5px}
+  .card{padding:6px 11px;border-radius:15px}
+  .card-meta{min-height:18px}
+  .tag{font-size:12px;padding:1px 8px}
+  .muted{font-size:13px}
+  .card h3{font-size:18px;margin:2px 0 1px}
+  .card h3.long{font-size:15px}
+  .card p{font-size:14px;margin-bottom:4px}
+  .actions{gap:6px}
+  .actions button{min-height:38px;font-size:14px}
+}
+@media(max-height:720px){
+  .intro{display:none}
+  .people-label{display:none}
+  body.home-active main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .quay{min-height:46px}
+}
+@media(max-height:500px){
+  .grid{grid-template-columns:1fr 1fr}
+  #menu{grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}
+  header{padding-top:calc(3px + env(safe-area-inset-top));padding-bottom:0}
+  h1{font-size:18px}
+  nav{margin-bottom:4px;padding:3px}
+  nav button,nav a.nav-link{min-height:36px;font-size:13px}
+  .control{max-width:740px;padding:5px 8px}
+  .stepper button{width:36px;height:36px;min-height:36px}
+  .quay{min-height:44px;font-size:15px}
+  body.home-active main{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+}
+@media(max-height:639px) and (orientation:portrait){
+  body.home-active{display:block;height:auto;overflow:visible}
+  body.home-active main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  #home{height:auto}
+  #menu{grid-template-rows:repeat(4,auto)}
+  .intro{display:flex}
+}
+
+.bf-page{min-height:100dvh;width:100%;max-width:100%;overflow-x:hidden;background:linear-gradient(180deg,#F5ECDE 0%,#EFE4D2 100%);color:#2B1E17;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.bf-page main{width:100%;max-width:1040px;padding:0 12px calc(28px + env(safe-area-inset-bottom));overflow-x:hidden}
+.bf-header-wrap{width:100%;background:linear-gradient(135deg,#4B3226 0%,#6A4837 100%);border-bottom:3px solid #D4943A;box-shadow:0 4px 16px rgba(75,50,38,.20);position:sticky;top:0;z-index:25}
+.bf-header-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 12px 11px;max-width:1040px;width:100%;margin:auto}
+.bf-back{background:rgba(255,250,242,.16);border:1px solid rgba(255,244,228,.34);color:#FFFDF8;padding:7px 11px;border-radius:11px;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px;min-height:40px;text-decoration:none;white-space:nowrap;flex:none}
+.bf-back:hover{background:rgba(255,250,242,.26)}
+.bf-title-wrap{flex:1;min-width:0;text-align:left}
+.bf-title-wrap h1{font-size:19px;line-height:1.2;margin:0;color:#FFFDF8;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bf-title-wrap p{font-size:11.5px;color:#F6DEC0;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.bf-manage-btn{background:#FAF3E8;border:0;color:#4B3226;font-size:12.5px;font-weight:800;padding:7px 10px;min-height:38px;white-space:nowrap;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.bf-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 10px;width:100%}
+.bf-stat{background:#FFFDF9;border:1px solid #E3D5C0;border-radius:13px;padding:8px 4px;text-align:center;box-shadow:0 1px 4px rgba(75,50,38,.05);min-width:0}
+.bf-stat b{display:block;font-size:18px;color:#5B3B2C;line-height:1.15;font-weight:800}
+.bf-stat span{display:block;font-size:11px;color:#735C4F;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bf-filters-card{background:#FFFDF9;border:1px solid #E3D5C0;border-radius:16px;padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:9px;box-shadow:0 2px 10px rgba(75,50,38,.06);width:100%;max-width:100%;overflow:hidden}
+.bf-page .search-input{width:100%;min-width:0;border:1.5px solid #D9C8B0;background:#FBF7F0;color:#2B1E17;border-radius:12px;font-size:15px}
+.bf-page .search-input:focus-visible{outline:2.5px solid #D4943A;border-color:#6A4837}
+.bf-select-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+@media(min-width:720px){.bf-select-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bf-select-grid label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:#5E4639;min-width:0}
+.bf-select-grid select{width:100%;min-width:0;max-width:100%;min-height:42px;border:1.5px solid #D9C8B0;border-radius:11px;padding:6px 8px;background:#FBF7F0;color:#2B1E17;font-size:13.5px}
+.bf-toggles{display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:100%}
+.bf-toggle{background:#F3EADE;border:1px solid #DECDB6;color:#4B3226;font-size:13px;padding:7px 13px;min-height:38px;border-radius:99px;font-weight:700}
+.bf-toggle.on{background:#5B3B2C;color:#FFFDF8;border-color:#5B3B2C;box-shadow:0 2px 8px rgba(75,50,38,.22)}
+.bf-district-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 3px;scrollbar-width:none;width:100%;max-width:100%}
+.bf-district-chips::-webkit-scrollbar{display:none}
+.bf-district-chips button{background:#F3EADE;border:1px solid #DFCEB7;color:#4B3226;font-size:13.5px;padding:7px 13px;min-height:38px;border-radius:99px;white-space:nowrap;flex:none}
+.bf-district-chips button.on{background:#5B3B2C;color:#FFFDF8;border-color:#5B3B2C;box-shadow:0 2px 8px rgba(75,50,38,.22)}
+.bf-result-bar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#665145;margin:4px 2px 8px;gap:6px;flex-wrap:wrap;font-weight:600}
+.bf-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;width:100%}
+@media(min-width:780px){.bf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bf-card{background:#FFFDF9;border:1px solid #E3D5C0;border-radius:17px;overflow:hidden;box-shadow:0 2px 12px rgba(75,50,38,.06);display:flex;flex-direction:column;width:100%;min-width:0}
+.bf-card-top{display:flex;gap:9px;padding:11px 11px 6px;align-items:flex-start;min-width:0}
+.bf-thumb{width:68px;height:68px;border-radius:13px;flex:none;overflow:hidden;position:relative;border:1px solid #EAE0D0}
+.bf-thumb svg{width:100%;height:100%;display:block}
+.bf-card-head{flex:1;min-width:0}
+.bf-badges{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:3px;align-items:center}
+.bf-badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700;line-height:1.35;white-space:nowrap}
+.bf-open{background:#E6F4EA;color:#1D6A37}
+.bf-closed{background:#F2ECE3;color:#786456}
+.bf-tier-ex{background:#FEF0C7;color:#8E5200}
+.bf-tier-vg{background:#EAE1D3;color:#4B3226}
+.bf-tier-gd{background:#EBF0F4;color:#2E4A62}
+.bf-tier-ok{background:#F3ECE2;color:#665448}
+.bf-name{margin:0;font-size:16px;line-height:1.28;font-weight:800;color:#2B1E17;letter-spacing:-.01em;overflow-wrap:anywhere}
+.bf-addr{font-size:12.5px;color:#5F4B40;margin:3px 0 0;line-height:1.35;overflow-wrap:anywhere}
+.bf-addr a{color:#7A4B2A!important;font-weight:600;text-decoration-color:#C9AE94}
+.bf-fav-btn{background:#F6EFE4;border:1px solid #E3D5C0;min-height:38px;width:38px;padding:0;font-size:19px;line-height:1;color:#A89481;flex:none;border-radius:11px}
+.bf-fav-btn.on{background:#FDF0EC;border-color:#F0C7BA;color:#C94A38}
+.bf-meta-row{padding:0 11px 7px;display:flex;gap:4px 10px;flex-wrap:wrap;font-size:12.5px;color:#45352C;overflow-wrap:anywhere}
+.bf-meta-row b{color:#5B3B2C}
+.bf-review{padding:0 11px 9px;font-size:13px;line-height:1.42;color:#55443A;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.bf-card-actions{margin-top:auto;display:grid;grid-template-columns:1fr 1fr auto;gap:6px;padding:0 11px 11px;min-width:0}
+.bf-card-actions a,.bf-card-actions button{min-height:40px;padding:6px 8px;border-radius:11px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;white-space:nowrap;min-width:0}
+.bf-page .primary{background:#5B3B2C;color:#FFFDF8}
+.bf-page .light{background:#F3EADE;color:#4B3226;border:1px solid #DECDB6}
+.bf-detail-section{background:#F8F2E8;border:1px solid #E3D5C0;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14.5px;line-height:1.45;color:#2B1E17}
+.bf-detail-section h4{margin:0 0 4px;font-size:12px;color:#6A4837;text-transform:uppercase;letter-spacing:.04em}
+.bf-form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:600px){.bf-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bf-form-grid label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:700;color:#4B3226;min-width:0}
+.bf-form-grid input,.bf-form-grid select,.bf-form-grid textarea{width:100%;min-width:0;padding:8px 10px;border:1.5px solid #D9C8B0;border-radius:10px;font-size:14px;background:#fff}
+.bf-hist-item{border-left:3px solid #D4943A;padding:5px 0 5px 10px;margin:6px 0;font-size:13.5px}
+.bf-rejected-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #E9DEC9;font-size:13.5px}
+.bf-empty{grid-column:1/-1;background:#FFFDF9;border:1px dashed #CDBBA2;border-radius:18px;padding:24px;text-align:center;color:#665145}
+</style>
+</head>
+<body>
+
+<div class="bf-page"><div class="bf-header-wrap"><div class="bf-header-bar">
+  <a class="bf-back" href="index.html" id="bfBackBtn">← Trang chủ</a>
+  <div class="bf-title-wrap">
+    <h1>Ăn Sáng TP.HCM</h1>
+    <p>6 quận · Xác minh Google Maps 19/12/2026</p>
+  </div>
+  <button type="button" class="bf-manage-btn" onclick="bfOpenManage()">⚙ Dữ liệu</button>
+</div></div>
+<main>
+  <div class="bf-stats">
+    <div class="bf-stat"><b id="bfStatTotal">66</b><span>Quán xác minh</span></div>
+    <div class="bf-stat"><b id="bfStatDistrict">6</b><span>Quận TP.HCM</span></div>
+    <div class="bf-stat"><b id="bfStatOpen">0</b><span>Đang mở</span></div>
+    <div class="bf-stat"><b id="bfStatFav">0</b><span>Yêu thích</span></div>
+  </div>
+  <div class="bf-filters-card">
+    <input id="bfSearch" class="search-input" type="search" placeholder="Tìm tên quán, món ăn, đường, phường..." oninput="bfRender()">
+    <div class="bf-district-chips" id="bfDistrictChips" aria-label="Lọc theo 6 quận"></div>
+    <div class="bf-select-grid">
+      <label>Loại món<select id="bfCat" onchange="bfRender()"><option value="">Tất cả loại món</option></select></label>
+      <label>Mức giá<select id="bfPrice" onchange="bfRender()">
+        <option value="">Tất cả mức giá</option>
+        <option value="low">Bình dân (&lt; 40k)</option>
+        <option value="mid">Tầm trung (40k–70k)</option>
+        <option value="high">Cao hơn (&gt; 70k)</option>
+        <option value="unknown">Đang cập nhật</option>
+      </select></label>
+      <label>Đánh giá<select id="bfStar" onchange="bfRender()">
+        <option value="0">Tất cả số sao</option>
+        <option value="4.8">4,8+ Xuất sắc</option>
+        <option value="4.5">4,5+ Rất tốt</option>
+        <option value="4.0">4,0+ Tốt</option>
+        <option value="3.5">3,5+ Khá</option>
+      </select></label>
+      <label>Sắp xếp<select id="bfSort" onchange="if(this.value==='distance')bfHandleGps();bfRender()">
+        <option value="recommended">Ưu tiên nhiều review & sao cao</option>
+        <option value="rating">Sao cao nhất</option>
+        <option value="reviews">Nhiều đánh giá nhất</option>
+        <option value="distance">Gần nhất (GPS)</option>
+      </select></label>
+    </div>
+    <div class="bf-toggles">
+      <button type="button" class="bf-toggle" id="bfOpenToggle" onclick="bfOpenOnly=!bfOpenOnly;this.classList.toggle('on',bfOpenOnly);bfRender()">● Đang mở cửa</button>
+      <button type="button" class="bf-toggle" id="bfFavToggle" onclick="bfFavOnly=!bfFavOnly;this.classList.toggle('on',bfFavOnly);bfRender()">♥ Yêu thích</button>
+    </div>
+  </div>
+  <div class="bf-result-bar">
+    <span id="bfResultInfo"></span>
+    <span>Nhấn địa chỉ hoặc "Chỉ đường" để mở Google Maps</span>
+  </div>
+  <div class="bf-grid" id="bfList"></div>
+</main>
+<dialog id="bfDlg" aria-labelledby="bfDlgTitle">
+  <div id="bfDlgBody" tabindex="-1" style="outline:none;overflow:auto;min-height:0;padding-right:2px"></div>
+  <button type="button" class="primary close" onclick="document.getElementById('bfDlg').close()">Đóng</button>
+</dialog>
+<div id="bfToast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+
+const BF_INITIAL_PLACES = [{"id": "q1-01", "name": "Phở Nhất Vị - Nguyễn Thị Minh Khai", "address": "149A Nguyễn Thị Minh Khai, Quận 1, Hồ Chí Minh 700000", "ward_district": "Quận 1 (khu Bến Thành / Phạm Ngũ Lão cũ)", "district": "Quận 1", "category": "Phở/Bún/Hủ tiếu", "signature_dishes": "Phở tái bằm, phở nạm gân, phở tái lăn, phở trộn, phở đùi gà", "price_range": "55.000đ – 69.000đ/tô", "price_tier": "mid", "opening_hours": "T2–CN: Mở cửa 24/24", "hours_spec": {"always_open": true}, "rating": 4.7, "review_count": 372, "review_summary": "Khách đánh giá cao không gian rộng sạch, nhân viên nhiệt tình và menu đa dạng (review mới nhất 3 tuần trước, 5 tháng trước). Phở trộn và tái lăn ngon, vị dễ ăn.", "pros": "Rộng rãi, sạch sẽ, có sân để xe máy trước quán; nhân viên chu đáo, mở 24/24.", "notes": "Phần thịt phở nạm gân hơi ít; nắng chiếu qua kính tòa nhà đối diện có thể gây chói ở vài bàn.", "phone": "0862 600 339", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ2bCMX1kvdTER4n03luVZ6l0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q1-02", "name": "Quán Phở Con Bò Vàng", "address": "203 Cô Giang, Quận 1, Hồ Chí Minh", "ward_district": "Quận 1 (khu Cô Giang cũ)", "district": "Quận 1", "category": "Phở/Bún/Hủ tiếu", "signature_dishes": "Phở bò, trứng trần", "price_range": "Đang cập nhật (review ghi giá hợp lý)", "price_tier": "unknown", "opening_hours": "T2–T7: 06:00–20:00; CN: 06:00–14:00", "hours_spec": {"default": [[360, 1200]], "0": [[360, 840]]}, "rating": 4.9, "review_count": 501, "review_summary": "Review gần nhất (2 tuần trước và 1 tháng trước) khen nước dùng trong, đậm đà, thịt bò tươi mềm, tô đầy đặn và vợ chồng chủ quán thiện cảm.", "pros": "Nước dùng trong thanh, không nặng mùi gia vị; muỗng đũa sạch sẽ; phục vụ nhanh, nhiệt tình.", "notes": "Không gian quán hơi nóng; Chủ nhật chỉ bán đến 14:00.", "phone": "0906 185 768", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJSajYaAAvdTERtb7FckBkcv8?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q1-03", "name": "Bánh Mì Bà Huynh", "address": "197A Nguyễn Trãi, Phường Cầu Ông Lãnh, Quận 1, Hồ Chí Minh 700000", "ward_district": "Phường Cầu Ông Lãnh, Quận 1", "district": "Quận 1", "category": "Bánh mì/Xôi/Bánh bao", "signature_dishes": "Bánh mì thịt đặc biệt, bánh mì nem nướng, xôi khúc, bánh giò, bánh dày", "price_range": "~70.000đ/ổ đặc biệt", "price_tier": "high", "opening_hours": "T2–CN: 06:00–22:00", "hours_spec": {"default": [[360, 1320]]}, "rating": 4.5, "review_count": 3800, "review_summary": "Khách (gần nhất 4 tháng trước) khen bánh mì đầy đặn nhiều nhân và pate bơ, xôi nấu mềm nóng hổi, bếp mở sạch sẽ và đóng gói cẩn thận.", "pros": "Ổ lớn (thường cắt đôi cho 2 người), nhiều topping, hành ớt đồ chua để riêng; có cả xôi và bánh giò.", "notes": "Thường đông shipper xếp hàng; giá cao hơn mặt bằng bình dân.", "phone": "", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJtVlD9wgvdTERP3sGNcdAeHs?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q1-04", "name": "BAMI CÔ XÍU | Bánh Mì Ngon Cô Giang", "address": "163B Cô Bắc, Cầu Ông Lãnh, Quận 1, Hồ Chí Minh 700000", "ward_district": "Phường Cầu Ông Lãnh, Quận 1", "district": "Quận 1", "category": "Bánh mì/Xôi/Bánh bao", "signature_dishes": "Bánh mì bơ cốm, bánh mì bơ truyền thống, bánh mì thịt truyền thống, bánh mì nấm chay, bánh mì mini", "price_range": "Đang cập nhật (review ghi giá hợp lý)", "price_tier": "unknown", "opening_hours": "T2–CN: 07:30–21:00", "hours_spec": {"default": [[450, 1260]]}, "rating": 4.8, "review_count": 261, "review_summary": "Review mới nhất (1 tuần trước, 4 tháng trước) khen bánh mì được làm nóng giòn khi ăn, kích cỡ mini vừa đủ no buổi sáng không ngán, đặc biệt vị bơ cốm và nấm chay đậm đà.", "pros": "Vỏ giòn không đau nướu, bao bì chỉn chu thân thiện môi trường, chủ quán nhiệt tình.", "notes": "Mở hơi trễ (07:30) so với người ăn sáng sớm.", "phone": "0782 306 326", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJAzMgQAAvdTERXb7axrTcz8k?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q1-05", "name": "Cơm Tấm Dì Út", "address": "55/8Bis Trần Đình Xu, Cầu Ông Lãnh, Quận 1, Hồ Chí Minh", "ward_district": "Phường Cầu Ông Lãnh, Quận 1", "district": "Quận 1", "category": "Cơm tấm", "signature_dishes": "Cơm tấm sườn, bì, chả trứng, trứng ốp la, tóp mỡ", "price_range": "45.000đ – 55.000đ/phần", "price_tier": "mid", "opening_hours": "T2–CN: 07:30–21:30", "hours_spec": {"default": [[450, 1290]]}, "rating": 4.6, "review_count": 686, "review_summary": "Review (gần nhất 5 tháng trước) khen sườn nướng đậm đà, bì ráo, tóp mỡ giòn và không gian trong nhà có máy lạnh mát mẻ.", "pros": "Có phòng máy lạnh, bảo vệ che yên xe nhiệt tình, lên món nhanh, đóng gói mang về sạch sẽ.", "notes": "Quán trong hẻm nhỏ (khoảng 8–9 bàn), giờ cao điểm dễ hết chỗ phải ngồi ngoài.", "phone": "0933 331 221", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJPTZft3QvdTERjiY_RsehA-c?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q1-06", "name": "Bánh cuốn nóng Hào Hoa", "address": "177/1 Lý Tự Trọng, Bến Thành, Quận 1, Hồ Chí Minh", "ward_district": "Phường Bến Thành, Quận 1", "district": "Quận 1", "category": "Bánh cuốn/Bánh ướt", "signature_dishes": "Bánh cuốn trứng, bánh cuốn thập cẩm, bánh tôm chiên", "price_range": "~57.500đ/người", "price_tier": "mid", "opening_hours": "T2–CN: 06:30–10:00 (chuyên sáng)", "hours_spec": {"default": [[390, 600]]}, "rating": 4.8, "review_count": 163, "review_summary": "Review (5–9 tháng trước) khen bánh tráng nóng tại chỗ, phiên bản bánh cuốn trứng béo thơm và bánh tôm chiên nóng giòn.", "pros": "Tráng nóng tại chỗ, bánh tôm giòn, nhân thịt đậm đà kèm hành phi giòn.", "notes": "Hẻm nhỏ hạn chế chỗ để xe, dễ phải đợi khoảng 10 phút; đông khách nước ngoài.", "phone": "0906 692 010", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA6NUv8ovdTER-Celq2MET6s?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q1-07", "name": "BẾP ÔNG CẬU | Bún Bò Thố Đá Quận 1", "address": "4E Võ Thị Sáu, Tân Định, Quận 1, Hồ Chí Minh 70000", "ward_district": "Phường Tân Định, Quận 1", "district": "Quận 1", "category": "Bún bò/Bún riêu", "signature_dishes": "Bún bò thố đá, bún bò gân, chả tôm Huế", "price_range": "Đang cập nhật (mặt bằng trung tâm Q1)", "price_tier": "unknown", "opening_hours": "T2–CN: 06:30–22:00", "hours_spec": {"default": [[390, 1320]]}, "rating": 4.8, "review_count": 1000, "review_summary": "Review mới nhất (3 tuần trước, 3 tháng trước) khen quán sạch sẽ, nước dùng thanh nhẹ ngọt xương, thịt mềm và nhân viên tinh tế chu đáo.", "pros": "Sạch sẽ, tươm tất, phục vụ tốt (chuẩn bị gối tựa cho người lớn tuổi), không tính thuế.", "notes": "Sợi bún đôi lúc luộc hơi mềm; khẩu phần full topping vừa phải so với giá.", "phone": "0979 479 601", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA9NUagApdTER3c3WrnuG84U?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q1-08", "name": "Bún Bò Huế 175 Cô Giang Quận 1", "address": "175 Cô Giang, Cầu Ông Lãnh, Quận 1, Hồ Chí Minh", "ward_district": "Phường Cầu Ông Lãnh, Quận 1", "district": "Quận 1", "category": "Bún bò/Bún riêu", "signature_dishes": "Bún bò Huế, dẻ sườn bò, giò heo", "price_range": "40.000đ – 60.000đ/tô", "price_tier": "mid", "opening_hours": "T2–CN: 06:00–13:00 (chuyên sáng–trưa)", "hours_spec": {"default": [[360, 780]]}, "rating": 4.9, "review_count": 72, "review_summary": "Review mới nhất (1 tháng trước, 3 tháng trước) đánh giá nước dùng trong, thanh ngọt chuẩn vị Huế, bò mềm, giò dai vừa và giá rất hợp lý ở trung tâm.", "pros": "Giá mềm cho khu vực Quận 1, chủ quán thân thiện, phục vụ nhanh, topping đầy đặn.", "notes": "Không gian nhỏ, hạn chế chỗ đậu xe trước quán và mái che; sa tế chưa quá cay.", "phone": "0903 653 613", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJEaazOp0vdTERDdDGfE1F_c0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q1-09", "name": "GIANG LÂM KÝ - Mì chú Cẩu", "address": "Sạp 41, chợ Tân Định (đối diện 127 Nguyễn Hữu Cầu), Tân Định, Quận 1, Hồ Chí Minh 710880", "ward_district": "Phường Tân Định, Quận 1", "district": "Quận 1", "category": "Mì/Nui/Cháo", "signature_dishes": "Mì xá xíu, mì hoành thánh, hủ tiếu mì thập cẩm, bún gạo xá xíu", "price_range": "45.000đ – 75.000đ/tô", "price_tier": "mid", "opening_hours": "T2–CN: 06:00–14:00 (chuyên sáng–trưa)", "hours_spec": {"default": [[360, 840]]}, "rating": 4.5, "review_count": 75, "review_summary": "Review mới nhất (3 tháng trước, 7 tháng trước) khen sợi mì dai ngon không bở, nước lèo thanh trong đậm đà và có bánh phồng tôm giòn ăn kèm đặc trưng.", "pros": "Hương vị mì người Hoa lâu đời, tiện ghé ăn sáng bên hông chợ Tân Định.", "notes": "Chỗ ngồi và chỗ để xe hơi chật (chợ không cho chạy xe vào); đóng sạp lúc 14:00.", "phone": "0386 778 988", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJayTA-MwodTERRla9hPwCzLk?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q1-10", "name": "Bánh Canh Cua (Tôn Thất Đạm)", "address": "25 Nguyễn Công Trứ, Sài Gòn, Quận 1, Hồ Chí Minh 700000", "ward_district": "Phường Sài Gòn, Quận 1", "district": "Quận 1", "category": "Bánh canh/Bánh hỏi", "signature_dishes": "Bánh canh cua, chả cua, tôm tươi, sữa đậu xanh", "price_range": "~55.000đ/tô", "price_tier": "mid", "opening_hours": "T2–CN: 07:00–13:00 (chuyên sáng–trưa)", "hours_spec": {"default": [[420, 780]]}, "rating": 4.2, "review_count": 412, "review_summary": "Review gần nhất (4 tháng trước) khẳng định cua bóc tươi chắc thịt, tôm to, nước súp đậm đà theo công thức lâu đời từ thời còn bán ở Tôn Thất Đạm.", "pros": "Thịt cua tươi bóc nguyên con, topping phong phú, nhân viên thân thiện.", "notes": "Quán đã dời từ Tôn Thất Đạm về Nguyễn Công Trứ; ngồi trong nhà đôi lúc hơi ngộp.", "phone": "0982 773 367", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJtfYXokEvdTERNmJPwhSRTqI?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q1-11", "name": "Bún Mắm Miền Tây", "address": "124 Trần Khắc Chân, Tân Định, Quận 1, Hồ Chí Minh", "ward_district": "Phường Tân Định, Quận 1", "district": "Quận 1", "category": "Đặc sản", "signature_dishes": "Bún mắm miền Tây, mì Quảng", "price_range": "Đang cập nhật (review ghi giá hợp lý)", "price_tier": "unknown", "opening_hours": "T2–CN: 07:00–23:30", "hours_spec": {"default": [[420, 1410]]}, "rating": 4.0, "review_count": 129, "review_summary": "Review mới nhất (2 tháng trước) khen quán mở sớm cuối tuần, bún mắm và mì Quảng đều vừa miệng, nhiều đồ ăn và cô chủ quán dễ thương nhiệt tình.", "pros": "Nằm góc đường dễ ghé, có bàn ghế vỉa hè có mái che lẫn trong nhà, phục vụ niềm nở.", "notes": "Không gian trong nhà hơi nhỏ.", "phone": "", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJk3GIfs4odTERMlU9gfT-CQ0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q1-12", "name": "Quán Chay Chị Củ", "address": "4/7 Trần Đình Xu, Cầu Ông Lãnh, Quận 1, Hồ Chí Minh 71009", "ward_district": "Phường Cầu Ông Lãnh, Quận 1", "district": "Quận 1", "category": "Chay", "signature_dishes": "Bún riêu chay, bún bò Huế chay, bún thịt xào chay, cà ri chay, bún chả giò chay", "price_range": "~35.000đ/tô", "price_tier": "low", "opening_hours": "T2–CN: 06:00–24:00", "hours_spec": {"default": [[360, 1440]]}, "rating": 4.2, "review_count": 607, "review_summary": "Review gần nhất (3–5 tháng trước) khen nước dùng thanh đạm dễ ăn, menu đa dạng đồng giá dễ chịu (35k), phục vụ nhanh kể cả ngày rằm đông khách.", "pros": "Giá bình dân ở Quận 1, phần ăn nhiều, phục vụ nhanh, cô chú và bảo vệ thân thiện.", "notes": "Không gian hơi cũ; nước chấm chay thiên vị ngọt; ngày rằm/mùng 1 rất đông.", "phone": "0908 951 727", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDWWAoREvdTERh5mZwVO0Yqc?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q4-01", "name": "Phở Mong 24H - Phở cổ Việt Nam", "address": "242 Khánh Hội, Quận 4, Hồ Chí Minh", "ward_district": "Phường Khánh Hội, Quận 4", "district": "Quận 4", "category": "Phở/Bún/Hủ tiếu", "signature_dishes": "Phở bắp gàu, phở chín, phở sốt vang, phở gà", "price_range": "~90.000đ (phở bắp gàu)", "price_tier": "high", "opening_hours": "T2–CN: Mở cửa 24/24", "hours_spec": {"always_open": true}, "rating": 4.6, "review_count": 846, "review_summary": "Review (9–11 tháng trước) khen phở phong cách Hà Nội truyền thống, nước dùng trong thơm mùi quế hồi, thịt nhiều và menu phong phú.", "pros": "Mở 24/24, phòng thoáng mát, nhiều loại gia vị (giấm tỏi, tương ớt, nước mắm Phú Quốc).", "notes": "Giá nhỉnh hơn quán bình dân; phở gà dùng chung nước lèo bò (theo review).", "phone": "0773 000 668", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJx0OyZNcvdTERWcrcX9jPUQ8?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q4-02", "name": "Hủ Tiếu Mỳ Chú Sè - Quận 4", "address": "43 Hoàng Diệu, Xóm Chiếu, Quận 4, Hồ Chí Minh", "ward_district": "Phường Xóm Chiếu, Quận 4", "district": "Quận 4", "category": "Phở/Bún/Hủ tiếu", "signature_dishes": "Hủ tiếu mì khô thập cẩm, mì tươi, hủ tiếu cật/lòng/cá", "price_range": "~75.000đ/tô", "price_tier": "high", "opening_hours": "T2–CN: 00:00–01:00 & 06:30–23:30", "hours_spec": {"default": [[0, 60], [390, 1410]]}, "rating": 4.1, "review_count": 1000, "review_summary": "Review mới nhất (2–3 tháng trước) khen nước lèo thanh thơm, lòng làm sạch, cá cắt dày tươi ngon và tô lớn no căng.", "pros": "Không gian mát mẻ sạch sẽ, nguyên liệu tươi, gửi xe máy miễn phí, hương vị người Hoa lâu năm.", "notes": "Có phản ánh quán mở hơi trễ (khoảng 06:25–06:45 sáng); giá tầm trung–cao.", "phone": "0933 514 156", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8SQRfmkvdTERu5lWdkc7lT4?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q4-03", "name": "Bánh Mì Lão Phù", "address": "I17 Đường Số 38, Khánh Hội, Quận 4, Hồ Chí Minh", "ward_district": "Phường Khánh Hội, Quận 4", "district": "Quận 4", "category": "Bánh mì/Xôi/Bánh bao", "signature_dishes": "Bánh mì thập cẩm, bánh mì thịt nguội xá xíu, combo bánh mì + cà phê sữa", "price_range": "30.000đ – 38.000đ/ổ (combo 41.000đ)", "price_tier": "low", "opening_hours": "T2–CN: 06:00–21:00", "hours_spec": {"default": [[360, 1260]]}, "rating": 4.8, "review_count": 378, "review_summary": "Review (8–9 tháng trước) khen vỏ bánh giòn nóng, pate thơm béo, đồ chua giòn và combo sáng kèm cà phê sữa phin giá hợp lý.", "pros": "Ổ to nhiều topping, có bao tay và khăn giấy đầy đủ, bán kèm cà phê và nước ép.", "notes": "Ngồi lề đường; trứng mặc định làm lòng đào (ai thích chín kỹ cần dặn trước).", "phone": "0934 147 685", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJwxTROQAvdTERAyz-1QYwRH0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q4-04", "name": "Cơm Tấm Cô Phượng", "address": "241/8 Bến Vân Đồn, Vĩnh Hội, Quận 4, Hồ Chí Minh", "ward_district": "Phường Vĩnh Hội, Quận 4", "district": "Quận 4", "category": "Cơm tấm", "signature_dishes": "Cơm tấm sườn nướng than, bì, chả trứng, trứng ốp la, thịt kho trứng", "price_range": "25.000đ – 45.000đ/dĩa", "price_tier": "low", "opening_hours": "T2–CN: 04:00–09:00 (chuyên sáng sớm)", "hours_spec": {"default": [[240, 540]]}, "rating": 4.3, "review_count": 150, "review_summary": "Review khen sườn nướng than tại chỗ thơm nóng, chả trứng nhà làm, nước mắm pha vừa miệng giữ hồn vị Sài Gòn xưa trên 40 năm.", "pros": "Giá bình dân, bán rất sớm từ 4h sáng, cô chú thân thiện.", "notes": "Bán trong hẻm nhỏ ít chỗ ngồi; thường hết sớm tầm 8h và nghỉ mùng 1, 15 âm lịch.", "phone": "0908 286 856", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJkwtKOlwvdTERIiwq8FhCLM0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q4-05", "name": "Bánh Cuốn Nóng - Bánh Ướt Cô Lan", "address": "283 Tôn Đản, Khánh Hội, Quận 4, Hồ Chí Minh 70000", "ward_district": "Phường Khánh Hội, Quận 4", "district": "Quận 4", "category": "Bánh cuốn/Bánh ướt", "signature_dishes": "Bánh cuốn nóng, bánh ướt", "price_range": "Đang cập nhật", "price_tier": "unknown", "opening_hours": "T2–CN: 06:00–12:00 (chuyên sáng–trưa)", "hours_spec": {"default": [[360, 720]]}, "rating": 5.0, "review_count": 46, "review_summary": "Dữ liệu Google Maps ghi nhận điểm 5.0/5 từ 46 lượt đánh giá; chưa có trích đoạn nhận xét chữ chi tiết trả về.", "pros": "Mở đúng khung giờ ăn sáng–trưa (06:00–12:00), điểm đánh giá rất cao.", "notes": "Chưa có giá niêm yết chi tiết trên Google Maps.", "phone": "0949 047 343", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJNz0ptsQvdTERX92XG7DqNi0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q4-06", "name": "Cô Thu Bún Riêu Cua", "address": "198C Xóm Chiếu, Khánh Hội, Quận 4, Hồ Chí Minh", "ward_district": "Phường Khánh Hội, Quận 4", "district": "Quận 4", "category": "Bún bò/Bún riêu", "signature_dishes": "Bún riêu cua, chả cua, chả quế, huyết, tàu hũ", "price_range": "25.000đ – 35.000đ/tô", "price_tier": "low", "opening_hours": "T2–CN: 06:00–21:00", "hours_spec": {"default": [[360, 1260]]}, "rating": 4.4, "review_count": 91, "review_summary": "Review gần nhất (5–6 tháng trước) khen giá bình dân, nhiều riêu cua, tàu hũ mềm, không gian sạch thoáng và cô chủ thân thiện.", "pros": "Ngon bổ rẻ (25k–35k), phục vụ nhiệt tình chu đáo.", "notes": "Chỉ nhận tiền mặt; bún riêu kiểu đơn giản không thịt/mọc.", "phone": "0938 239 897", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ20_P228vdTERJiJjFQJ3k4w?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q4-07", "name": "LÃNG KÝ MÌ GIA TRUYỀN - MÌ VỊT TIỀM", "address": "216 Xóm Chiếu, Khánh Hội, Quận 4, Hồ Chí Minh", "ward_district": "Phường Khánh Hội, Quận 4", "district": "Quận 4", "category": "Mì/Nui/Cháo", "signature_dishes": "Mì vịt tiềm, mì khô trộn, mì gà giòn, mì hoành thánh cật, sủi cảo tôm chiên", "price_range": "Đang cập nhật (review ghi giá ổn áp)", "price_tier": "unknown", "opening_hours": "T2–T7: 06:00–11:59 & 16:00–21:00; CN: 06:00–11:00 & 16:00–21:00", "hours_spec": {"default": [[360, 719], [960, 1260]], "0": [[360, 660], [960, 1260]]}, "rating": 4.5, "review_count": 384, "review_summary": "Review (8 tháng trước, 1 năm trước) khen mì khô trộn sợi giòn rời, vịt tiềm mềm ngọt nước thanh và quán mới rộng rãi sạch sẽ.", "pros": "Mặt bằng mới rộng sạch, nhân viên vui vẻ nhiệt tình, nhiều món người Hoa hấp dẫn.", "notes": "Khu Xóm Chiếu đông đúc nên xe hơi khó vào; Chủ nhật sáng đóng lúc 11:00.", "phone": "0588 888 822", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXTdw5X8vdTERWf6Saoh-Huc?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q4-08", "name": "Bánh Canh Cua Dì Bình", "address": "28 Xóm Chiếu, Quận 4, Hồ Chí Minh 70000", "ward_district": "Phường Xóm Chiếu, Quận 4", "district": "Quận 4", "category": "Bánh canh/Bánh hỏi", "signature_dishes": "Bánh canh cua, chả, tôm, huyết, bánh suông", "price_range": "~40.000đ/tô thường", "price_tier": "low", "opening_hours": "T2–CN: 05:45–20:45", "hours_spec": {"default": [[345, 1245]]}, "rating": 4.6, "review_count": 410, "review_summary": "Review mới nhất (1 tháng trước) khen quán giữ giá bình dân 40k suốt 2 năm, nước dùng sánh đậm đà, topping đầy đặn tôm to cua nhiều.", "pros": "Giá cực tốt, mở sớm từ 05:45 sáng, chủ quán thân thiện nhiệt tình, sạch sẽ.", "notes": "Không gian hơi nhỏ và nóng vào buổi trưa; nước dùng có thể hơi nhạt với người ăn đậm.", "phone": "0982 178 608", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJx4SWYW8vdTERWIQr3e0xu78?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q4-09", "name": "Bánh canh cháo lòng Trà Vinh - Tâm", "address": "305 Tôn Đản, Khánh Hội, Quận 4, Hồ Chí Minh", "ward_district": "Phường Khánh Hội, Quận 4", "district": "Quận 4", "category": "Đặc sản", "signature_dishes": "Bánh canh Trà Vinh, cháo lòng, hủ tiếu (có bán chay ngày rằm/mùng 1)", "price_range": "~50.000đ/tô thập cẩm (chay 30.000đ)", "price_tier": "mid", "opening_hours": "T2–CN: 07:00–21:00", "hours_spec": {"default": [[420, 1260]]}, "rating": 4.2, "review_count": 184, "review_summary": "Review (11 tháng trước) khen sợi bánh canh giòn dai, thịt lòng ngon, sườn mềm và tủ đồ ăn sạch sẽ; ngày rằm/mùng 1 bán thêm món chay 30k.", "pros": "Chuẩn khẩu vị miền Tây, sạch sẽ, đa dạng (bánh canh, cháo, hủ tiếu, có ngày chay).", "notes": "Chỗ để xe hơi hạn chế; có ý kiến trái chiều về món cháo lòng.", "phone": "0902 503 574", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJwbyiZW4vdTERGztms7fQLig?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q4-10", "name": "MingCha Tea & Coffee - Bến Vân Đồn", "address": "320 Bến Vân Đồn, Vĩnh Hội, Quận 4, Hồ Chí Minh 700000", "ward_district": "Phường Vĩnh Hội, Quận 4", "district": "Quận 4", "category": "Cà phê ăn sáng", "signature_dishes": "Cà phê, trà, bánh sandwich, đồ ăn sáng & cơm trưa văn phòng", "price_range": "Đang cập nhật (review ghi đồ uống tầm trung)", "price_tier": "unknown", "opening_hours": "T2–CN: 07:00–21:30", "hours_spec": {"default": [[420, 1290]]}, "rating": 4.4, "review_count": 275, "review_summary": "Review khen không gian thoáng mát mặt tiền Bến Vân Đồn, có bãi đỗ xe hơi, nhân viên nhiệt tình và bánh sandwich ăn sáng ngon.", "pros": "Mặt tiền thoáng dễ tìm, bãi xe rộng đậu được ô tô, phù hợp ngồi họp mặt cuối tuần.", "notes": "Nhạc đôi lúc hơi to; đồ ăn sáng có nhận xét giá cao và phục vụ hơi chậm khi đông.", "phone": "0906 817 259", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJd31jBh4vdTERjlNXvRM5zmk?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q5-01", "name": "Hủ tiếu sa tế gia truyền Tô Ký", "address": "36 Đ. Gò Công, Chợ Lớn, Quận 5, Hồ Chí Minh", "ward_district": "Phường Chợ Lớn, Quận 5", "district": "Quận 5", "category": "Phở/Bún/Hủ tiếu", "signature_dishes": "Hủ tiếu sa tế nai, hủ tiếu mì sa tế tái, hủ tiếu thập cẩm, quy linh cao", "price_range": "65.000đ – 85.000đ/tô", "price_tier": "high", "opening_hours": "T2–CN: 06:00–22:30", "hours_spec": {"default": [[360, 1350]]}, "rating": 4.4, "review_count": 766, "review_summary": "Thực khách khen nước sa tế sệt, béo nhẹ vị đậu phộng, thơm kiểu Hoa Chợ Lớn, sợi hủ tiếu/mì trứng ngon và thịt nhiều (9 tháng–2 năm trước).", "pros": "Hương vị hủ tiếu sa tế người Tiều đặc trưng lâu đời; khẩu phần đầy đặn; sạch sẽ, phục vụ nhanh.", "notes": "Nước dùng không cay gắt mà the béo; dễ nhanh ngấm vào sợi nếu ăn trễ; khăn lạnh tính tiền.", "phone": "028 6670 8266", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJg3oAgV8udTERZNvYB1m86BY?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q5-02", "name": "Hủ tiếu - Bánh bao Cả Cần", "address": "110 Hùng Vương, An Đông, Quận 5, Hồ Chí Minh", "ward_district": "Phường An Đông, Quận 5", "district": "Quận 5", "category": "Phở/Bún/Hủ tiếu", "signature_dishes": "Hủ tiếu khô/nước (sườn non, xá xíu, tôm), bánh bao thịt lạp xưởng, bánh bao xá xíu", "price_range": "70.000đ – 75.000đ/tô hủ tiếu", "price_tier": "high", "opening_hours": "T2–CN: 05:00–23:30", "hours_spec": {"default": [[300, 1410]]}, "rating": 4.1, "review_count": 1400, "review_summary": "Quán lâu đời nổi tiếng bánh bao thơm vỏ dẻo và hủ tiếu khô sốt chua ngọt kèm tóp mỡ tôm khô (6 tháng–1 năm gần đây). Một số khách nhận xét giá cao và nước lèo vị tôm khô kén người ăn.", "pros": "Mở rất sớm (05:00); không gian rộng có bàn nhóm lớn; bánh bao và hủ tiếu khô là điểm nhấn.", "notes": "Không có máy lạnh (nhiều quạt); vị nước dùng đậm mùi tôm/mực khô; giá cao hơn mặt bằng chung.", "phone": "028 3856 1226", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJeUVh_UQvdTER8mWG7ZR5TqY?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q5-03", "name": "Điểm tâm 259 Hồng Bàng", "address": "259 Đ. Hồng Bàng, Chợ Lớn, Quận 5, Hồ Chí Minh", "ward_district": "Phường Chợ Lớn, Quận 5", "district": "Quận 5", "category": "Bánh mì/Xôi/Bánh bao", "signature_dishes": "Dimsum (há cảo, xíu mại nước), bánh bao, hủ tiếu bò kho, mì xíu mại", "price_range": "45.000đ – 55.000đ/món", "price_tier": "mid", "opening_hours": "T2–CN: 06:00–10:45 (chuyên điểm tâm sáng)", "hours_spec": {"default": [[360, 645]]}, "rating": 4.2, "review_count": 632, "review_summary": "Khách khen dimsum kích thước to, vỏ mỏng, nhân đầy đặn, nóng hổi ăn cùng sa tế và trà nóng (10 tháng–1 năm trước).", "pros": "Điểm tâm Hoa truyền thống lâu năm; khẩu phần dimsum lớn; phục vụ nhanh.", "notes": "Chỉ bán sáng đến 10:45; thường xuyên đông khách; gọi nhiều món cùng lúc hóa đơn dễ cao.", "phone": "", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJk9XaHfEudTERH_XlN1f8fls?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q5-04", "name": "Bánh mì Tăng", "address": "822 Nguyễn Trãi, Chợ Lớn, Quận 5, Hồ Chí Minh", "ward_district": "Phường Chợ Lớn, Quận 5", "district": "Quận 5", "category": "Bánh mì/Xôi/Bánh bao", "signature_dishes": "Bánh mì thịt, bánh mì xíu mại, xôi mặn, xôi ca dé, chả lụa, jambon", "price_range": "22.000đ – 40.000đ/phần", "price_tier": "low", "opening_hours": "T2–CN: 05:30–23:30", "hours_spec": {"default": [[330, 1410]]}, "rating": 4.4, "review_count": 485, "review_summary": "Nhiều khách đánh giá cao hương vị bánh mì và xôi lâu đời khu phố người Hoa, nhân viên nhanh nhẹn, lịch sự và đóng gói kỹ (~1–2 năm trước).", "pros": "Ngay góc Phùng Hưng – Nguyễn Trãi dễ tìm; giá bình dân; xôi mặn và bánh mì đều ổn định.", "notes": "Khách mua mang đi đông; chỉ có ớt trái ăn kèm.", "phone": "0909 889 236", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJY9slStkvdTERYO0HuGXismk?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q5-05", "name": "Xôi Bò Bạch Vân", "address": "78 Bạch Vân, An Đông, Quận 5, Hồ Chí Minh", "ward_district": "Phường An Đông, Quận 5", "district": "Quận 5", "category": "Bánh mì/Xôi/Bánh bao", "signature_dishes": "Xôi bò bằm xào hành tây, pate, mỡ hành, đậu phộng giã nhuyễn", "price_range": "Từ ~20.000đ/phần", "price_tier": "low", "opening_hours": "T2–CN: 06:35–11:00 (chuyên sáng)", "hours_spec": {"default": [[395, 660]]}, "rating": 4.8, "review_count": 46, "review_summary": "Được khen là xôi dẻo, kết hợp độc đáo giữa bò xào kiểu miền Tây, pate béo và đậu phộng bùi (có đánh giá mới 4 tháng trước).", "pros": "Hương vị lạ miệng, giá rất dễ chịu; nhiều khách địa phương quay lại buổi sáng.", "notes": "Vị thiên ngọt kiểu miền Tây; chỉ bán sáng và nên đi sớm cuối tuần.", "phone": "", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJe01BYP4udTERB2YptitjxDU?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q5-06", "name": "Cơm tấm Ngô Quyền", "address": "218B Trần Hưng Đạo, Chợ Lớn, Quận 5, Hồ Chí Minh", "ward_district": "Phường Chợ Lớn, Quận 5", "district": "Quận 5", "category": "Cơm tấm", "signature_dishes": "Cơm tấm sườn nướng, bì, chả trứng, bò/gà nướng, khổ qua cà ớt", "price_range": "40.000đ – 60.000đ/dĩa", "price_tier": "mid", "opening_hours": "T2–CN: 07:00–14:00 (sáng–trưa)", "hours_spec": {"default": [[420, 840]]}, "rating": 4.6, "review_count": 31, "review_summary": "Thực khách khen sườn ướp mềm, vị mặn ngọt vừa phải, chả ngon, không gian cũ nhưng sạch sẽ và có trà đá miễn phí (7–8 tháng trước).", "pros": "Giá hợp lý so với khu Quận 5; đa dạng món ăn kèm; sạch sẽ, nhân viên vui vẻ.", "notes": "Đông khách giờ cao điểm sáng–trưa; chỉ bán đến 14:00.", "phone": "0909 542 017", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJERJF128vdTERj71c0eubky0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q5-07", "name": "Bánh Cuốn Hong Kong", "address": "189/1 Đ. Phùng Hưng, Chợ Lớn, Quận 5, Hồ Chí Minh", "ward_district": "Phường Chợ Lớn, Quận 5", "district": "Quận 5", "category": "Bánh cuốn/Bánh ướt", "signature_dishes": "Bánh cuốn Hong Kong (nhân thịt băm, tôm, sò điệp, thanh cua)", "price_range": "35.000đ – 43.000đ/suất", "price_tier": "low", "opening_hours": "T2–CN: 06:30–09:30 (chuyên sáng)", "hours_spec": {"default": [[390, 570]]}, "rating": 4.6, "review_count": 126, "review_summary": "Khách khen bánh cuốn tráng nóng hổi, vỏ mỏng mịn, nhân đa dạng giá rẻ hơn nhà hàng dimsum rất nhiều (2–3 tháng trước).", "pros": "Chuẩn gu Chợ Lớn mộc mạc; ngon–bổ–rẻ; lên món nóng tại chỗ.", "notes": "Hẻm chợ Phùng Hưng không chạy xe vào được (gửi xe bên đường Nguyễn Trãi ~8.000đ); thường hết sớm trước 09:30.", "phone": "0902 600 583", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJUUu_VjIvdTER7U1rPfFBa7s?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q5-08", "name": "Bánh cuốn Nam Việt", "address": "152 Nguyễn Biểu, Chợ Quán, Quận 5, Hồ Chí Minh", "ward_district": "Phường Chợ Quán, Quận 5", "district": "Quận 5", "category": "Bánh cuốn/Bánh ướt", "signature_dishes": "Bánh cuốn nhân tôm thịt, bánh cuốn trứng gà, bánh cuốn nấm thịt, bánh ướt chay/mặn", "price_range": "36.000đ – 64.000đ/phần", "price_tier": "mid", "opening_hours": "T2–CN: 05:00–22:30", "hours_spec": {"default": [[300, 1350]]}, "rating": 4.1, "review_count": 407, "review_summary": "Thực khách khen vỏ bánh mỏng mềm, nhân tôm/thịt đầy đặn (có cả lựa chọn chay ngon), phần ăn lớn đủ no và không gian sạch sẽ (4–6 tháng trước).", "pros": "Mở rất sớm (05:00); có thực đơn chay riêng; sạch sẽ có khu máy lạnh.", "notes": "Chỗ để xe máy trước tiệm khá hạn chế (~5–6 xe).", "phone": "028 3838 3599", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ9_gWtAQvdTERm2AjKpI6sH8?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps & banhcuonnamviet.com"}, {"id": "q5-09", "name": "Bún Bò Thố Đá Bếp Ông Lập - Trần Phú", "address": "292B Trần Phú, Quận 5, Hồ Chí Minh 700000", "ward_district": "Quận 5", "district": "Quận 5", "category": "Bún bò/Bún riêu", "signature_dishes": "Bún bò thố đá (mắm ruốc), bún bò tái trụng, bò kho thố đá", "price_range": "Từ 45.000đ – 50.000đ+", "price_tier": "mid", "opening_hours": "T2–CN: 07:00–21:30", "hours_spec": {"default": [[420, 1290]]}, "rating": 4.7, "review_count": 2200, "review_summary": "Khách đánh giá rất cao nước dùng đậm đà, bún bò thố đá nóng hổi topping đầy đặn và đội ngũ nhân viên nhiệt tình, chuyên nghiệp (3 tháng trước).", "pros": "Không gian thoáng mát, có máy lạnh buổi trưa; phục vụ nhanh, giữ xe miễn phí.", "notes": "Bún bò mắm ruốc phong cách riêng; nên hỏi rõ giá các món topping đặc biệt trước khi gọi.", "phone": "1900 999973", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ1xbp03gvdTERLHzvdW1h2fo?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q5-10", "name": "Hủ tiếu mì Bà Cao", "address": "004 Lô A Chung cư Nguyễn Trãi, An Đông, Quận 5, Hồ Chí Minh", "ward_district": "Phường An Đông, Quận 5", "district": "Quận 5", "category": "Mì/Nui/Cháo", "signature_dishes": "Mì gà tiềm, mì vịt tiềm, hủ tiếu mì thập cẩm, sủi cảo, bò kho", "price_range": "45.000đ – 80.000đ/tô", "price_tier": "mid", "opening_hours": "T2–CN: 06:00–11:30 & 16:00–21:00", "hours_spec": {"default": [[360, 690], [960, 1260]]}, "rating": 4.6, "review_count": 135, "review_summary": "Rất được khen về sợi mì tươi dai ngon, nước dùng ngọt thanh không nồng mùi thuốc bắc, gà tiềm da giòn và cô chủ thân thiện (9 tháng–1 năm trước).", "pros": "Không gian sáng mát trong khuôn viên chung cư; món đa dạng; giá hợp lý.", "notes": "Nằm trong khu chung cư nên ô tô khó vào; nghỉ trưa 11:30–16:00.", "phone": "0937 580 183", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ_8UzL84vdTERZu3GwM1E8LM?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q5-11", "name": "Bánh canh cua 123", "address": "123 Nguyễn Trãi, Chợ Quán, Quận 5, Hồ Chí Minh", "ward_district": "Phường Chợ Quán, Quận 5", "district": "Quận 5", "category": "Bánh canh/Bánh hỏi", "signature_dishes": "Bánh canh cua (chả, thịt, huyết)", "price_range": "28.000đ – 35.000đ/tô", "price_tier": "low", "opening_hours": "T3–CN: 05:30–10:30 (T2: Nghỉ)", "hours_spec": {"default": [[330, 630]], "1": []}, "rating": 4.4, "review_count": 63, "review_summary": "Được khen ngon–rẻ, nước lèo sệt đậm đà và món lên nhanh (có đánh giá mới 1 tuần trước). Topping cơ bản, không gian vỉa hè hơi ồn.", "pros": "Giá rất bình dân (~30k); bán từ sáng sớm; phục vụ nhanh, nhiệt tình.", "notes": "Nghỉ thứ Hai; cuối tuần rất đông, khoảng 09:00 dễ hết hàng.", "phone": "", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJJ1Mg0xwvdTER1d4LG_5PHdI?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q5-12", "name": "THE TCHING - Phở Chay & Coffee", "address": "646A Nguyễn Trãi, Chợ Lớn, Quận 5, Hồ Chí Minh", "ward_district": "Phường Chợ Lớn, Quận 5", "district": "Quận 5", "category": "Chay", "signature_dishes": "Phở chay, bún Huế chay, cơm tấm chay, cà phê phin, nước thảo mộc Tching", "price_range": "~48.000đ (phở chay); đồ uống 18.000đ–38.000đ", "price_tier": "mid", "opening_hours": "T2–CN: 06:30–21:30", "hours_spec": {"default": [[390, 1290]]}, "rating": 4.6, "review_count": 294, "review_summary": "Khách khen không gian rộng thoáng, sạch đẹp, món chay thanh ngọt từ rau củ (phở chay, bún Huế) cùng nước thảo mộc dễ uống (1–2 năm trước).", "pros": "Kết hợp ăn sáng chay thanh đạm và cà phê; nhân viên tận tâm; thoáng, lịch sự.", "notes": "Vài bàn có ghế hơi cao; nước ép đôi khi hơi ngọt (có thể dặn ít đường).", "phone": "0902 792 038", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJw_awYWwvdTER7k7FKpP6728?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q7-01", "name": "Nhà Ngói Phở | Phở Ngon - Bún Chả", "address": "35 Đường số 16, KĐT Phú Mỹ Hưng, Tân Mỹ, Quận 7, Hồ Chí Minh", "ward_district": "Tân Mỹ (Phú Mỹ Hưng), Quận 7", "district": "Quận 7", "category": "Phở/Bún/Hủ tiếu", "signature_dishes": "Phở tái lăn, phở gà, bún chả, bún nem, bún bò Nam Bộ", "price_range": "80.000đ – 250.000đ/người", "price_tier": "high", "opening_hours": "T2–CN: 06:00–23:45", "hours_spec": {"default": [[360, 1425]]}, "rating": 4.6, "review_count": 310, "review_summary": "Khách khen nước dùng trong, ngọt thanh kiểu Bắc, thơm nhẹ quế hồi; thịt bò thái to dày. Đánh giá 4 tháng trước vẫn hài lòng về phở tái lăn.", "pros": "Không gian sạch sẽ, thoáng mát, decor hoài niệm; rau tươi; ra món nhanh.", "notes": "Giá thuộc phân khúc khu Phú Mỹ Hưng, cao hơn quán bình dân.", "phone": "0933 776 589", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKe8XFu4ldTERM5NhMsqjd8Y?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps & Zalopay"}, {"id": "q7-02", "name": "Hủ tiếu Nam Vang Đạt Thành", "address": "232 Nguyễn Thị Thập, Tân Thuận, Quận 7, Hồ Chí Minh", "ward_district": "Phường Tân Thuận, Quận 7", "district": "Quận 7", "category": "Phở/Bún/Hủ tiếu", "signature_dishes": "Hủ tiếu Nam Vang nước/khô (tôm tươi, thịt, trứng cút, gan, tim, tóp mỡ)", "price_range": "70.000đ – 108.000đ/tô", "price_tier": "high", "opening_hours": "T2–CN: Mở cửa 24/24", "hours_spec": {"always_open": true}, "rating": 4.0, "review_count": 1000, "review_summary": "Review 2 tháng trước khen nước dùng đậm đà, topping đầy đặn, không gian thoải mái. Có vài phản ánh cũ về giá cao khi gọi thêm bánh.", "pros": "Mở cửa 24/7; quán rộng rãi, sạch sẽ, có chỗ đậu xe máy.", "notes": "Nên hỏi rõ giá trước khi gọi thêm bánh/topping để tránh phát sinh.", "phone": "0915 793 796", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJH713M5kvdTERSadbbhPgULY?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q7-03", "name": "Bánh Mì Chảo Anh Mập - Bò kho", "address": "58 Đường Số 81, Tân Hưng, Quận 7, Hồ Chí Minh 70000", "ward_district": "Phường Tân Hưng (Tân Quy cũ), Quận 7", "district": "Quận 7", "category": "Bánh mì/Xôi/Bánh bao", "signature_dishes": "Bánh mì chảo (xíu mại, ốp la, xúc xích, pate, bơ), bò kho, mì ý cua", "price_range": "29.000đ – 70.000đ/phần", "price_tier": "low", "opening_hours": "T2–CN: 06:00–22:00", "hours_spec": {"default": [[360, 1320]]}, "rating": 4.8, "review_count": 475, "review_summary": "Review rất tích cực, mới nhất (1 tuần trước) khen bánh mì chảo ngon, không gian rộng rãi mát mẻ, giá mềm và đồ uống ổn.", "pros": "Có bãi đậu xe trước cửa có nhân viên hỗ trợ; trà đá miễn phí; rau dưa tự lấy.", "notes": "Mùi thức ăn khu bếp đôi lúc hơi nồng nếu ngồi sát bếp.", "phone": "0934 044 941", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ4X7XOwAldTERsk79J6N-B4s?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q7-04", "name": "Xôi Xéo Bà 3 Béo", "address": "103 Trần Trọng Cung, Tân Thuận, Quận 7, Hồ Chí Minh", "ward_district": "Phường Tân Thuận, Quận 7", "district": "Quận 7", "category": "Bánh mì/Xôi/Bánh bao", "signature_dishes": "Xôi xéo, xôi trắng, xôi bắp, chả mỡ Hà Nội, lạp xưởng, gà ủ muối, trứng, pate", "price_range": "15.000đ – 35.000đ/phần", "price_tier": "low", "opening_hours": "T2–CN: 06:00–22:00", "hours_spec": {"default": [[360, 1320]]}, "rating": 4.2, "review_count": 367, "review_summary": "Khách khen xôi dẻo, tơi, vị Bắc chuẩn, sạch sẽ và có nhiều topping lựa chọn (gợi ý xôi xéo chả mỡ).", "pros": "Có chỗ ngồi trong nhà/ngoài trời; trà đá miễn phí; nhận thanh toán MoMo.", "notes": "Chỗ để xe máy chưa rộng; phần tiêu chuẩn hơi ít với người ăn mạnh.", "phone": "0942 200 505", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJpQzJ3cEldTERYRw_01jVwI4?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q7-05", "name": "Cơm Tấm 169", "address": "169 Đường số 79, Tân Hưng, Quận 7, Hồ Chí Minh", "ward_district": "Phường Tân Hưng, Quận 7", "district": "Quận 7", "category": "Cơm tấm", "signature_dishes": "Cơm tấm sườn, chả, trứng ốp la, combo kèm canh & trà đá", "price_range": "~51.000đ/phần sườn chả trứng", "price_tier": "mid", "opening_hours": "T2–CN: 07:00–21:00", "hours_spec": {"default": [[420, 1260]]}, "rating": 4.8, "review_count": 349, "review_summary": "Đánh giá cao về độ sạch sẽ, lên món nhanh; review 7 tháng trước khen giao sáng 7h30 vẫn nóng hổi, sườn thơm ngon và nước mắm hợp cơm.", "pros": "Ngay góc đường dễ tìm, đậu xe trước quán; có canh và trà đá miễn phí.", "notes": "Có nhận xét sườn hơi ngọt nhẹ; giờ thấp điểm đồ ăn đôi khi hơi nguội.", "phone": "0982 558 088", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJHZ1QL-8vdTER2Hfx-CuP7VI?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q7-06", "name": "Bánh Cuốn Nóng Cao Bằng", "address": "33 Khu Phố Hưng Gia 1, Nguyễn Văn Linh, Phú Mỹ Hưng, Quận 7, Hồ Chí Minh 70000", "ward_district": "KĐT Phú Mỹ Hưng, Quận 7", "district": "Quận 7", "category": "Bánh cuốn/Bánh ướt", "signature_dishes": "Bánh cuốn nóng chan nước xương hầm, trứng lòng đào, chả chiên, măng chua ớt", "price_range": "30.000đ – 65.000đ/phần", "price_tier": "mid", "opening_hours": "T2: 06:30–02:00; T3,T5–CN: 06:30–22:00; T4: 06:30–00:30", "hours_spec": {"default": [[390, 1320]]}, "rating": 4.3, "review_count": 182, "review_summary": "Nhiều khách khen hương vị Đông Bắc lạ miệng, bánh tráng nóng tại chỗ ăn kèm măng chua rất cuốn.", "pros": "Đổ bánh mới khi gọi nên rất nóng; có măng chua ngâm mắc mật và hành phi giòn.", "notes": "Chờ món hơi lâu (15–20 phút nếu gọi món khác); bàn ghế hơi giản dị.", "phone": "0988 586 996", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJD_gfZQAldTERWiZIla_B2nU?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q7-07", "name": "Bún Bò Huế Cô Xuân Chợ Đông Ba - Quận 7", "address": "72 Đường số 79, Tân Hưng, Quận 7, Hồ Chí Minh", "ward_district": "Phường Tân Hưng, Quận 7", "district": "Quận 7", "category": "Bún bò/Bún riêu", "signature_dishes": "Bún bò Huế (tái, gầu, gân, nạm, chả, sườn bò hầm), mắm ruốc Huế", "price_range": "45.000đ – 75.000đ/tô", "price_tier": "mid", "opening_hours": "T2–CN: 05:30–22:00", "hours_spec": {"default": [[330, 1320]]}, "rating": 4.0, "review_count": 539, "review_summary": "Review 10–11 tháng trước khen nước dùng trong, đậm vị ruốc Huế, phục vụ nhanh dù đông khách và sạch sẽ.", "pros": "Hai góc mặt tiền rộng thoáng; có bảo vệ xếp xe; củ hành ngâm giấm và mắm ruốc ngon.", "notes": "Giá nhỉnh hơn mặt bằng chung; giờ sáng cao điểm khá đông.", "phone": "0978 930 807", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJUcgHZAAvdTERS7TDx26axnY?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q7-08", "name": "Mỳ Hoành Thánh PHONG NHÃ", "address": "174 Đường số 79, Tân Hưng, Quận 7, Hồ Chí Minh", "ward_district": "Phường Tân Hưng, Quận 7", "district": "Quận 7", "category": "Mì/Nui/Cháo", "signature_dishes": "Mì sợi chỉ Quảng Đông khô/nước, sủi cảo tôm thịt, hoành thánh chiên, sate tôm", "price_range": "Đang cập nhật", "price_tier": "unknown", "opening_hours": "T2–CN: 06:30–14:00 & 16:00–24:00", "hours_spec": {"default": [[390, 840], [960, 1440]]}, "rating": 4.8, "review_count": 211, "review_summary": "Review rất mới (1–3 tháng trước) khen sợi mì dai mỏng chuẩn Quảng Đông, sủi cảo tôm tươi to, nước dùng trong thanh dịu ít dầu mỡ.", "pros": "Có cả ngoài trời lẫn phòng máy lạnh; gửi xe miễn phí; nhân viên chu đáo.", "notes": "Nên gọi thêm sate tôm nhà làm khi ăn mì khô.", "phone": "0346 886 688", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJM5dXdgAvdTER1ibD3yxJ-2A?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q7-09", "name": "Ghiền Bánh Canh", "address": "573 Nguyễn Thị Thập, Tân Hưng, Quận 7, Hồ Chí Minh", "ward_district": "Phường Tân Hưng, Quận 7", "district": "Quận 7", "category": "Bánh canh/Bánh hỏi", "signature_dishes": "Bánh canh cua, bánh canh tôm thịt, chả cá, huyết", "price_range": "~55.000đ/phần tôm thịt", "price_tier": "mid", "opening_hours": "T2–CN: 06:30–22:00", "hours_spec": {"default": [[390, 1320]]}, "rating": 4.1, "review_count": 652, "review_summary": "Khách khen không gian rộng có máy lạnh, chả cá tươi ngon, lên món nhanh; tuy nhiên có ý kiến phản ánh vị hơi nhiều bột ngọt.", "pros": "Mặt bằng lớn có máy lạnh; nhiều lựa chọn topping; mở xuyên suốt sáng đến tối.", "notes": "Không có bánh nổi (bánh quẩy); ai nhạy cảm bột ngọt nên cân nhắc.", "phone": "0967 868 667", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJdzds6TcvdTERUEW0L0Z3Pv4?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q7-10", "name": "Phở khô Gia Lai Thùy Linh", "address": "34 Đường Số 2, Tân Hưng, Quận 7, Hồ Chí Minh", "ward_district": "Phường Tân Hưng (Tân Quy cũ), Quận 7", "district": "Quận 7", "category": "Đặc sản", "signature_dishes": "Phở khô Gia Lai (hai tô), hủ tiếu bò kho, bò kho bánh mì", "price_range": "30.000đ – 35.000đ/phần", "price_tier": "low", "opening_hours": "T2–CN: 06:00–12:00 (chuyên sáng)", "hours_spec": {"default": [[360, 720]]}, "rating": 4.8, "review_count": 74, "review_summary": "Review 10–11 tháng trước khen giá rẻ, sạch sẽ, đồ ăn nhà làm (tỏi phi, tóp mỡ) và chủ quán thân thiện.", "pros": "Giá rất mềm so với khu Quận 7; chủ quán niềm nở; sợi phở khô dai dẻo.", "notes": "Quán nhỏ khoảng 4 bàn, hạn chế nếu đi đông.", "phone": "0918 975 979", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJg39YWpQvdTERNTzhbQCMCFw?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q7-11", "name": "Quán Chay Tâm Hậu", "address": "34A Đ. Lâm Văn Bền, Tân Hưng, Quận 7, Hồ Chí Minh 700000", "ward_district": "Phường Tân Hưng (Tân Kiểng cũ), Quận 7", "district": "Quận 7", "category": "Chay", "signature_dishes": "Hủ tiếu chay, bánh canh chay, chả giò chay, cà ri chay, cơm chay, chè", "price_range": "50.000đ – 150.000đ/người", "price_tier": "mid", "opening_hours": "T2–CN: 07:00–21:30", "hours_spec": {"default": [[420, 1290]]}, "rating": 4.7, "review_count": 701, "review_summary": "Review 2 tháng trước khen đồ ăn ngon, ra món nhanh và chất lượng phục vụ cải thiện rõ rệt. Ngày rằm/mùng 1 rất đông.", "pros": "Không gian ấm cúng, tịnh tâm; khẩu phần đầy đặn; bảo vệ lịch sự.", "notes": "Nên đặt trước nếu đi nhóm vào ngày rằm/mùng 1.", "phone": "0768 493 618", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ_7hSzQUvdTERablBCHFvhhM?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q7-12", "name": "Âme Café & Brunch - The Panorama", "address": "The Panorama, 28 Đường P, Phú Mỹ Hưng, Tân Hưng, Quận 7, Hồ Chí Minh 70000", "ward_district": "Phú Mỹ Hưng, Quận 7", "district": "Quận 7", "category": "Cà phê ăn sáng", "signature_dishes": "Specialty coffee, Ham Cheese Croissant, Eggs Benedict, bánh ngọt & brunch", "price_range": "55.000đ – 110.000đ+", "price_tier": "high", "opening_hours": "T2–T6: 07:00–21:30; T7–CN: 07:00–22:30", "hours_spec": {"default": [[420, 1290]], "0": [[420, 1350]], "6": [[420, 1350]]}, "rating": 4.6, "review_count": 320, "review_summary": "Review 10 tháng–1 năm trước khen decor đẹp, yên tĩnh, đồ uống ngon và có nhiều món ăn sáng/brunch kèm theo.", "pros": "Có phòng máy lạnh lẫn ban công cây xanh; hợp làm việc/hẹn hò sáng.", "notes": "Giá theo mặt bằng Phú Mỹ Hưng; cuối tuần có thể đông khách chụp ảnh.", "phone": "0522 366 399", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJTV9TVm4vdTERa-BUb66Q9hE?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps & MyPL"}, {"id": "q8-01", "name": "PHỞ THẮNG - Chi Nhánh Quận 8", "address": "2 Đ. Phạm Thị Tánh, Chánh Hưng, Quận 8, Hồ Chí Minh", "ward_district": "Phường Chánh Hưng, Quận 8", "district": "Quận 8", "category": "Phở/Bún/Hủ tiếu", "signature_dishes": "Phở bò (tái, nạm, gầu, bò viên)", "price_range": "32.000đ – 45.000đ/tô", "price_tier": "low", "opening_hours": "T2–CN: 06:00–03:00 (sáng hôm sau)", "hours_spec": {"default": [[0, 180], [360, 1440]]}, "rating": 4.2, "review_count": 192, "review_summary": "Review 2–9 tháng trước khen nước dùng thơm mùi bò, vừa miệng, thịt cắt dày, bò viên ngon và bánh phở mềm.", "pros": "Bình dân nhưng sạch sẽ; mở gần như cả ngày đêm; giá mềm.", "notes": "Giờ cao điểm buổi sáng và cuối tuần đông, dễ đợi món hơi lâu.", "phone": "0908 545 737", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJNxqU7UgvdTERi6rwi0pcsDA?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q8-02", "name": "Xôi - Bánh Mì Âu Dương Lân", "address": "2 Âu Dương Lân, Quận 8, Hồ Chí Minh", "ward_district": "Rạch Ông / Âu Dương Lân, Quận 8", "district": "Quận 8", "category": "Bánh mì/Xôi/Bánh bao", "signature_dishes": "Bánh mì thịt ba rọi, chả, chà bông, pate bơ; xôi mặn", "price_range": "Đang cập nhật", "price_tier": "unknown", "opening_hours": "T2–CN: 05:45–23:00", "hours_spec": {"default": [[345, 1380]]}, "rating": 4.4, "review_count": 31, "review_summary": "Review rất mới (2–3 tháng trước) khen tiệm lâu đời 3 đời, pate béo thơm, bánh mì giòn đặc ruột, bán nhanh không trễ giờ đi làm.", "pros": "Bán đông nên đồ ăn luôn tươi mới; phục vụ nhanh, thân thiện.", "notes": "Buổi sáng khách rất đông, thường phải chờ một chút.", "phone": "", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ5ToPyQAvdTER8Xh-jO03HmI?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q8-03", "name": "Cơm tấm Cao Bồi CN1", "address": "229 Đ. Tùng Thiện Vương, Phú Định, Quận 8, Hồ Chí Minh", "ward_district": "Phường Phú Định, Quận 8", "district": "Quận 8", "category": "Cơm tấm", "signature_dishes": "Cơm tấm sườn, chả trứng muối, ốp la", "price_range": "Đang cập nhật (mức bình dân)", "price_tier": "unknown", "opening_hours": "T2–CN: 06:00–10:30 (chuyên sáng)", "hours_spec": {"default": [[360, 630]]}, "rating": 4.3, "review_count": 224, "review_summary": "Review mới nhất (2 tuần trước) xác nhận sáng rất đông, tầm 9h vắng hơn; cơm ngon, giá bình dân, chả trứng muối béo.", "pros": "Hoạt động hơn 10 năm; nhân viên nhiệt tình; đường thoáng.", "notes": "Chỉ bán sáng (06:00–10:30); sườn hơi mỏng; nước mắm thiên ngọt.", "phone": "0933 281 094", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJmYoI6_kvdTER1z02id8C98w?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q8-04", "name": "Bánh Cuốn Kim Liên", "address": "46 Đ. Phạm Nhữ Tăng, Chánh Hưng, Quận 8, Hồ Chí Minh", "ward_district": "Phường Chánh Hưng, Quận 8", "district": "Quận 8", "category": "Bánh cuốn/Bánh ướt", "signature_dishes": "Bánh cuốn nóng, bánh tôm, bánh cống, chả lụa", "price_range": "Đang cập nhật (giá phải chăng)", "price_tier": "unknown", "opening_hours": "T2–CN: 05:00–11:00 (chuyên sáng)", "hours_spec": {"default": [[300, 660]]}, "rating": 4.2, "review_count": 57, "review_summary": "Khách khen quán sạch sẽ, bánh cuốn và chả ngon, nước mắm pha ổn, giá phải chăng và phục vụ nhanh thân thiện.", "pros": "Mở rất sớm từ 05:00; trà đá miễn phí; bàn ăn gọn gàng.", "notes": "Nhân bánh cuốn hơi ít; bánh cống đôi lúc hơi cứng.", "phone": "", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJU82hLq0vdTERD1TAPoqRUG4?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q8-05", "name": "Bún Huế Tạ Quang Bửu", "address": "60 Đường Số 5 Tạ Quang Bửu, Chánh Hưng, Quận 8, Hồ Chí Minh", "ward_district": "Phường Chánh Hưng (Tạ Quang Bửu), Quận 8", "district": "Quận 8", "category": "Bún bò/Bún riêu", "signature_dishes": "Bún bò Huế sợi nhỏ, giò heo, chả cua, chả Huế, xí quách", "price_range": "50.000đ – 55.000đ/tô", "price_tier": "mid", "opening_hours": "T2–CN: 06:30–13:00 (chuyên sáng–trưa)", "hours_spec": {"default": [[390, 780]]}, "rating": 4.0, "review_count": 445, "review_summary": "Review 4–7 tháng trước khen nấu chuẩn kiểu Huế (nước thanh, sợi nhỏ, mùi sả ruốc nhẹ), sa tế thơm cay và bày biện tươm tất.", "pros": "Quán nổi tiếng địa phương; có bảo vệ trông xe trước quán.", "notes": "Không gian hơi nóng; đi sớm nếu muốn ăn xí quách ống.", "phone": "0775 041 050", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJc3zVAk4udTERKSDIgqE4eJo?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q8-06", "name": "Hủ Tíu Mì Sủi Cảo Phong Phú", "address": "24 Đ. Phong Phú, Phú Định, Quận 8, Hồ Chí Minh", "ward_district": "Phường Phú Định, Quận 8", "district": "Quận 8", "category": "Mì/Nui/Cháo", "signature_dishes": "Hủ tiếu mì hoành thánh, sủi cảo tôm nguyên con, giò heo hầm chao đỏ, sa tế nai, xá xíu", "price_range": "30.000đ – 60.000đ/món", "price_tier": "mid", "opening_hours": "T2–CN: 06:00–11:00 & 15:00–22:00", "hours_spec": {"default": [[360, 660], [900, 1320]]}, "rating": 4.4, "review_count": 163, "review_summary": "Review 4–5 tháng trước khen độ ổn định cao, nguyên liệu sạch tươi (sủi cảo tôm to, xá xíu mềm), tóp mỡ giòn thơm và phục vụ rất nhiệt tình.", "pros": "Bình dân nhưng sạch sẽ thoáng mát; có bãi đỗ xe; phục vụ chu đáo.", "notes": "Nước dùng của mì khô xá xíu hơi thanh nhẹ với người thích đậm vị.", "phone": "0973 346 267", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJbz4mb9MvdTER2-ZJeqaaLrY?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q8-07", "name": "Bánh Canh Cua A Dính", "address": "600 Đ. Hưng Phú, Chánh Hưng, Quận 8, Hồ Chí Minh", "ward_district": "Phường Chánh Hưng (Hưng Phú), Quận 8", "district": "Quận 8", "category": "Bánh canh/Bánh hỏi", "signature_dishes": "Bánh canh cua thập cẩm (tôm, thịt lát, chả cá, bánh tôm, càng cúm núm)", "price_range": "~45.000đ/tô đầy đủ", "price_tier": "mid", "opening_hours": "T2–CN: 05:00–11:00 (thường hết sớm ~10:00)", "hours_spec": {"default": [[300, 660]]}, "rating": 4.5, "review_count": 44, "review_summary": "Review chi tiết 05/2026 và 2 tháng trước khen topping tươi nhiều, nước lèo sệt vừa ăn, bánh tôm thơm và menu niêm yết giá rõ ràng.", "pros": "Nhận tiền mặt & chuyển khoản; phục vụ nhanh; có người hướng dẫn để xe đầu hẻm.", "notes": "Hẻm nhỏ, hơi nóng, dễ hết món sau 08:30 sáng.", "phone": "0933 253 573", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ40t4GlYudTER2IKbj5qejmY?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q8-08", "name": "Xôi Mặn Mỹ Linh", "address": "448 Nguyễn Duy, Chánh Hưng, Quận 8, Hồ Chí Minh", "ward_district": "Phường Chánh Hưng, Quận 8", "district": "Quận 8", "category": "Đặc sản", "signature_dishes": "Xôi mặn người Hoa/Tiều truyền thống", "price_range": "15.000đ – 25.000đ/hộp", "price_tier": "low", "opening_hours": "T2–T7: 06:00–09:30 & 16:00–21:00; CN: 16:00–22:00", "hours_spec": {"default": [[360, 570], [960, 1260]], "0": [[960, 1320]]}, "rating": 4.6, "review_count": 37, "review_summary": "Review 9 tháng–1 năm trước khen đúng hương vị xôi mặn người Hoa xưa, nhiều topping và giá mềm.", "pros": "Làm nhanh dù đông; hương vị Tiều đặc trưng.", "notes": "Nghỉ sáng Chủ nhật; phần xôi hơi ít với người ăn mạnh.", "phone": "028 3855 9468", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA91I818vdTER540VQ-_gGlE?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q8-09", "name": "Hủ Tiếu Chay Cây Đề - Quận 8", "address": "47 Nguyễn Thị Tần, Chánh Hưng, Quận 8, Hồ Chí Minh", "ward_district": "Phường Chánh Hưng (Nguyễn Thị Tần), Quận 8", "district": "Quận 8", "category": "Chay", "signature_dishes": "Hủ tiếu chay nước/khô, mì xào chay, hoành thánh chay, pad thai, khao soi", "price_range": "Đang cập nhật (giá ổn)", "price_tier": "unknown", "opening_hours": "T2–CN: 06:30–21:45", "hours_spec": {"default": [[390, 1305]]}, "rating": 4.7, "review_count": 224, "review_summary": "Review 1 tháng trước khen quán giữ phong độ nhiều năm, thực đơn đa dạng, nước dùng hủ tiếu thanh ngọt tự nhiên từ rau củ.", "pros": "Ấm cúng, yên tĩnh; nhân viên nhẹ nhàng, phục vụ chuyên nghiệp.", "notes": "Pad thai đôi khi hơi nhiều dầu; khao soi vị cà ri đậm.", "phone": "028 6686 1747", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJV1muAAAvdTERJgyGUpOsblk?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q8-10", "name": "Vườn Xanh Coffee", "address": "286A Tạ Quang Bửu, Chánh Hưng, Quận 8, Hồ Chí Minh", "ward_district": "Phường Chánh Hưng (Tạ Quang Bửu), Quận 8", "district": "Quận 8", "category": "Cà phê ăn sáng", "signature_dishes": "Cà phê sân vườn, đồ uống kèm các món ăn sáng, bánh flan", "price_range": "Cà phê ~42.000đ – 45.000đ/ly", "price_tier": "mid", "opening_hours": "T2–CN: 06:00–22:00", "hours_spec": {"default": [[360, 1320]]}, "rating": 4.2, "review_count": 711, "review_summary": "Review 4 tháng–1 năm trước khen sân vườn rộng có hồ cá Koi mát mẻ, có phục vụ đồ ăn sáng vừa miệng và nhân viên chu đáo.", "pros": "Hơn 40 bàn (sân vườn & máy lạnh); giữ xe miễn phí có bảo vệ; hợp gia đình/gặp khách.", "notes": "Giá đồ uống nhỉnh hơn mặt bằng bình dân Quận 8.", "phone": "0903 122 122", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJG-62VA0vdTERXCXGf0r3qyc?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q10-01", "name": "Hủ Tiếu Nam Vang Win Win", "address": "Lô F/026 Chung cư Ngô Gia Tự, Sư Vạn Hạnh, Vườn Lài, Quận 10, Hồ Chí Minh", "ward_district": "Phường Vườn Lài, Quận 10", "district": "Quận 10", "category": "Phở/Bún/Hủ tiếu", "signature_dishes": "Hủ tiếu Nam Vang khô/nước thập cẩm, xí quách thêm", "price_range": "50.000đ – 55.000đ/tô", "price_tier": "mid", "opening_hours": "T2–CN: 06:00–24:00", "hours_spec": {"default": [[360, 1440]]}, "rating": 4.8, "review_count": 197, "review_summary": "Được khen sạch sẽ, hủ tiếu khô trộn vừa miệng, topping nhiều, nước dùng thanh nhẹ và cô chủ thân thiện (9–10 tháng trước).", "pros": "Mở từ 06:00 đến khuya; khẩu phần đầy đặn; dễ tìm trên Sư Vạn Hạnh; lên món nhanh.", "notes": "Người thích vị đậm có thể thấy nước súp hơi nhẹ.", "phone": "0936 349 358", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJy22CMQAvdTERy9pSo87dJAk?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q10-02", "name": "Hủ tiếu mực Nghi Long", "address": "60 Cửu Long, Cư xá Bắc Hải, Hòa Hưng, Quận 10, Hồ Chí Minh", "ward_district": "Phường Hòa Hưng (Cư xá Bắc Hải), Quận 10", "district": "Quận 10", "category": "Phở/Bún/Hủ tiếu", "signature_dishes": "Hủ tiếu mực, hủ tiếu sá sùng tôm, hủ tiếu khô chấm muối ớt xanh", "price_range": "68.000đ – 85.000đ/tô", "price_tier": "high", "opening_hours": "T2–CN: 06:30–22:00", "hours_spec": {"default": [[390, 1320]]}, "rating": 4.2, "review_count": 511, "review_summary": "Nổi bật nhờ nước dùng trong ngọt tự nhiên từ hải sản/sá sùng, mực tươi giòn và muối ớt xanh chấm ngon (6–11 tháng trước).", "pros": "Nguyên liệu hải sản tươi ngon khác biệt; không gian sạch sẽ; phục vụ nhanh.", "notes": "Giá hơi cao so với mặt bằng khu vực; phần khô hơi ít với người ăn khỏe.", "phone": "0916 663 103", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-atOpM8udTERYLNbbSfsMw0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q10-03", "name": "Cơm Tấm 229 Vĩnh Viễn", "address": "229 Vĩnh Viễn, Vườn Lài, Quận 10, Hồ Chí Minh", "ward_district": "Phường Vườn Lài, Quận 10", "district": "Quận 10", "category": "Cơm tấm", "signature_dishes": "Cơm sườn, chả, bì, trứng ốp la, trứng kho, canh xà lách xoong", "price_range": "42.000đ – 47.000đ/dĩa", "price_tier": "mid", "opening_hours": "T2–CN: 07:30–21:00", "hours_spec": {"default": [[450, 1260]]}, "rating": 4.2, "review_count": 387, "review_summary": "Quán cơm tấm lâu đời giá bình dân, sườn mỏng ướp vừa ăn kiểu xưa, canh nóng và phục vụ nhanh (có đánh giá mới 2 tuần trước).", "pros": "Giá rẻ dễ tiếp cận; hỗ trợ chuyển khoản; đa dạng topping.", "notes": "Nước mắm khá đậm; giờ cao điểm đông đúc.", "phone": "0932 495 987", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ1yNaQeEudTERRfD_J64pOb8?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q10-04", "name": "Bánh cuốn Thiên Hương", "address": "179A 3 Tháng 2, Phường 11, Quận 10, Hồ Chí Minh", "ward_district": "Phường 11, Quận 10", "district": "Quận 10", "category": "Bánh cuốn/Bánh ướt", "signature_dishes": "Bánh cuốn nóng, bánh cuốn trứng, chả lụa/chả quế/chả chiên, bánh tôm/bánh cống", "price_range": "~63.000đ (phần đặc biệt)", "price_tier": "mid", "opening_hours": "T2–CN: 06:00–20:00", "hours_spec": {"default": [[360, 1200]]}, "rating": 4.1, "review_count": 1500, "review_summary": "Thương hiệu lâu năm nổi tiếng với vỏ bánh mỏng, hành phi thơm, chả dày và nước mắm vừa ăn.", "pros": "Trục đường lớn 3/2 dễ tìm; mở từ 06:00 sáng.", "notes": "Chỗ ngồi khá đông; gửi xe trong hẻm không phát thẻ xe.", "phone": "028 3832 3396", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJb_2wFd4udTER7KbyhPMbiM8?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q10-05", "name": "Bánh cuốn nóng Hương Trang", "address": "436A/23 3 Tháng 2, Hòa Hưng, Quận 10, Hồ Chí Minh", "ward_district": "Phường Hòa Hưng, Quận 10", "district": "Quận 10", "category": "Bánh cuốn/Bánh ướt", "signature_dishes": "Bánh cuốn nóng tráng tại chỗ, chả tôm, nem, chả lụa, bánh tôm", "price_range": "42.000đ – 72.000đ/đĩa", "price_tier": "mid", "opening_hours": "T2–CN: 06:00–11:00 (chuyên sáng)", "hours_spec": {"default": [[360, 660]]}, "rating": 4.3, "review_count": 87, "review_summary": "Khách khen quán sạch sẽ, ấm cúng kiểu xưa, bánh tráng nóng tại chỗ, hành phi và chả ngon (2–6 tháng trước).", "pros": "Tráng bánh nóng trực tiếp; yên tĩnh, sạch sẽ.", "notes": "Hẻm nhỏ chỉ đậu khoảng 5–6 xe máy; chỉ bán sáng 06:00–11:00.", "phone": "028 3865 8406", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-7uFiN0udTERr8hWdGUMNGQ?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q10-06", "name": "Bún Riêu Dì 8", "address": "75 Đ. Thành Thái, Diên Hồng, Quận 10, Hồ Chí Minh 70000", "ward_district": "Phường Diên Hồng, Quận 10", "district": "Quận 10", "category": "Bún bò/Bún riêu", "signature_dishes": "Bún riêu cua, bún riêu hải sản, chả ốc, canh bún đặc biệt", "price_range": "~75.000đ/phần đặc biệt (dưới 100k)", "price_tier": "high", "opening_hours": "T2–CN: 06:30–24:00", "hours_spec": {"default": [[390, 1440]]}, "rating": 4.7, "review_count": 253, "review_summary": "Thực khách đánh giá cao nước dùng riêu cua thanh, không ngọt gắt, riêu béo bùi cùng chả ốc dai giòn (8–11 tháng trước).", "pros": "Quán sạch sẽ; nhân viên nhiệt tình; mở linh hoạt 06:30–24:00.", "notes": "Giá phân khúc trung bình–khá so với bún riêu vỉa hè.", "phone": "0909 770 246", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJhUlLnnIvdTERtxrJ7455xAc?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q10-07", "name": "CHÁO SƯỜN NHƯ Ý", "address": "007 Lô V Chung cư Ngô Gia Tự, Quận 10, Hồ Chí Minh 74000", "ward_district": "Khu Ngô Gia Tự, Quận 10", "district": "Quận 10", "category": "Mì/Nui/Cháo", "signature_dishes": "Cháo sườn nóng, nước chấm đặc biệt", "price_range": "Đang cập nhật (review khen giá tốt)", "price_tier": "unknown", "opening_hours": "T2–T5, T7–CN: 06:30–19:30; T6: 06:30–18:00", "hours_spec": {"default": [[390, 1170]], "5": [[390, 1080]]}, "rating": 4.9, "review_count": 240, "review_summary": "Đánh giá trên Google Maps rất cao (4.9/5); khách khen cháo ngon, giá hợp lý, chủ quán thân thiện và nước chấm pha ngon.", "pros": "Mở sớm 06:30; điểm đánh giá cao (4.9/5); phù hợp ăn sáng nhẹ bụng.", "notes": "Nằm trong chung cư Ngô Gia Tự; thứ Sáu đóng cửa sớm lúc 18:00.", "phone": "0906 966 873", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJYdNg1g8vdTER1z9jIptMbBU?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q10-08", "name": "Bánh Canh Cua Hạnh", "address": "Lô F/001 Chung cư Ngô Gia Tự, Hòa Hảo, Vườn Lài, Quận 10, Hồ Chí Minh", "ward_district": "Phường Vườn Lài (Ngô Gia Tự), Quận 10", "district": "Quận 10", "category": "Bánh canh/Bánh hỏi", "signature_dishes": "Bánh canh cua, bánh canh cua tôm", "price_range": "~45.000đ/tô", "price_tier": "mid", "opening_hours": "T2–CN: 07:00–19:00", "hours_spec": {"default": [[420, 1140]]}, "rating": 4.3, "review_count": 231, "review_summary": "Khách đánh giá bánh canh cua tôm ngon, không khí địa phương gần gũi, giá rất dễ chịu (45.000đ) và chủ quán thân thiện.", "pros": "Giá bình dân so với nhiều quán bánh canh cua khác; phục vụ niềm nở.", "notes": "Khu chung cư đông khách vào giờ cao điểm.", "phone": "0902 536 334", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJib9iFjIvdTERJ9erWZQgABo?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q10-09", "name": "Cơm chay Thanh Lương", "address": "545A 3 Tháng 2, Diên Hồng, Quận 10, Hồ Chí Minh 700000", "ward_district": "Phường Diên Hồng, Quận 10", "district": "Quận 10", "category": "Chay", "signature_dishes": "Cơm chay, bún/phở chay, bánh mì chay, sữa hạt", "price_range": "20.000đ – 40.000đ/phần", "price_tier": "low", "opening_hours": "T2–CN: 06:30–21:00", "hours_spec": {"default": [[390, 1260]]}, "rating": 4.2, "review_count": 1100, "review_summary": "Quán chay truyền thống lâu đời được yêu thích ở Quận 10, món đa dạng giá mềm (20k–40k), có chỗ ngồi rộng và bãi xe máy.", "pros": "Giá bình dân; mở sớm từ 06:30; có bán mang về và chỗ để xe thoải mái.", "notes": "Có 2 món sữa/yaourt từ sữa bò (người thuần chay nên lưu ý khi chọn đồ uống).", "phone": "028 3855 2286", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJi9WKuucudTERarOlDG6jQmg?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}, {"id": "q10-10", "name": "The Thousand Beans - Lab Coffee", "address": "506/15/27 3 Tháng 2, Diên Hồng, Quận 10, Hồ Chí Minh 700000", "ward_district": "Phường Diên Hồng, Quận 10", "district": "Quận 10", "category": "Cà phê ăn sáng", "signature_dishes": "Cà phê specialty rang mới, đồ uống thủ công pha chế cùng syrups nhà làm", "price_range": "Đang cập nhật", "price_tier": "unknown", "opening_hours": "T2–CN: 07:30–22:00", "hours_spec": {"default": [[450, 1320]]}, "rating": 4.8, "review_count": 527, "review_summary": "Đánh giá cao (4.8/5) nhờ cà phê specialty Việt Nam rang xay tươi, syrup tự nấu và không gian thú vị, phục vụ tốt.", "pros": "Chất lượng cà phê specialty cao; phục vụ chuyên nghiệp; điểm đánh giá cao.", "notes": "Nằm trong hẻm 506 đường 3/2; mở cửa từ 07:30.", "phone": "0914 678 454", "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJAda9SnYvdTERCY9s3fNXbCQ?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "open_status": "Đang hoạt động", "verified_date": "2026-12-19", "source": "Google Maps"}];
+const BF_REJECTED = [{"name": "Cơm tấm 701", "district": "Quận 1", "reason": "Mở từ 10:00 — không phục vụ bữa sáng"}, {"name": "Bánh Ướt Ban Mê Giang Vương - Tôn Thất Tùng", "district": "Quận 1", "reason": "Mở từ 09:00 — không đúng khung giờ ăn sáng sớm"}, {"name": "Bánh Ướt Bà Già A Phò", "district": "Quận 1", "reason": "Chỉ bán chiều tối (15:00–22:00)"}, {"name": "Mỳ A Quý", "district": "Quận 1", "reason": "Chỉ bán chiều tối (16:00–00:00)"}, {"name": "Bánh Canh Cua 87", "district": "Quận 1", "reason": "Mở từ 11:00 — không bán sáng"}, {"name": "Nhà hàng chay Phương Mai", "district": "Quận 1", "reason": "Mở từ 09:00"}, {"name": "Hủ tiếu Mỹ Tho Dì 9", "district": "Quận 4", "reason": "Chỉ bán chiều tối (14:00–23:00)"}, {"name": "Bánh Mì Phá Lấu Trứng", "district": "Quận 4", "reason": "Mở từ 12:00 trưa"}, {"name": "Cơm Tấm Bãi Rác", "district": "Quận 4", "reason": "Chỉ bán chiều đêm (16:30–00:00)"}, {"name": "Cơm Tấm cầu Calmette", "district": "Quận 4", "reason": "Chỉ bán chiều đêm (16:00–02:00)"}, {"name": "Bún riêu giò chả Thu Nga", "district": "Quận 4", "reason": "Mở từ 11:00"}, {"name": "Xôi gà Nguyễn Thị Thập", "district": "Quận 7", "reason": "Chỉ bán đêm (21:00–04:00)"}, {"name": "Chay Tuệ Garden - Nguyễn Bính", "district": "Quận 7", "reason": "Mở từ 10:00"}, {"name": "Phở Dũng (23 Dã Tượng)", "district": "Quận 8", "reason": "Chỉ bán chiều đêm (16:00–01:00)"}, {"name": "Cơm Tấm Ba Há (389 Hưng Phú)", "district": "Quận 8", "reason": "Chỉ bán chiều (16:00–18:30)"}, {"name": "Hủ Tiếu Nam Vang Nhân Quán", "district": "Quận 8", "reason": "Chỉ bán chiều đêm (15:00–00:00)"}, {"name": "Bánh Canh Cua Đan (104 Dạ Nam)", "district": "Quận 8", "reason": "Chỉ bán chiều tối (15:00–21:00)"}, {"name": "Bún Bò Huế Cô Xuân (350 Tạ Quang Bửu)", "district": "Quận 8", "reason": "Chưa xác minh được giờ mở cửa (UNKNOWN_IF_OPEN)"}, {"name": "Cháo lòng 1297 (Phạm Thế Hiển)", "district": "Quận 8", "reason": "Chưa xác minh được giờ mở cửa (UNKNOWN_IF_OPEN)"}, {"name": "Cháo lòng NGON (Mr. Toàn)", "district": "Quận 10", "reason": "Chỉ bán chiều tối (15:00–22:00)"}, {"name": "Cháo Trắng Lá Dứa Cô Vân", "district": "Quận 10", "reason": "Chỉ bán chiều tối (15:00–23:00)"}, {"name": "Ut Le Crab Tapioca Noodle Soup", "district": "Quận 10", "reason": "Chỉ bán chiều đêm (15:00–02:30)"}, {"name": "Bánh Canh Cua Hoàng Lan", "district": "Quận 10", "reason": "Mở từ 10:00 — không bán sáng"}, {"name": "Nhà Hàng Chay MỘC NHIÊN (Sư Vạn Hạnh)", "district": "Quận 10", "reason": "Mở từ 10:00"}, {"name": "Tiệm Chay Heye", "district": "Quận 10", "reason": "Mở từ 10:30"}];
+const BF_VERIFIED_DATE = "2026-12-19";
+const BF_STORE_KEY = 'hnag_breakfast_v1';
+const BF_FAV_KEY = 'hnag_breakfast_favs_v1';
+const BF_DISTRICTS = ['Tất cả','Quận 1','Quận 4','Quận 5','Quận 7','Quận 8','Quận 10'];
+
+function bfLoadState() {
+  try {
+    const raw = localStorage.getItem(BF_STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.places) && parsed.places.length) return parsed;
+    }
+  } catch (e) {}
+  return {
+    places: BF_INITIAL_PLACES.slice(),
+    history: [{
+      ts: '2026-12-19T21:14:00+07:00',
+      action: 'Xác minh ban đầu',
+      note: 'Tích hợp ' + BF_INITIAL_PLACES.length + ' quán ăn sáng đang hoạt động tại 6 quận TP.HCM (Google Maps, ' + BF_VERIFIED_DATE + ').'
+    }]
+  };
+}
+function bfSaveState() {
+  try { localStorage.setItem(BF_STORE_KEY, JSON.stringify(bfState)); } catch (e) {}
+}
+function bfLoadFavs() {
+  try {
+    const r = JSON.parse(localStorage.getItem(BF_FAV_KEY) || '[]');
+    return new Set(Array.isArray(r) ? r : []);
+  } catch (e) { return new Set(); }
+}
+function bfSaveFavs() {
+  try { localStorage.setItem(BF_FAV_KEY, JSON.stringify([...bfFavs])); } catch (e) {}
+}
+
+let bfState = bfLoadState();
+let bfFavs = bfLoadFavs();
+let bfDistrict = 'Tất cả';
+let bfOpenOnly = false;
+let bfFavOnly = false;
+let bfUserCoords = null;
+
+function bfNorm(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+}
+function bfEsc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function bfIsOpenNow(p) {
+  if (p.open_status && /Đóng cửa|Tạm nghỉ/i.test(p.open_status)) return false;
+  const spec = p.hours_spec;
+  if (!spec) return null;
+  if (spec.always_open) return true;
+  const now = new Date();
+  const day = String(now.getDay());
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const ranges = Object.prototype.hasOwnProperty.call(spec, day) ? spec[day] : spec.default;
+  if (!ranges || !ranges.length) return false;
+  return ranges.some(([a, b]) => mins >= a && mins <= b);
+}
+function bfRatingTier(r) {
+  const n = Number(r) || 0;
+  if (n >= 4.8) return ['Xuất sắc', 'bf-tier-ex'];
+  if (n >= 4.5) return ['Rất tốt', 'bf-tier-vg'];
+  if (n >= 4.0) return ['Tốt', 'bf-tier-gd'];
+  if (n >= 3.5) return ['Khá', 'bf-tier-ok'];
+  return ['Thấp', 'bf-closed'];
+}
+function bfWeightedScore(p) {
+  const v = Number(p.review_count) || 0;
+  const R = Number(p.rating) || 0;
+  return R * 0.6 + (Math.min(Math.log10(v + 1), 3.7) / 3.7) * 5.0 * 0.4;
+}
+function bfCatArt(cat) {
+  const map = {
+    'Phở/Bún/Hủ tiếu': ['#E8F1E5', '#2F5D46', 'bowl'],
+    'Bánh mì/Xôi/Bánh bao': ['#FBF0D9', '#B97822', 'bread'],
+    'Cơm tấm': ['#F7E4DA', '#A44A32', 'rice'],
+    'Bánh cuốn/Bánh ướt': ['#ECECE6', '#4E6B5C', 'roll'],
+    'Bún bò/Bún riêu': ['#F9E2DC', '#B33B2A', 'spicy'],
+    'Mì/Nui/Cháo': ['#FBF3DC', '#9C6D1A', 'bowl'],
+    'Bánh canh/Bánh hỏi': ['#F4E8DC', '#9A542B', 'crab'],
+    'Đặc sản': ['#E6EEF5', '#2F5C7E', 'star'],
+    'Chay': ['#E2F0DA', '#3B6E30', 'leaf'],
+    'Cà phê ăn sáng': ['#EFE5DC', '#68452E', 'cup']
+  };
+  const [bg, fg, kind] = map[cat] || ['#E8F1E5', '#2F5D46', 'bowl'];
+  let shape = '';
+  if (kind === 'bread') shape = `<ellipse cx="38" cy="40" rx="22" ry="11" fill="${fg}" opacity=".9"/><path d="M23 36 Q38 30 53 36" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  else if (kind === 'rice') shape = `<circle cx="38" cy="40" r="21" fill="#fff" stroke="${fg}" stroke-width="3"/><ellipse cx="33" cy="37" rx="10" ry="7" fill="${fg}"/><circle cx="48" cy="44" r="6" fill="#E9A23B"/>`;
+  else if (kind === 'leaf') shape = `<path d="M22 50 Q22 22 54 22 Q54 50 22 50 Z" fill="${fg}"/><path d="M22 50 L48 28" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+  else if (kind === 'cup') shape = `<rect x="24" y="29" width="24" height="22" rx="6" fill="${fg}"/><path d="M48 34 h5 a5 5 0 0 1 0 10 h-5" fill="none" stroke="${fg}" stroke-width="3.5"/><path d="M31 23 q2 -5 0 -9 M39 23 q2 -5 0 -9" stroke="${fg}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>`;
+  else if (kind === 'crab') shape = `<path d="M18 39 H58 Q55 54 38 56 Q21 54 18 39 Z" fill="${fg}"/><ellipse cx="38" cy="39" rx="20" ry="6" fill="#E9A23B"/><circle cx="32" cy="38" r="3" fill="#fff"/><circle cx="44" cy="39" r="3" fill="#B33B2A"/>`;
+  else if (kind === 'roll') shape = `<rect x="19" y="29" width="38" height="10" rx="5" fill="#fff" stroke="${fg}" stroke-width="2.5"/><rect x="22" y="41" width="32" height="10" rx="5" fill="${fg}" opacity=".88"/>`;
+  else if (kind === 'spicy') shape = `<path d="M16 37 H60 Q57 55 38 57 Q19 55 16 37 Z" fill="${fg}"/><ellipse cx="38" cy="37" rx="22" ry="6" fill="#D95338"/><circle cx="31" cy="36" r="3.5" fill="#FBE9BE"/><circle cx="44" cy="37" r="3" fill="#3B6E30"/>`;
+  else if (kind === 'star') shape = `<path d="M38 18 L43 32 L58 32 L46 41 L50 56 L38 47 L26 56 L30 41 L18 32 L33 32 Z" fill="${fg}"/>`;
+  else shape = `<path d="M17 37 H59 Q56 54 38 56 Q20 54 17 37 Z" fill="${fg}"/><ellipse cx="38" cy="37" rx="21" ry="6" fill="#E9A23B"/><path d="M29 28 q3 -5 0 -9 M38 27 q3 -5 0 -9 M47 28 q3 -5 0 -9" stroke="${fg}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".6"/>`;
+  return `<svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" fill="${bg}"/>${shape}</svg>`;
+}
+function bfToast(msg) {
+  const t = document.getElementById('bfToast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__bfT);
+  window.__bfT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function bfInitFilters() {
+  const dc = document.getElementById('bfDistrictChips');
+  if (dc) {
+    dc.innerHTML = BF_DISTRICTS.map(d => `<button type="button" class="${d === bfDistrict ? 'on' : ''}" data-dist="${bfEsc(d)}">${bfEsc(d)}</button>`).join('');
+    dc.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+      bfDistrict = btn.dataset.dist;
+      dc.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+      bfRender();
+    }));
+  }
+  const catSel = document.getElementById('bfCat');
+  if (catSel) {
+    const cats = [...new Set(bfState.places.map(p => p.category))].sort((a,b) => a.localeCompare(b, 'vi'));
+    catSel.innerHTML = '<option value="">Tất cả loại món</option>' + cats.map(c => `<option value="${bfEsc(c)}">${bfEsc(c)}</option>`).join('');
+  }
+}
+function bfToggleFav(id) {
+  if (bfFavs.has(id)) { bfFavs.delete(id); bfToast('Đã bỏ yêu thích'); }
+  else { bfFavs.add(id); bfToast('Đã lưu vào yêu thích'); }
+  bfSaveFavs();
+  bfRender();
+}
+function bfRender() {
+  const qEl = document.getElementById('bfSearch');
+  if (!qEl) return;
+  const q = bfNorm(qEl.value.trim());
+  const cat = document.getElementById('bfCat').value;
+  const price = document.getElementById('bfPrice').value;
+  const minStar = parseFloat(document.getElementById('bfStar').value || '0');
+  const sort = document.getElementById('bfSort').value;
+
+  const activePlaces = bfState.places.filter(p => !/Đóng cửa/i.test(p.open_status || ''));
+  const openNowCount = activePlaces.filter(p => bfIsOpenNow(p) === true).length;
+
+  document.getElementById('bfStatTotal').textContent = activePlaces.length;
+  document.getElementById('bfStatOpen').textContent = openNowCount;
+  document.getElementById('bfStatFav').textContent = bfFavs.size;
+  document.getElementById('bfStatDistrict').textContent = new Set(activePlaces.map(p => p.district)).size;
+
+  let list = bfState.places.filter(p => {
+    if (bfDistrict !== 'Tất cả' && p.district !== bfDistrict) return false;
+    if (cat && p.category !== cat) return false;
+    if (price && p.price_tier !== price) return false;
+    if (minStar && Number(p.rating) < minStar) return false;
+    if (bfOpenOnly && bfIsOpenNow(p) !== true) return false;
+    if (bfFavOnly && !bfFavs.has(p.id)) return false;
+    if (q) {
+      const hay = bfNorm([p.name, p.address, p.ward_district, p.category, p.signature_dishes, p.review_summary].join(' '));
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sort === 'rating') list.sort((a,b) => (b.rating - a.rating) || (b.review_count - a.review_count));
+  else if (sort === 'reviews') list.sort((a,b) => (b.review_count - a.review_count) || (b.rating - a.rating));
+  else if (sort === 'distance') {
+    if (!bfUserCoords) {
+      bfToast('Chưa có tọa độ GPS của quán nên giữ thứ tự đề xuất.');
+    }
+    list.sort((a,b) => (bfWeightedScore(b) - bfWeightedScore(a)) || (b.rating - a.rating) || (b.review_count - a.review_count));
+  } else {
+    list.sort((a,b) => (bfWeightedScore(b) - bfWeightedScore(a)) || (b.rating - a.rating) || (b.review_count - a.review_count));
+  }
+
+  const info = document.getElementById('bfResultInfo');
+  if (info) info.textContent = `Hiển thị ${list.length} / ${bfState.places.length} quán · Cập nhật ${BF_VERIFIED_DATE.split('-').reverse().join('/')}`;
+
+  const grid = document.getElementById('bfList');
+  if (!list.length) {
+    grid.innerHTML = `<div class="bf-empty"><b>Không tìm thấy quán phù hợp.</b><p style="margin:6px 0 0;font-size:14px">Thử bỏ bớt bộ lọc hoặc tắt chế độ "Đang mở cửa" (vào buổi tối nhiều quán ăn sáng đã nghỉ).</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const isOpen = bfIsOpenNow(p);
+    const openBadge = isOpen === true
+      ? '<span class="bf-badge bf-open">● Đang mở</span>'
+      : isOpen === false
+        ? '<span class="bf-badge bf-closed">● Ngoài giờ sáng / Đã đóng</span>'
+        : '<span class="bf-badge bf-tier-ok">? Chưa rõ giờ</span>';
+    const [tierLabel, tierCls] = bfRatingTier(p.rating);
+    const isFav = bfFavs.has(p.id);
+    const callBtn = p.phone
+      ? `<a class="light" href="tel:${p.phone.replace(/\s+/g,'')}" aria-label="Gọi ${bfEsc(p.name)}">☎ Gọi</a>`
+      : `<button type="button" class="light" disabled title="Chưa công bố SĐT">☎ —</button>`;
+    return `<article class="bf-card">
+      <div class="bf-card-top">
+        <div class="bf-thumb" title="Minh họa nhóm ${bfEsc(p.category)}">${bfCatArt(p.category)}</div>
+        <div class="bf-card-head">
+          <div class="bf-badges">
+            ${openBadge}
+            <span class="bf-badge ${tierCls}">★ ${Number(p.rating).toFixed(1)} · ${tierLabel} (${Number(p.review_count).toLocaleString('vi-VN')})</span>
+          </div>
+          <h3 class="bf-name">${bfEsc(p.name)}</h3>
+          <p class="bf-addr"><a href="${bfEsc(p.map_url)}" target="_blank" rel="noopener" style="color:#2F5D46;text-decoration:underline;text-underline-offset:2px">${bfEsc(p.address)}</a></p>
+        </div>
+        <button type="button" class="bf-fav-btn ${isFav ? 'on' : ''}" onclick="bfToggleFav('${bfEsc(p.id)}')" aria-label="Lưu yêu thích ${bfEsc(p.name)}" title="Yêu thích">${isFav ? '♥' : '♡'}</button>
+      </div>
+      <div class="bf-meta-row">
+        <span><b>Loại:</b> ${bfEsc(p.category)}</span>
+        <span><b>Giá:</b> ${bfEsc(p.price_range)}</span>
+        <span><b>Giờ:</b> ${bfEsc(p.opening_hours)}</span>
+      </div>
+      <div class="bf-review">${bfEsc(p.review_summary)}</div>
+      <div class="bf-card-actions">
+        <button type="button" class="primary" onclick="bfOpenDetail('${bfEsc(p.id)}')">Xem chi tiết</button>
+        <a class="light" href="${bfEsc(p.map_url)}" target="_blank" rel="noopener">📍 Chỉ đường</a>
+        ${callBtn}
+      </div>
+    </article>`;
+  }).join('');
+}
+function bfOpenDetail(id) {
+  const p = bfState.places.find(x => x.id === id);
+  if (!p) return;
+  const [tierLabel, tierCls] = bfRatingTier(p.rating);
+  const isOpen = bfIsOpenNow(p);
+  const isFav = bfFavs.has(p.id);
+  const dlg = document.getElementById('bfDlg');
+  document.getElementById('bfDlgBody').innerHTML = `
+    <h2 id="bfDlgTitle">${bfEsc(p.name)}</h2>
+    <div class="bf-badges" style="margin-bottom:8px">
+      <span class="bf-badge ${isOpen === true ? 'bf-open' : 'bf-closed'}">${isOpen === true ? '● Đang mở cửa' : '● Ngoài giờ mở cửa hiện tại'}</span>
+      <span class="bf-badge ${tierCls}">★ ${Number(p.rating).toFixed(1)} / 5 · ${tierLabel} (${Number(p.review_count).toLocaleString('vi-VN')} đánh giá)</span>
+      <span class="bf-badge bf-open">${bfEsc(p.open_status)}</span>
+    </div>
+    <div class="info">
+      <div><b>Địa chỉ đầy đủ</b>${bfEsc(p.address)}</div>
+      <div><b>Phường / Quận</b>${bfEsc(p.ward_district)}</div>
+      <div><b>Loại món ăn</b>${bfEsc(p.category)}</div>
+      <div><b>Giá tham khảo</b>${bfEsc(p.price_range)}</div>
+      <div><b>Giờ mở cửa</b>${bfEsc(p.opening_hours)}</div>
+      <div><b>Số điện thoại</b>${p.phone ? `<a href="tel:${p.phone.replace(/\s+/g,'')}" style="color:#2F5D46;font-weight:700">${bfEsc(p.phone)}</a>` : 'Chưa công bố'}</div>
+    </div>
+    <div class="bf-detail-section"><h4>Món nổi bật</h4>${bfEsc(p.signature_dishes)}</div>
+    <div class="bf-detail-section"><h4>Nhận xét tổng hợp từ khách hàng thực tế</h4>${bfEsc(p.review_summary)}</div>
+    <div class="bf-detail-section"><h4>Ưu điểm nổi bật</h4>${bfEsc(p.pros)}</div>
+    <div class="bf-detail-section"><h4>Điểm cần lưu ý</h4>${bfEsc(p.notes)}</div>
+    <div class="info">
+      <div><b>Trạng thái xác minh</b>${bfEsc(p.open_status)}</div>
+      <div><b>Cập nhật & Nguồn</b>${bfEsc(p.verified_date)} · ${bfEsc(p.source)}</div>
+    </div>
+    <p class="artcap">Ảnh đại diện trên thẻ là hình minh họa phân loại món ăn để đảm bảo hiển thị ổn định, không dùng ảnh giả.</p>
+    <div class="bf-form-grid" style="margin-top:8px">
+      <a class="primary" style="display:flex;align-items:center;justify-content:center;border-radius:12px;min-height:46px;font-weight:700" href="${bfEsc(p.map_url)}" target="_blank" rel="noopener">📍 Mở Google Maps chỉ đường</a>
+      <button type="button" class="light" style="min-height:46px" onclick="bfToggleFav('${bfEsc(p.id)}');bfOpenDetail('${bfEsc(p.id)}')">${isFav ? '♥ Bỏ yêu thích' : '♡ Lưu yêu thích'}</button>
+    </div>
+    <div class="bf-detail-section" style="margin-top:10px">
+      <h4>Cập nhật trạng thái quán (không xóa dữ liệu cũ)</h4>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+        <button type="button" class="light" style="font-size:13px;min-height:38px" onclick="bfUpdateStatus('${bfEsc(p.id)}','Đang hoạt động')">Đang hoạt động</button>
+        <button type="button" class="light" style="font-size:13px;min-height:38px" onclick="bfUpdateStatus('${bfEsc(p.id)}','Cần xác minh lại')">Cần xác minh lại</button>
+        <button type="button" class="light" style="font-size:13px;min-height:38px" onclick="bfUpdateStatus('${bfEsc(p.id)}','Đã chuyển địa điểm')">Đã chuyển</button>
+        <button type="button" class="light" style="font-size:13px;min-height:38px" onclick="bfUpdateStatus('${bfEsc(p.id)}','Đã đóng cửa')">Đã đóng cửa</button>
+      </div>
+    </div>
+  `;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+function bfUpdateStatus(id, newStatus) {
+  const p = bfState.places.find(x => x.id === id);
+  if (!p) return;
+  const old = p.open_status;
+  p.open_status = newStatus;
+  p.verified_date = new Date().toISOString().slice(0, 10);
+  bfState.history.unshift({
+    ts: new Date().toISOString(),
+    action: 'Cập nhật trạng thái',
+    note: `${p.name}: "${old}" → "${newStatus}"`
+  });
+  bfSaveState();
+  bfRender();
+  bfOpenDetail(id);
+  bfToast('Đã ghi nhận lịch sử thay đổi');
+}
+function bfOpenManage() {
+  const dlg = document.getElementById('bfDlg');
+  const distOpts = BF_DISTRICTS.filter(d => d !== 'Tất cả').map(d => `<option>${d}</option>`).join('');
+  const histHtml = bfState.history.slice(0, 20).map(h => `<div class="bf-hist-item"><b>${bfEsc(h.action)}</b> <span class="muted">(${bfEsc(h.ts.slice(0,16).replace('T',' '))})</span><br>${bfEsc(h.note)}</div>`).join('');
+  const rejHtml = BF_REJECTED.map(r => `<div class="bf-rejected-row"><span><b>${bfEsc(r.name)}</b> (${bfEsc(r.district)})</span><span style="color:#7C3A28;text-align:right">${bfEsc(r.reason)}</span></div>`).join('');
+  document.getElementById('bfDlgBody').innerHTML = `
+    <h2 id="bfDlgTitle">Quản lý & Cập nhật dữ liệu</h2>
+    <div class="bf-detail-section">
+      <h4>Thêm quán mới (tự kiểm tra trùng lặp)</h4>
+      <form id="bfAddForm" class="bf-form-grid">
+        <label>Tên quán *<input id="nfName" required placeholder="VD: Phở Gia Truyền..."></label>
+        <label>Quận *<select id="nfDist">${distOpts}</select></label>
+        <label>Địa chỉ đầy đủ *<input id="nfAddr" required placeholder="Số nhà, đường, phường"></label>
+        <label>Loại món<select id="nfCat">
+          <option>Phở/Bún/Hủ tiếu</option><option>Bánh mì/Xôi/Bánh bao</option><option>Cơm tấm</option>
+          <option>Bánh cuốn/Bánh ướt</option><option>Bún bò/Bún riêu</option><option>Mì/Nui/Cháo</option>
+          <option>Bánh canh/Bánh hỏi</option><option>Đặc sản</option><option>Chay</option><option>Cà phê ăn sáng</option>
+        </select></label>
+        <label>Giá tham khảo<input id="nfPrice" placeholder="VD: 35.000đ – 50.000đ"></label>
+        <label>Giờ mở cửa<input id="nfHours" placeholder="VD: T2–CN: 06:00–11:00"></label>
+        <label>Số điện thoại<input id="nfPhone" placeholder="Không bắt buộc"></label>
+        <label>Link Google Maps<input id="nfUrl" placeholder="https://www.google.com/maps/..."></label>
+        <label style="grid-column:1/-1">Ghi chú / Nhận xét nguồn<textarea id="nfNote" rows="2" placeholder="Nguồn xác minh và nhận xét thực tế"></textarea></label>
+        <button type="submit" class="primary" style="grid-column:1/-1">Kiểm tra trùng & Thêm quán</button>
+      </form>
+    </div>
+    <div class="bf-detail-section">
+      <h4>Sao lưu / Khôi phục JSON</h4>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+        <button type="button" class="primary" onclick="bfExportJson()">⬇ Xuất dữ liệu JSON</button>
+        <label class="light" style="display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:12px;cursor:pointer;min-height:44px;font-weight:700">
+          ⬆ Nhập JSON<input type="file" accept=".json,application/json" style="display:none" onchange="bfImportJson(event)">
+        </label>
+        <button type="button" class="light" onclick="bfResetData()">Khôi phục dữ liệu gốc</button>
+      </div>
+    </div>
+    <div class="bf-detail-section">
+      <h4>Lịch sử thay đổi (${bfState.history.length})</h4>
+      ${histHtml || '<p class="muted">Chưa có thay đổi.</p>'}
+    </div>
+    <div class="bf-detail-section">
+      <h4>Ứng viên bị loại khi xác minh (${BF_REJECTED.length})</h4>
+      <p style="margin:0 0 6px;font-size:12.5px;color:#556158">Không đưa vào danh sách chính vì chỉ bán trưa/chiều/tối hoặc chưa xác minh được giờ mở cửa.</p>
+      ${rejHtml}
+    </div>
+  `;
+  document.getElementById('bfAddForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('nfName').value.trim();
+    const dist = document.getElementById('nfDist').value;
+    const addr = document.getElementById('nfAddr').value.trim();
+    const phone = document.getElementById('nfPhone').value.trim();
+    const normN = bfNorm(name), normA = bfNorm(addr);
+    const dup = bfState.places.find(p =>
+      bfNorm(p.name) === normN ||
+      (normA.length > 8 && bfNorm(p.address).includes(normA)) ||
+      (phone && p.phone && p.phone.replace(/\s+/g,'') === phone.replace(/\s+/g,''))
+    );
+    if (dup) {
+      bfToast('Phát hiện trùng lặp với: ' + dup.name);
+      return;
+    }
+    const np = {
+      id: 'user-' + Date.now(),
+      name, district: dist, address: addr, ward_district: dist,
+      category: document.getElementById('nfCat').value,
+      signature_dishes: 'Chưa cập nhật',
+      price_range: document.getElementById('nfPrice').value.trim() || 'Đang cập nhật',
+      price_tier: 'unknown',
+      opening_hours: document.getElementById('nfHours').value.trim() || 'Chưa rõ giờ',
+      hours_spec: null,
+      rating: 0, review_count: 0,
+      review_summary: document.getElementById('nfNote').value.trim() || 'Quán do người dùng tự bổ sung — cần kiểm chứng đánh giá Google Maps.',
+      pros: 'Cần bổ sung sau xác minh.',
+      notes: 'Chưa có đánh giá xác thực tự động.',
+      phone,
+      map_url: document.getElementById('nfUrl').value.trim() || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + addr)),
+      open_status: 'Cần xác minh lại',
+      verified_date: new Date().toISOString().slice(0, 10),
+      source: 'Người dùng bổ sung'
+    };
+    bfState.places.unshift(np);
+    bfState.history.unshift({ts: new Date().toISOString(), action: 'Thêm quán mới', note: `${name} (${dist})`});
+    bfSaveState();
+    bfInitFilters();
+    bfRender();
+    dlg.close();
+    bfToast('Đã thêm quán mới (trạng thái: Cần xác minh lại)');
+  });
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+function bfExportJson() {
+  const blob = new Blob([JSON.stringify({places: bfState.places, rejected: BF_REJECTED, history: bfState.history}, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'an-sang-hcm-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  bfToast('Đã xuất file JSON');
+}
+function bfImportJson(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      if (!parsed || !Array.isArray(parsed.places)) throw new Error('Invalid');
+      bfState.places = parsed.places;
+      if (Array.isArray(parsed.history)) bfState.history = parsed.history;
+      bfState.history.unshift({ts: new Date().toISOString(), action: 'Nhập JSON', note: `Nhập ${parsed.places.length} quán từ ${file.name}`});
+      bfSaveState();
+      bfInitFilters();
+      bfRender();
+      bfToast('Đã nhập dữ liệu thành công');
+    } catch (e) {
+      bfToast('File JSON không hợp lệ');
+    }
+  };
+  reader.readAsText(file);
+}
+function bfResetData() {
+  bfState = {
+    places: BF_INITIAL_PLACES.slice(),
+    history: [{ts: new Date().toISOString(), action: 'Khôi phục gốc', note: 'Đặt lại về ' + BF_INITIAL_PLACES.length + ' quán đã xác minh ngày ' + BF_VERIFIED_DATE}]
+  };
+  bfSaveState();
+  bfInitFilters();
+  bfRender();
+  document.getElementById('bfDlg').close();
+  bfToast('Đã khôi phục dữ liệu xác minh gốc');
+}
+function bfHandleGps() {
+  if (!navigator.geolocation) {
+    bfToast('Trình duyệt không hỗ trợ định vị.');
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      bfUserCoords = {lat: pos.coords.latitude, lng: pos.coords.longitude};
+      bfToast('Đã nhận vị trí hiện tại (dữ liệu quán chưa có lat/lng nên sắp theo độ tin cậy).');
+    },
+    () => bfToast('Chưa được cấp quyền vị trí.'),
+    {timeout: 5000}
+  );
+}
+
+document.getElementById('bfDlg').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+bfInitFilters();
+bfRender();
+</script>
+</body>
+</html>
