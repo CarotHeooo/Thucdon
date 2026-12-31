@@ -437,7 +437,7 @@ Object.keys(KHO_TARGET).forEach(region=>{
     cand.push(khoDish('Cá '+f[0]+' '+KHO_M[mk][0].toLowerCase(),region,f[0],f[1],f[2],mk,
       f[0]==='linh'?'An Giang, Đồng Tháp':undefined,f[0]==='linh'?'Thu':'Quanh năm',''));
   });
-  khoAdded+=fillTo(cand,KHO_TARGET[region]-already);
+  /* Unverified automatically generated dishes excluded. */
 });
 /* Hải sản khác ngoài cá kho: 36 món */
 const SEA_ITEMS=[['tôm sú','Nam'],['tôm đồng','Cả 3 miền'],['cua đồng','Bắc'],['cua biển','Nam'],['mực ống','Trung'],['mực lá','Trung'],['nghêu','Nam'],['sò huyết','Nam'],['hến','Trung'],['ốc bươu','Bắc'],['cá thu','Trung'],['cá diêu hồng','Nam']];
@@ -449,7 +449,7 @@ for(let k=0;k<SEA_M.length;k++)SEA_ITEMS.forEach((it,i)=>{
     fish:it[0].startsWith('cá ')?it[0]:'',time:'Chuẩn bị 15 phút · Nấu '+m[3]+' phút',diff:'Trung bình',
     steps:['Sơ chế sạch '+it[0]+', để ráo, ướp nhẹ muối tiêu 10 phút.','Chuẩn bị '+m[1]+'.',m[2],'Nêm lại vừa ăn, ăn nóng với cơm hoặc chấm muối tiêu chanh.']});
 });
-fillTo(seaCand,216-khoAdded);
+/* Unverified automatically generated dishes excluded. */
 /* ---------- RAU CỦ QUẢ NẤM: 720 món ---------- */
 const VEG_M={
  xaoToi:['xào tỏi','tỏi băm, dầu ăn','Phi tỏi thơm, cho rau vào xào lửa lớn nhanh tay đến khi vừa chín tới.',8,'Món rau xào'],
@@ -514,7 +514,7 @@ for(let k=0;k<12;k++)VEG.forEach((v,i)=>{
     prov:v[5],season:v[3],veg:true,time:'Chuẩn bị 10 phút · Nấu '+m[3]+' phút',diff:'Dễ',
     steps:['Nhặt rửa sạch '+v[0]+', cắt khúc hoặc thái miếng vừa ăn, để ráo.','Chuẩn bị '+m[1]+'.',m[2],'Nêm muối, nước tương hoặc nước mắm chay vừa ăn, dùng nóng.']});
 });
-fillTo(vegCand,720);
+/* Unverified automatically generated dishes excluded. */
 /* ---------- CANH, SÚP: 288 món ---------- */
 const SOUP_BASE=VEG.filter((v,i)=>i%2===0).slice(0,36);
 const SOUP_PRO=[['tôm',60],['thịt bằm',60],['đậu hũ',80],['trứng',1],['cua đồng',70],['hến',70],['cá basa',90],['gà',90]];
@@ -539,7 +539,7 @@ for(let k=0;k<SOUP_PRO.length;k++){
     });
   }
 }
-fillTo(soupCand,288);
+/* Unverified automatically generated dishes excluded. */
 /* ---------- THỊT, TRỨNG, ĐẬU PHỤ: 144 món ---------- */
 const MEAT_ITEMS=[['thịt ba chỉ','thit','Nam',90],['thịt nạc vai','thit','Bắc',100],['sườn heo','thit','Cả 3 miền',110],['thịt bò','thit','Cả 3 miền',100],['bắp bò','thit','Bắc',110],['gà ta','thit','Cả 3 miền',120],['ức gà','thit','Cả 3 miền',110],['vịt','thit','Nam',120],['thịt heo bằm','thit','Cả 3 miền',90],['thịt bò bằm','thit','Cả 3 miền',90],['giò heo','thit','Nam',120],['tai heo','thit','Bắc',90],['lòng gà','thit','Bắc',90],['gan heo','thit','Cả 3 miền',90],['thịt dê','thit','Trung',110],['sườn bò','thit','Trung',120],['cánh gà','thit','Cả 3 miền',120],['đùi gà','thit','Cả 3 miền',120],['trứng gà','trung','Cả 3 miền',1],['trứng vịt','trung','Nam',1],['trứng cút','trung','Cả 3 miền',4],['đậu hũ trắng','dau','Cả 3 miền',90],['đậu hũ chiên','dau','Cả 3 miền',90],['đậu phụ non','dau','Bắc',90]];
 const MEAT_M={
@@ -554,7 +554,7 @@ for(let k=0;k<8;k++)MEAT_ITEMS.forEach((it,i)=>{
     method:cap(m[0]),extra:m[1],veg:it[1]==='dau',time:'Chuẩn bị 12 phút · Nấu '+m[3]+' phút',diff:'Dễ',
     steps:['Sơ chế '+it[0]+', cắt miếng vừa ăn hoặc chuẩn bị theo món.','Ướp hoặc chuẩn bị '+m[1]+' cùng muối, tiêu, nước mắm hoặc nước tương.','Chế biến: '+m[2],'Nêm lại vừa ăn, dùng nóng với cơm.']});
 });
-fillTo(meatCand,144);
+/* Unverified automatically generated dishes excluded. */
 /* ---------- MÓN NHẸ VÀ MÓN PHỤ: 72 món ---------- */
 const lightCand=[];
 const GOI_BASE=[['đu đủ xanh','Cả 3 miền'],['xoài xanh','Nam'],['cóc','Nam'],['dưa leo','Cả 3 miền'],['bắp cải','Bắc'],['hoa chuối','Cả 3 miền'],['rau càng cua','Nam'],['bông súng','Nam'],['ngó sen','Nam'],['cà rốt','Cả 3 miền'],['gà xé','Cả 3 miền'],['tôm','Nam']];
@@ -583,7 +583,7 @@ const ROLL_BASE=[['đậu hũ','Cả 3 miền'],['tôm','Nam'],['thịt heo lu�
       steps:['Chuẩn bị '+b[0]+' chín vừa ăn, rau sống rửa sạch, bún trụng qua nước sôi.','Làm ẩm bánh tráng, xếp rau, bún và '+b[0]+'.','Cuốn chặt tay, cắt đôi nếu cuốn lớn.','Chấm nước mắm chua ngọt, tương đậu hoặc mắm nêm tùy khẩu vị.']});
   });
 });
-fillTo(lightCand,72);
+/* Unverified automatically generated dishes excluded. */
 
 /* ---------- MÓN NHẸ BỔ SUNG: gỏi/nộm, đồ chua, đậu hũ/trứng/nấm, rau chấm, cuốn ---------- */
 function lightDish(n,r,ing,q,type,method,extra,opts){
