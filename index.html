@@ -2243,6 +2243,32 @@ function isCulinaryDailyOk(x){
 function isLightSoup(x){
   return /\b(cải|bầu|bí|mướp|rau ngót|mồng tơi|chua|dền|rau đay|cà chua|đậu hũ)\b/i.test(x.n);
 }
+// Lịch sử gợi ý độc lập với lịch sử bấm “Nấu ngay”.
+const suggestionKey='hnag-suggestions-v1';
+const recentSuggestions=new Map();
+try{
+  const saved=JSON.parse(localStorage.getItem(suggestionKey)||'{}');
+  for(const group of SLOT_GROUPS){
+    if(Array.isArray(saved[group]))recentSuggestions.set(group,saved[group].slice(-20));
+  }
+}catch{}
+function suggestionName(x){
+  return x.n.replace(/ nhạt$/i,'');
+}
+function isBraisedFish(x){
+  return x.isKho||(/^cá /i.test(x.n)&&/ kho( |$)/i.test(x.n));
+}
+function freshChoices(indices,group){
+  const shown=recentSuggestions.get(group)||[];
+  const fresh=indices.filter(i=>!shown.includes(suggestionName(D[i])));
+  return fresh.length?fresh:indices;
+}
+function rememberSuggestion(group,index){
+  const limit=group==='Món mặn'?20:5;
+  const shown=recentSuggestions.get(group)||[];
+  recentSuggestions.set(group,[...shown,suggestionName(D[index])].slice(-limit));
+  try{localStorage.setItem(suggestionKey,JSON.stringify(Object.fromEntries(recentSuggestions)))}catch{}
+}
 function smartPick(groupName,existingIdxs,avoidNames){
   const existing=existingIdxs.filter(i=>i!==null&&i!==undefined).map(i=>D[i]);
   const exIngs=existing.map(x=>x.ing);
@@ -2255,11 +2281,17 @@ function smartPick(groupName,existingIdxs,avoidNames){
 
   const base=D.map((x,i)=>i).filter(i=>D[i].menuGroup===groupName&&!avoidNames.includes(D[i].n));
   let clean=base.filter(i=>isCulinaryDailyOk(D[i]));
+  if(!clean.length)clean=base;
+  clean=freshChoices(clean,groupName);
+  const cutoff=Date.now()-7*864e5;
+  const cooked=new Set(hist().filter(x=>x.t>cutoff).map(x=>x.n));
+  const uncooked=clean.filter(i=>!cooked.has(D[i].n));
+  if(uncooked.length)clean=uncooked;
   if(groupName==='Món mặn'){
-    const isFish=x=>!!x.fish||x.isKho||/^cá\b/i.test(String(x.ing||'').trim());
-    const wantFish=Math.random()<0.6;
-    const sub=clean.filter(i=>isFish(D[i])===wantFish);
-    if(sub.length)clean=sub;
+    // Chỉ rút nhóm một lần. Các bước cân đối tiếp theo giữ nguyên nhóm.
+    const wantBraisedFish=Math.random()<0.60;
+    const matching=clean.filter(i=>isBraisedFish(D[i])===wantBraisedFish);
+    if(matching.length)clean=matching;
   }
   if(groupName==='Món canh'){
     const mainIng=existing.map(x=>x.ing).join(' ');
@@ -2288,20 +2320,6 @@ function smartPick(groupName,existingIdxs,avoidNames){
   let preferred=bal;
   const mainDish=existing.find(x=>x.menuGroup==='Món mặn');
   const lightDishNow=existing.find(x=>x.menuGroup==='Món nhẹ');
-  if(groupName==='Món mặn'){
-    // Cá đã gộp vào mặn: cân đối cá/hải sản, thịt và trứng để không quay toàn cá kho
-    const sea=preferred.filter(i=>D[i].cat==='sea');
-    const egg=preferred.filter(i=>/^trứng/i.test(D[i].ing));
-    const meat=preferred.filter(i=>D[i].cat!=='sea'&&!/^trứng/i.test(D[i].ing));
-    const roll=Math.random();
-    let catPool=roll<0.42?sea:(roll<0.87?meat:egg);
-    if(catPool===sea&&sea.length){
-      const khoPool=sea.filter(i=>D[i].isKho);
-      const otherSea=sea.filter(i=>!D[i].isKho);
-      catPool=(Math.random()<0.55&&khoPool.length)?khoPool:(otherSea.length?otherSea:khoPool);
-    }
-    if(catPool.length)preferred=catPool;
-  }
   if(groupName==='Món nhẹ'&&mainDish){
     const richMain=isHighSodium(mainDish)||['kho','rim','chien','nuong','rang'].includes(baseMethod(mainDish))||/ba chỉ|giò heo|vịt/.test(mainDish.ing);
     const lr=Math.random();
@@ -2349,21 +2367,11 @@ function smartPick(groupName,existingIdxs,avoidNames){
   }
 
   const noSaltyFallback=hasSalty&&(groupName==='Món nhẹ'||groupName==='Món canh')?noIng.filter(i=>!isHighSodium(D[i])):[];
-  const tiers=[
-    preferred.filter(i=>!recent(D[i].n)),
-    preferred,
-    noSaltyFallback.filter(i=>!recent(D[i].n)),
-    noSaltyFallback,
-    noAroma.filter(i=>!recent(D[i].n)),
-    noAroma,
-    noMethod.filter(i=>!recent(D[i].n)),
-    noMethod,
-    noIng.filter(i=>!recent(D[i].n)),
-    noIng,
-    pool
-  ];
-  const chosen=tiers.find(t=>t.length);
-  return chosen?chosen[Math.floor(Math.random()*chosen.length)]:null;
+  const chosen=[preferred,noSaltyFallback,noAroma,noMethod,noIng,pool].find(t=>t.length);
+  if(!chosen)return null;
+  const index=chosen[Math.floor(Math.random()*chosen.length)];
+  rememberSuggestion(groupName,index);
+  return index;
 }
 function suggest(){
   menu=[null,null,null,null];
