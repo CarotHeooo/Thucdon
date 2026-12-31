@@ -1960,6 +1960,89 @@ const CA_KHO_BO_SUNG_24=[
 ];
 fillTo(CA_KHO_BO_SUNG_24,CA_KHO_BO_SUNG_24.length);
 
+/* Món cơm nhà: tên, nguyên liệu chính, nguyên liệu phụ, phút nấu, cách làm */
+function addFamilyDishes(cat,g,q,rows){
+  for(const [n,ing,extra,minutes,recipe,portion=q] of rows){
+    const method=n.match(/ (kho|rim|chiên|hấp|xào|nướng|rang|om|hầm|luộc|trộn|áp chảo)(?= |$)/i);
+    addDish({n,ing,extra,q:portion,g,cat,r:'Cả 3 miền',veg:g==='Món chay',
+      method:method?cap(method[1]):cat==='soup'?'Nấu':'Xào',
+      time:'Chuẩn bị 15 phút · Nấu '+minutes+' phút',
+      steps:recipe.split('|').map(s=>s+'.')});
+  }
+}
+addFamilyDishes('meat','Món mặn',100,[
+['Gà rang lá chanh','thịt gà','lá chanh, hành tím, nước mắm',25,'Chặt gà nhỏ, ướp hành và nước mắm|Rang săn, đậy vung đến khi chín kỹ rồi mở nắp đảo khô, rắc lá chanh thái chỉ'],
+['Gà xào hạt điều','ức gà','hạt điều rang, ớt chuông, dầu hào',12,'Cắt gà và ớt hình hạt lựu|Xào gà chín kỹ, thêm ớt và dầu hào, đảo cùng hạt điều trước khi tắt bếp'],
+['Cánh gà chiên nước mắm','cánh gà','tỏi, đường, nước mắm',25,'Thấm khô cánh gà, chiên vàng đến khi chín tận xương|Phi tỏi, đun sánh mắm đường rồi đảo cánh gà cho phủ đều'],
+['Gà kho nghệ','thịt gà','nghệ tươi, hành tím, nước mắm',30,'Ướp gà với nghệ giã và nước mắm|Phi hành, đảo săn gà, thêm ít nước rồi kho chín mềm'],
+['Gà hấp cải thìa','đùi gà','cải thìa, gừng, nước tương',30,'Ướp đùi gà với gừng và nước tương|Hấp chín kỹ, thêm cải thìa vào hấp cùng 3 phút cuối'],
+['Gà xào sả ớt','thịt gà','sả, ớt, nước mắm',18,'Thái mỏng gà, băm sả ớt|Phi sả ớt, xào gà chín kỹ rồi nêm mắm'],
+['Gà nướng mật ong','đùi gà','mật ong, tỏi, nước tương',35,'Ướp gà với tỏi và nước tương|Nướng ở 190°C đến khi tâm thịt đạt 74°C, phết mật ong trong 5 phút cuối'],
+['Gà om nấm hương','thịt gà','nấm hương, hành khô, nước tương',30,'Ngâm mềm nấm, bỏ chân, cắt đôi|Phi hành, xào săn gà, thêm nấm, nước tương và nước nóng, om chín mềm'],
+['Vịt om sấu','thịt vịt','sấu, sả, gừng, nước mắm',45,'Chặt vịt, ướp gừng sả và mắm|Đảo săn, thêm nước và sấu, om mềm rồi dầm sấu vừa chua'],
+['Bò xào thiên lý','thịt bò','hoa thiên lý, tỏi, dầu hào',8,'Thái bò ngang thớ, nhặt rửa hoa|Phi tỏi, xào nhanh bò rồi trút ra, xào hoa vừa chín và đảo lại cùng bò và dầu hào'],
+['Bò xào lá lốt','thịt bò','lá lốt, tỏi, nước mắm',7,'Ướp bò thái mỏng với tỏi và mắm|Xào bò lửa lớn đến chín, đảo cùng lá lốt thái sợi'],
+['Bò xào khổ qua','thịt bò','khổ qua, tỏi, nước tương',10,'Bỏ ruột khổ qua, thái lát mỏng|Xào bò với tỏi rồi để riêng, xào khổ qua chín giòn, cho bò lại và nêm tương'],
+['Bò lúc lắc','thăn bò','ớt chuông, hành tây, dầu hào',10,'Cắt bò thành khối, ướp dầu hào|Áp chảo các mặt, thêm hành tây và ớt chuông cắt vuông, đảo đến chín'],
+['Bò hầm tiêu xanh','bắp bò','tiêu xanh, cà rốt, nước dừa, muối',70,'Cắt bò miếng vuông, ướp muối và tiêu đập dập|Xào săn rồi hầm nước dừa, thêm cà rốt trong 15 phút cuối'],
+['Bò cuốn lá lốt nướng','thịt bò băm','lá lốt, sả, tiêu, nước mắm',15,'Trộn bò với sả băm, tiêu và mắm|Cuốn từng phần trong lá lốt, nướng trở đều đến khi nhân chín kỹ'],
+['Bò xào bông hẹ','thịt bò','bông hẹ, tỏi, dầu hào',8,'Cắt bông hẹ thành khúc, thái bò mỏng|Xào bò với tỏi, thêm bông hẹ và dầu hào, đảo chín tới'],
+['Bò xào măng trúc','thịt bò','măng trúc luộc chín, tỏi, hành lá, nước mắm',12,'Chẻ măng thành sợi, thái bò mỏng|Phi tỏi xào bò rồi để riêng, xào măng thấm mắm, đảo lại với bò và hành'],
+['Bò áp chảo sốt tiêu đen','thăn bò','tiêu đen, bơ, tỏi, dầu hào',12,'Thấm khô bò rồi áp chảo hai mặt đến chín, để nghỉ|Đun bơ tỏi cùng tiêu, dầu hào và chút nước, rưới lên bò thái lát'],
+['Sườn xào chua ngọt','sườn heo','giấm, đường, nước mắm, tỏi',35,'Chần sườn rồi chiên vàng hai mặt|Phi tỏi, thêm giấm đường, mắm và ít nước, rim sườn chín mềm đến khi sốt bám đều'],
+['Sườn kho thơm','sườn heo','thơm, hành tím, nước mắm',40,'Chặt sườn, ướp hành và mắm|Đảo săn, thêm nước kho mềm rồi cho thơm thái lát vào kho thêm 10 phút'],
+['Ba chỉ cuộn nấm kim châm nướng','thịt ba chỉ','nấm kim châm, nước tương, mè rang',20,'Cắt gốc nấm, chia bó nhỏ và cuộn bằng ba chỉ thái mỏng|Phết tương, nướng trở đều cho thịt và nấm chín kỹ, rắc mè'],
+['Thịt heo xào mắm ruốc','thịt ba chỉ','mắm ruốc, sả, ớt, đường',20,'Thái nhỏ thịt, pha mắm ruốc với nước và đường|Rang thịt ra mỡ, thêm sả ớt băm rồi xào với mắm đến khô'],
+['Thịt heo luộc cuốn bánh tráng','thịt heo','bánh tráng, rau sống, dưa leo, mắm nêm',35,'Luộc thịt chín kỹ, để nguội và thái mỏng|Rửa sạch rau, thái dưa thành thanh, cuốn cùng thịt và chấm mắm nêm'],
+['Thịt băm rang riềng','thịt heo băm','riềng, hành khô, nước mắm',15,'Giã nhỏ riềng, băm hành|Phi hành và riềng cho thơm, thêm thịt đảo tơi, nêm mắm và rang chín vàng'],
+['Thịt kho củ cải trắng','thịt ba chỉ','củ cải trắng, nước màu, nước mắm',40,'Ướp thịt với nước màu và mắm|Kho thịt với nước nóng 20 phút, thêm củ cải cắt khối rồi kho mềm'],
+['Thịt viên hấp trứng muối','thịt heo băm','lòng đỏ trứng muối, hành lá, tiêu',25,'Trộn thịt với hành và tiêu rồi vo viên|Ấn một miếng lòng đỏ lên mỗi viên, hấp đến khi nhân chín kỹ'],
+['Thịt heo xào kim chi','thịt heo','kim chi cải thảo, hành tây, mè rang',15,'Thái mỏng thịt và hành tây|Xào thịt chín, thêm hành và kim chi, đảo cho ráo rồi rắc mè'],
+]);
+addFamilyDishes('sea','Món mặn',100,[
+['Tôm rang muối Hong Kong','tôm sú','tỏi, bột xù, muối, ớt',15,'Rút chỉ tôm, thấm khô và chiên chín|Rang bột xù với tỏi phi, muối và ớt rồi xóc cùng tôm'],
+['Tôm rim nước dừa','tôm đất','nước dừa, hành tím, nước mắm',20,'Làm sạch tôm, ướp mắm và hành|Đảo tôm săn, thêm nước dừa và rim cạn'],
+['Tôm xào măng tây','tôm','măng tây, tỏi, dầu hào',10,'Bóc vỏ và rút chỉ tôm, bỏ gốc già măng tây|Phi tỏi, xào tôm chuyển màu rồi thêm măng và dầu hào, đảo chín'],
+['Tôm chiên trứng muối','tôm sú','lòng đỏ trứng muối, bơ, bột bắp',18,'Hấp chín lòng đỏ rồi nghiền, bóc vỏ tôm và rút chỉ|Áo tôm bằng bột bắp, chiên chín rồi đảo với bơ và lòng đỏ'],
+['Mực xào dứa','mực ống','dứa, cà chua, cần tây, nước mắm',10,'Làm sạch mực và cắt khoanh|Xào cà chua với dứa, thêm mực và mắm, đảo chín rồi cho cần tây'],
+['Mực nhồi thịt hấp','mực ống','thịt heo băm, mộc nhĩ, tiêu, nước mắm',25,'Trộn thịt với mộc nhĩ băm, tiêu và mắm|Nhồi lỏng vào mực đã làm sạch, ghim miệng rồi hấp chín kỹ phần nhân'],
+['Mực chiên giòn','mực ống','bột chiên giòn, chanh',12,'Cắt khoanh mực, thấm khô và nhúng bột pha theo hướng dẫn|Chiên từng mẻ đến khi chín vàng, để ráo và dùng với chanh'],
+['Cá hồi áp chảo sốt cam','phi lê cá hồi','cam, bơ, muối',15,'Ướp cá với muối, áp chảo chín hai mặt|Đun nước cam với bơ đến hơi sánh rồi rưới lên cá'],
+['Cá chẽm hấp xì dầu','cá chẽm','gừng, hành lá, xì dầu',22,'Khứa cá đã làm sạch, nhét gừng thái sợi vào bụng|Rưới xì dầu, hấp đến khi thịt cá chín dễ tách rồi thêm hành lá'],
+]);
+addFamilyDishes('veg','Món rau xào',100,[
+['Đọt su su xào tỏi','đọt su su','tỏi, dầu ăn, muối',6,'Tước xơ đọt su su, bẻ khúc|Phi tỏi, xào rau lửa lớn với muối đến chín giòn'],
+['Bông bí xào tỏi','bông bí','tỏi, dầu ăn, muối',5,'Tước cuống bông, bỏ nhụy, rửa và để ráo|Phi tỏi, xào cuống trước rồi thêm hoa và muối, đảo nhẹ'],
+['Cải ngồng xào gừng','cải ngồng','gừng, dầu mè, muối',7,'Chẻ đôi cọng lớn, thái gừng sợi|Xào gừng và cọng trước, thêm lá và muối, rưới dầu mè khi rau chín'],
+['Bắp cải xào miến','bắp cải','miến dong, hành lá, nước tương',10,'Ngâm mềm miến và cắt ngắn, thái sợi bắp cải|Xào bắp cải vừa mềm rồi cho miến, chút nước và nước tương vào đảo chín, thêm hành'],
+['Đậu que xào mè','đậu que','mè trắng, nước tương, dầu ăn',12,'Tước xơ đậu, cắt khúc và luộc chín|Xào nhanh với tương rồi rắc mè rang'],
+['Củ sen xào ớt chuông','củ sen','ớt chuông, gừng, nước tương',12,'Gọt và thái lát sen, chần sơ|Phi gừng, xào sen và ớt cắt miếng với nước tương đến chín'],
+['Bông cải xanh xào bắp non','bông cải xanh','bắp non, tỏi, muối',10,'Tách bông, chẻ bắp non và chần sơ|Phi tỏi, cho bắp và bông cải vào xào chín, nêm muối'],
+['Rau lang xào chao','rau lang','chao trắng, tỏi, dầu ăn',7,'Nhặt ngọn non, chần sơ rồi để ráo|Phi tỏi, thêm rau và chao tán nhuyễn, đảo đều đến chín'],
+['Mướp xào giá đỗ','mướp hương','giá đỗ, hành lá, muối',8,'Gọt và thái mướp, rửa sạch giá|Xào mướp vừa mềm, thêm giá và muối, đảo chín rồi rắc hành'],
+]);
+addFamilyDishes('soup','Món canh',100,[
+['Canh sườn hầm củ sen','sườn heo','củ sen, hành lá, muối',50,'Chần sườn, gọt sen và thái khoanh|Hầm sườn 25 phút, thêm sen nấu mềm, nêm muối và rắc hành'],
+['Canh gà hầm táo đỏ','thịt gà','táo đỏ, kỷ tử, gừng, muối',45,'Chặt gà, rửa táo và kỷ tử|Hầm gà cùng gừng và táo đến mềm, thêm kỷ tử và muối, đun thêm 5 phút'],
+['Canh nghêu nấu khế','nghêu','khế chua, cà chua, thì là',18,'Luộc nghêu sạch, bỏ con không mở, tách thịt và lọc nước|Đun nước nghêu với cà chua và khế thái lát, thêm thịt nghêu nấu chín rồi rắc thì là'],
+['Canh cải chua nấu bò','thịt bò','dưa cải chua, cà chua, tỏi, muối',20,'Xào bò thái mỏng với tỏi rồi để riêng|Xào dưa và cà chua, thêm nước đun mềm, cho bò vào đun chín và nêm muối'],
+['Canh bí xanh nấu mọc','bí xanh','giò sống, hành lá, nước mắm',18,'Gọt bí và thái lát, vo giò sống thành viên nhỏ|Thả mọc vào nước sôi, nấu chín kỹ rồi thêm bí, nêm mắm và hành khi bí mềm'],
+['Canh kim chi đậu hũ thịt heo','thịt heo','kim chi, đậu hũ non, hành lá',20,'Xào thịt thái lát với kim chi|Thêm nước đun chín thịt, cho đậu hũ cắt khối vào nấu thêm 5 phút rồi rắc hành'],
+['Canh cà chua trứng','trứng','cà chua, hành lá, nước mắm',10,'Đánh tan trứng, xào cà chua bổ múi|Thêm nước đun sôi, rót trứng thành dòng và khuấy nhẹ, nấu chín rồi nêm mắm và hành',1],
+['Canh khoai mỡ tôm khô','khoai mỡ','tôm khô, ngò gai, nước mắm',20,'Ngâm mềm tôm, gọt và nạo khoai|Nấu tôm lấy nước ngọt, cho khoai vào khuấy đến chín sánh, nêm mắm và ngò gai'],
+['Canh bắp bò nấu dứa','bắp bò','dứa, cà chua, rau răm, muối',40,'Thái bắp bò ngang thớ rồi ninh mềm|Thêm dứa và cà chua nấu thêm 8 phút, nêm muối và rắc rau răm'],
+]);
+addFamilyDishes('veg','Món chay',100,[
+['Đậu hũ kho nước dừa','đậu hũ','nước dừa, nước tương, tiêu',20,'Cắt đậu thành miếng và chiên vàng|Kho cùng nước dừa và tương đến sánh, rắc tiêu'],
+['Đậu hũ hấp nấm đông cô','đậu hũ non','nấm đông cô, gừng, nước tương',15,'Thái lát nấm tươi, cắt đậu miếng dày|Xếp nấm và gừng lên đậu, rưới tương và hấp chín'],
+['Đậu hũ chiên sốt me','đậu hũ','me chín, đường, nước tương',15,'Chiên vàng đậu, dầm me với nước nóng rồi lọc|Đun nước me với đường và tương, đảo đậu cho thấm sốt'],
+['Nấm đùi gà áp chảo mè','nấm đùi gà','mè rang, dầu ăn, nước tương',10,'Thái nấm dọc, khía nhẹ mặt lát|Áp chảo chín vàng hai mặt, thêm tương và rắc mè'],
+['Nấm rơm kho tiêu xanh','nấm rơm','tiêu xanh, nước tương, đường',18,'Gọt chân nấm, rửa sạch, bổ đôi|Đảo săn nấm, thêm tiêu đập dập, tương và đường, kho nhỏ lửa đến thấm'],
+['Tàu hũ ky kho thơm','tàu hũ ky','thơm, nước tương, tiêu',20,'Ngâm mềm tàu hũ ky khô rồi cắt khúc|Xào thơm thái lát, thêm tàu hũ ky, tương và ít nước, kho mềm rồi rắc tiêu'],
+['Mít non kho chay','mít non','nước dừa, nước tương, ớt',30,'Luộc mít non đã gọt, cắt miếng dày|Áp vàng hai mặt rồi kho với nước dừa, tương và ớt đến mềm'],
+['Cà tím nướng sốt mè','cà tím','mè rang, nước tương, dầu mè',25,'Châm nhẹ vỏ cà, nướng ở 200°C đến mềm|Bóc vỏ, xé dọc rồi rưới tương pha dầu mè và rắc mè rang'],
+['Sườn non chay rim sả','sườn non chay','sả, nước tương, đường, dầu ăn',15,'Ngâm mềm sườn chay, vắt ráo rồi chiên vàng|Phi sả băm, thêm tương, đường và ít nước, rim sườn cho thấm'],
+]);
 D.push(...NEW);
 /* Dọn dẹp các món ghép tổ hợp phi thực tế (AI-generated combos) khỏi thực đơn */
 function isUnrealisticDish(x){
