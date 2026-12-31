@@ -428,7 +428,7 @@ function lightDish(n,r,ing,q,type,method,extra,opts){
     veg:!!opts.veg,lightType:type,carb:!!opts.carb,salt:opts.salt||'',
     prov:opts.prov,season:opts.season||'Quanh năm',
     time:opts.time||(type==='chua'?'Chuẩn bị 15 phút · Nấu 0 phút':'Chuẩn bị 15 phút · Nấu 10 phút'),
-    diff:opts.diff||'Dễ',steps:stepsByType[type]||stepsByType.thanh};
+    template:type,diff:opts.diff||'Dễ',steps:stepsByType[type]||stepsByType.thanh};
 }
 const LIGHT2=[];
 const GOI2=[
@@ -1767,10 +1767,10 @@ const CA_KHO_BO_SUNG_24=[
     'Thêm nước sôi xâm xấp và kho lửa nhỏ 30 đến 35 phút.',
     'Khi nước sánh lại, rắc tiêu và hành lá.'
   ],{isKho:true,fish:'cá chép',prov:'Miền Bắc'}),
-  healthyDish('Cá kho bí ngồi','Món mặn','Bắc','sea','cá basa',120,'Kho','bí ngồi, hành tím, tiêu, nước màu, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Kết hợp lạ miệng giữa cá kho đậm đà và bí ngồi mềm ngọt.',[
+  healthyDish('Cá kho bí ngòi','Món mặn','Bắc','sea','cá basa',120,'Kho','bí ngòi, hành tím, tiêu, nước màu, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Kết hợp lạ miệng giữa cá kho đậm đà và bí ngồi mềm ngọt.',[
     'Cá cắt khúc, ướp nước mắm, nước màu, tiêu và hành tím 15 phút.',
-    'Bí ngồi rửa sạch, cắt khoanh dày.',
-    'Kho cá lửa nhỏ 15 phút cho săn thấm rồi xếp bí ngồi vào.',
+    'Bí ngòi rửa sạch, cắt khoanh dày.',
+    'Kho cá lửa nhỏ 15 phút cho săn thấm rồi xếp bí ngòi vào.',
     'Kho thêm 5 đến 7 phút đến khi bí vừa mềm và nước sánh.'
   ],{isKho:true,fish:'cá basa',prov:'Miền Bắc'}),
   healthyDish('Cá hồi kho tộ','Món mặn','Cả 3 miền','sea','cá hồi',120,'Kho','nước màu, nước mắm, tiêu, ớt, hành tím','Chuẩn bị 10 phút · Nấu 20 phút','Thịt cá hồi béo mềm giàu omega-3, kho cay nhẹ rất đưa cơm.',[
@@ -1910,6 +1910,20 @@ addDish({n:'Sườn cốt lết ram',ing:'sườn cốt lết',extra:'tỏi, hà
 D.push(...NEW);
 // Các tên gọi cùng món dùng chung công thức, kết quả tìm kiếm và lịch sử.
 const aliasesByDish=new Map([
+  ['Cá kho bí ngòi',['Cá kho bí ngồi']],
+  ['Dưa leo muối xổi',['Dưa chuột muối xổi']],
+  ['Gỏi cuốn tôm thịt',['Nem cuốn tôm thịt']],
+  ['Bánh tráng cuốn thịt luộc',['Cuốn thịt luộc rau sống','Thịt heo luộc cuốn bánh tráng']],
+  ['Gỏi bưởi tôm tươi',['Nộm bưởi tôm']],
+  ['Nộm củ cải cà rốt',['Gỏi cà rốt củ cải']],
+  ['Trứng hấp nấm kim châm',['Nấm kim châm hấp trứng']],
+  ['Trứng hấp đậu hũ',['Đậu hũ non hấp trứng']],
+  ['Đậu bắp luộc chấm chao nhạt',['Đậu bắp luộc chấm chao']],
+  ['Cá bống kho tiêu',['Cá bống kho tiêu kiểu miền Trung']],
+  ['Cá hồi kho tộ',['Cá hồi kho tộ nhạt']],
+  ['Cá rô kho tộ',['Cá rô kho tộ kiểu Bắc']],
+  ['Đậu hũ non hấp tương gừng',['Đậu hũ non sốt tương gừng']],
+  ['Gà kho nghệ',['Ức gà kho nghệ nhạt']],
   ['Khổ qua xào thịt bò',['Bò xào khổ qua','Bò xào mướp đắng']],
   ['Đậu hũ hấp nấm đông cô',['Đậu hũ non hấp nấm','Nấm hương hấp đậu hũ','Đậu hũ hấp nấm hương']]
 ]);
@@ -1958,7 +1972,7 @@ const REMOVED_LIST=[];
 const REMOVED_COUNT=(()=>{
   let c=0;
   for(let i=D.length-1;i>=OLD_COUNT;i--){
-    if(isUnrealisticDish(D[i])){REMOVED_LIST.push(D[i].n);D.splice(i,1);c++;}
+    if(canonicalNames.has(D[i].n)||isUnrealisticDish(D[i])){REMOVED_LIST.push(D[i].n);D.splice(i,1);c++;}
   }
   // Xóa trùng tên (chuẩn hóa dấu), giữ bản đầu tiên (ưu tiên bản gốc / đặc sản)
   const seenN=new Set();
@@ -1980,7 +1994,7 @@ function isFishOrSea(x){
 }
 function isPureVeg(x){
   if(/^(khổ qua xào trứng|bông cải xào thịt bò|mướp xào lòng gà|su su xào trứng|khổ qua xào thịt bò|thịt heo luộc cuốn chay|cá chiên cuốn chay|trứng chiên cuốn chay|tôm cuốn chay)$/i.test(x.n))return false;
-  if(/mắm nêm|ngâm mắm/i.test(x.n))return false;
+  if(/mắm nêm|ngâm mắm/i.test(x.n)||x.nonVeg)return false;
   return x.g==='Món chay'||(x.veg&&!isFishOrSea(x));
 }
 function isLightDish(x){
@@ -2045,6 +2059,69 @@ D.forEach(x=>{
   else {x.menuGroup='Món mặn';}
 });
 
+// Rà soát sau phân nhóm để cả tìm kiếm, chia sẻ và gợi ý dùng chung dữ liệu.
+const correctedRecipes=new Map([
+  ['Gỏi cuốn tôm thịt',['thịt heo, bánh tráng, bún, rau sống, nước chấm','Luộc chín riêng tôm và thịt. Bóc vỏ, chẻ đôi tôm và thái mỏng thịt.','Rửa rau, để ráo. Làm mềm bánh tráng, xếp rau, bún, thịt và tôm rồi cuốn chặt.']],
+  ['Bánh tráng cuốn thịt luộc',['bánh tráng, rau sống, dưa leo, nước chấm','Luộc thịt chín kỹ, để nguội rồi thái ngang thớ.','Rửa sạch rau, thái dưa leo thành thanh. Cuốn rau và thịt trong bánh tráng, dùng kèm nước chấm.']],
+  ['Trứng hấp nấm kim châm',['nấm kim châm, hành lá, tiêu, muối','Cắt bỏ gốc và rửa nấm, cắt ngắn. Đánh trứng với chút nước, muối và tiêu.','Trộn trứng, nấm và hành lá trong bát chịu nhiệt. Hấp đến khi trứng đông và nấm chín kỹ.']],
+  ['Trứng hấp đậu hũ',['đậu hũ non, hành lá, nước tương','Cắt đậu non thành miếng nhỏ, xếp trong bát. Đánh trứng với chút nước, lọc qua rây.','Rót trứng lên đậu. Hấp cách thủy đến khi trứng chín đều, thêm hành và nước tương.']],
+  ['Nấm đùi gà áp chảo',['tỏi, tiêu, nước tương, dầu ăn','Cắt nấm thành lát dọc, thấm khô.','Áp chảo với ít dầu đến chín vàng hai mặt. Thêm tỏi băm, nước tương và tiêu, đảo cho thấm.']],
+  ['Bò bía chay',['củ sắn (củ đậu), cà rốt, đậu hũ, bánh tráng, tương đậu','Bào sợi củ đậu và cà rốt, xào chín rồi để ráo. Chiên đậu hũ và thái sợi.','Cuốn nhân trong bánh tráng làm mềm và chấm tương đậu.']],
+  ['Bò bía mặn',['củ đậu, cà rốt, lạp xưởng, trứng, tôm khô, bánh tráng','Xào củ đậu và cà rốt thái sợi với tôm khô đã ngâm mềm. Nấu chín lạp xưởng rồi thái lát.','Chiên trứng chín, cắt sợi. Cuốn các nguyên liệu trong bánh tráng đã làm mềm.']],
+  ['Trứng luộc chấm muối tiêu',['muối, tiêu, chanh','Đặt trứng vào nồi, thêm nước ngập trứng. Luộc khoảng 10–12 phút kể từ khi sôi đến khi lòng đỏ chín.','Ngâm nước mát, bóc vỏ, bổ đôi rồi chấm muối tiêu chanh.']]
+]);
+for(const x of D){
+  const fix=correctedRecipes.get(x.n);
+  if(fix){x.extra=fix[0];x.steps=fix.slice(1);delete x.template}
+  if(x.n==='Tré Bình Định'){
+    x.steps=['Dùng tré thành phẩm từ cơ sở có kiểm soát an toàn thực phẩm. Không tự ủ thịt ở nhiệt độ phòng theo hướng dẫn rút gọn.','Tách tré thành sợi, dùng kèm rau sống và bánh tráng nướng.'];
+    x.ing='tré thành phẩm';x.extra='rau sống, bánh tráng nướng';x.method='Trộn';x.time='Chuẩn bị 10 phút';x.skipSuggestion=true;
+  }
+  if(x.n==='Cải thìa chần dầu hào nhạt')x.veg=false;
+  if(x.n==='Nấm đùi gà áp chảo')x.method='Áp chảo';
+  if(x.n==='Khổ qua xào trứng'){x.menuGroup='Món rau';x.g='Món rau xào';x.veg=false}
+  if(x.n==='Bò bía chay')x.ing='củ đậu';
+  if(x.n==='Bò bía mặn')x.ing='lạp xưởng';
+  if(x.n==='Sắn hấp'||x.n==='Măng tươi luộc chấm mắm tôm'){
+    x.steps=['Không dùng nguyên liệu sống hoặc sơ chế qua loa. Hướng dẫn sơ chế an toàn của món này đang được rà soát.'];
+    x.skipSuggestion=true;
+  }
+  if(x.template==='thanh'||x.template==='cuon'){
+    const additions=(x.n.toLowerCase().match(/tôm khô|tôm|mực|hải sản|cá cơm|thịt bò|thịt|trứng|tai heo|gà|vịt|bò khô|sứa|nấm [^,]+|đậu que|mít non|măng tươi/g)||[])
+      .filter(a=>!x.ing.includes(a)&&!x.extra.includes(a));
+    if(additions.length)x.extra=additions.join(', ')+', '+x.extra;
+    if(/măng tươi/.test(x.n)){x.ing='măng đã luộc kỹ, bỏ nước luộc';x.steps[0]='Dùng măng đã sơ chế an toàn và nấu chín kỹ, để ráo rồi thái sợi.'}
+    const toCook=x.n.toLowerCase().match(/tôm(?! khô)|mực|hải sản|thịt bò|thịt|trứng|tai heo|gà|vịt|nấm|đậu que|đậu đũa|đậu hà lan|mít non|cá cơm|bông cải|củ sen|măng tây|bầu|bí xanh/g);
+    if(toCook)x.steps[0]='Rửa sạch rau củ, để ráo. Nấu chín kỹ '+toCook.join(', ')+' rồi cắt vừa ăn trước khi trộn hoặc cuốn.';
+    if(x.n.includes('tôm khô'))x.steps.unshift('Rửa sạch tôm khô, ngâm mềm rồi xào chín và để nguội.');
+    if(x.n.includes('sứa'))x.steps.unshift('Chỉ dùng sứa thực phẩm đã sơ chế an toàn, làm theo hướng dẫn trên bao bì.');
+    if(x.n==='Cuốn diếp tôm thịt'){
+      x.extra='thịt heo, cải bẹ xanh, bún, hẹ, nước chấm';
+      x.steps=['Luộc chín tôm và thịt, bóc tôm, thái thịt. Chần hẹ và rửa sạch lá cải.','Dùng lá cải cuốn tôm, thịt và bún, buộc bằng hẹ rồi dọn với nước chấm.'];
+    }
+  }
+  if(x.template==='chua'){
+    x.steps[2]='Dùng hũ sạch, đậy kín và giữ lạnh với món ngâm giấm hoặc muối xổi. Với món lên men, cần công thức riêng có tỷ lệ muối và thời gian cụ thể.';
+    if(/muối chua|dưa cải muối|cà pháo muối kiểu/i.test(x.n))x.skipSuggestion=true;
+  }
+  if(x.template==='rau'&&!x.skipSuggestion){
+    const protein=x.n.match(/thịt bằm|tôm|trứng|nấm/);
+    x.steps=['Rửa sạch '+x.ing+', sơ chế và cắt vừa ăn.',x.method+' '+x.ing+' đến khi chín rồi để ráo.'];
+    if(x.n.includes('chấm trứng'))x.steps.push('Luộc chín trứng, bóc vỏ, dằm vào nước chấm rồi dùng kèm rau.');
+    else if(protein)x.steps[1]='Sơ chế '+protein[0]+', xếp cùng '+x.ing+' vào đĩa, nêm vừa ăn rồi hấp đến khi tất cả chín kỹ.';
+    else x.steps.push('Dùng kèm '+x.extra+'.');
+  }
+  if(x.template==='dam')x.steps[1]=x.method+' cho các nguyên liệu chín kỹ.';
+  if(x.template==='dam'&&/^Trứng/.test(x.n)){
+    if(x.n.includes('luộc'))x.steps=['Luộc trứng, làm nguội nhanh rồi bóc vỏ. Dùng trứng đã thanh trùng nếu ăn lòng đào.','Dọn kèm '+x.extra+'.'];
+    else if(x.n.includes('cuộn'))x.steps=['Đánh tan trứng. Làm chín riêng phần nhân cần nấu.','Tráng từng lớp trứng mỏng, thêm nhân và cuộn dần. Đun đến khi trứng chín hẳn trước khi cắt khoanh.'];
+    else if(x.n==='Trứng hấp vân')x.steps=['Đánh trứng rồi tráng mỏng. Trộn giò sống với nấm hương đã ngâm và cà rốt băm.','Phết nhân lên trứng, cuộn chặt, hấp cho nhân chín kỹ rồi thái khoanh.'];
+    else x.steps=['Đánh tan trứng. Chuẩn bị '+x.extra+'.','Trộn các nguyên liệu với trứng. '+x.method+' đến khi trứng và phần nhân chín kỹ.'];
+  }
+  x.nonVeg=/trứng|thịt|cá |tôm|mực|lòng gà|giò sống|mắm nêm|nước mắm(?! chay)/i.test(x.n+' '+x.extra.replace('giấm hoặc nước mắm','giấm'));
+  if(x.veg&&!x.nonVeg)x.extra=x.extra.replace('giấm hoặc nước mắm','giấm');
+}
+
 const MG_ORDER={'Món mặn':0,'Món nhẹ':1,'Món rau':2,'Món canh':3,'Món chay':4};
 D.sort((a,b)=>((MG_ORDER[a.menuGroup]??9)-(MG_ORDER[b.menuGroup]??9))||a.n.localeCompare(b.n,'vi'));
 
@@ -2058,9 +2135,9 @@ function toast(msg){
   clearTimeout(window.__t);window.__t=setTimeout(()=>t.classList.remove('show'),2200);
 }
 const activeNames=new Set(D.map(d=>d.n));
-function hist(){try{const h=JSON.parse(localStorage.getItem('hnag')||'[]');return Array.isArray(h)?h.filter(x=>x&&typeof x.n==='string'&&Number.isFinite(x.t))
+let sessionHistory=null;
+function hist(){if(sessionHistory)return sessionHistory.slice();try{const h=JSON.parse(localStorage.getItem('hnag')||'[]');return Array.isArray(h)?h.filter(x=>x&&typeof x.n==='string'&&Number.isFinite(x.t))
     .map(x=>({...x,n:canonicalNames.get(x.n)||x.n})).filter(x=>activeNames.has(x.n)):[]}catch(e){return[]}}
-function recent(name){return hist().some(x=>x.n===name&&Date.now()-x.t<7*864e5)}
 function ingFamily(ing){
   const s=normName(ing||'').trim();
   if(/\bnam\b/.test(s))return 'nam';
@@ -2077,37 +2154,6 @@ function ingFamily(ing){
   if(/\bkho qua\b/.test(s))return 'khoqua';
   if(/\bbi (do|xanh|dao)\b/.test(s))return 'bi';
   return s;
-}
-function dishFamilies(x){
-  const fams=new Set([ingFamily(x.ing)]);
-  const n=normName(x.n||'');
-  if(/\bnam\b/.test(n))fams.add('nam');
-  if(/\bdau (hu|phu)\b/.test(n))fams.add('dauhu');
-  if(/\btrung\b/.test(n))fams.add('trung');
-  if(/\btom\b/.test(n))fams.add('tom');
-  if(/\bmuc\b/.test(n))fams.add('muc');
-  return fams;
-}
-function hasSharedFamily(x,famSet){
-  for(const f of dishFamilies(x)){if(famSet.has(f))return true;}
-  return false;
-}
-function pickFromPool(pool,excludeNames,excludeIngs){
-  excludeNames=excludeNames||[];excludeIngs=excludeIngs||[];
-  const exFams=new Set(excludeIngs.map(ingFamily));
-  const avail=pool.filter(i=>!excludeNames.includes(D[i].n));
-  const tiers=[
-    avail.filter(i=>!recent(D[i].n)&&!hasSharedFamily(D[i],exFams)),
-    avail.filter(i=>!hasSharedFamily(D[i],exFams)),
-    avail.filter(i=>!recent(D[i].n)),
-    avail
-  ];
-  const chosen=tiers.find(t=>t.length);
-  return chosen?chosen[Math.floor(Math.random()*chosen.length)]:null;
-}
-function pick(groupName,excludeNames,excludeIngs){
-  const pool=D.map((x,i)=>i).filter(i=>D[i].menuGroup===groupName);
-  return pickFromPool(pool,excludeNames,excludeIngs);
 }
 function tagClass(g){
   if(g==='Món nhẹ')return 'tag light';
@@ -2191,15 +2237,6 @@ function baseMethod(x){
   if(/\brang\b/.test(m))return 'rang';
   return 'khac';
 }
-function dishAromatics(x){
-  const txt=(x.n+' '+(x.extra||'')).toLowerCase();
-  const res=[];
-  if(/\bsả\b/.test(txt))res.push('sa');
-  if(/\bgừng\b/.test(txt))res.push('gung');
-  if(/\bnghệ\b/.test(txt))res.push('nghe');
-  if(/\bcà chua\b/.test(txt))res.push('cachua');
-  return res;
-}
 function isCulinaryDailyOk(x){
   const n=String(x.n||'').toLowerCase();
   const ing=String(x.ing||'').toLowerCase();
@@ -2240,138 +2277,140 @@ function isCulinaryDailyOk(x){
   }
   return true;
 }
-function isLightSoup(x){
-  return /\b(cải|bầu|bí|mướp|rau ngót|mồng tơi|chua|dền|rau đay|cà chua|đậu hũ)\b/i.test(x.n);
-}
-// Lịch sử gợi ý độc lập với lịch sử bấm “Nấu ngay”.
+// Nhóm được rút trước, điểm cân bằng chỉ dùng để chọn món trong nhóm.
+const weights={fish:60,pork:15,poultry:10,seafood:10,beefEgg:5};
 const suggestionKey='hnag-suggestions-v1';
+const byName=new Map(D.map((x,i)=>[x.n,i]));
+function fishType(x){
+  const fish=(x.fish||x.ing).toLowerCase();
+  return fish.replace('cá giếc','cá diếc').replace('cá bống kèo','cá kèo')
+    .replace('cá rô đồng','cá rô').replace('cá nục chuối','cá nục')
+    .replace(/cá bống .+/,'cá bống').replace('cá trắm đen','cá trắm');
+}
+function mainCategory(x){
+  if(x.menuGroup!=='Món mặn')return null;
+  if(x.isKho||(/^cá /i.test(x.n)&&/ kho( |$)/i.test(x.n)))return 'fish';
+  if(x.cat==='sea'||/cá |tôm|mực/.test(x.ing))return 'seafood';
+  if(/gà|vịt/.test(x.ing))return 'poultry';
+  if(/bò|trứng/.test(x.ing))return 'beefEgg';
+  if(/thịt|sườn|chân giò|đậu hũ/.test(x.ing))return 'pork';
+  return null;
+}
+function ingredientSet(x){
+  const text=(x.n+' '+x.ing+' '+x.extra).toLowerCase()
+    .replace(/nấm đùi gà|đậu gà|rau càng cua|cà chua|bơ|mắm tôm/g,'');
+  const set=new Set([ingFamily(x.ing)]);
+  if(/nấm đùi gà/i.test(x.n))set.add('nam');
+  if(/đậu gà/i.test(x.ing)){set.delete('ga');set.add('dau-ga')}
+  const rules={heo:/heo|ba chỉ|ba rọi|sườn(?! chay)|thịt (bằm|băm|nạc)|giò sống/,ga:/gà/,vit:/vịt/,bo:/\sbò( |$)|^bò /,trung:/trứng/,tom:/tôm|tép/,muc:/mực/,ca:/cá /,nam:/nấm/,dauhu:/đậu hũ|đậu phụ/,cua:/cua/,ngheu:/ngao|nghêu/};
+  for(const [key,re] of Object.entries(rules))if(re.test(text))set.add(key);
+  return set;
+}
+function traits(x){
+  const method=baseMethod(x);
+  const name=x.n.toLowerCase();
+  return {group:mainCategory(x),species:fishType(x),ingredients:ingredientSet(x),method,
+    salty:isHighSodium(x)||/ngâm mắm|mắm nêm|muối chua|khô cá|mắm ruốc|chấm chao/.test(name),
+    sour:/chua|nấu sấu|lá giang|giấm|nấu khế|kim chi|muối xổi|nộm|gỏi (?!cuốn)/.test(name),
+    oily:['chien','rang','nuong'].includes(method)||/áp chảo|chiên|rán |ba chỉ/.test(name),
+    slow:cookMinutes(x)>25};
+}
+const profiles=D.map(traits);
 const recentSuggestions=new Map();
 try{
   const saved=JSON.parse(localStorage.getItem(suggestionKey)||'{}');
-  for(const group of SLOT_GROUPS){
-    if(Array.isArray(saved[group]))recentSuggestions.set(group,saved[group].slice(-20));
+  for(const [key,values] of Object.entries(saved)){
+    if(Array.isArray(values))recentSuggestions.set(key,values.map(n=>canonicalNames.get(n)||n).filter(n=>byName.has(n)).slice(-30));
   }
 }catch{}
-function suggestionName(x){
-  return x.n.replace(/ nhạt$/i,'');
+if(!recentSuggestions.has('fish')){
+  const mains=recentSuggestions.get('Món mặn')||[];
+  recentSuggestions.set('fish',mains.filter(n=>profiles[byName.get(n)].group==='fish').slice(-5));
 }
-function isBraisedFish(x){
-  return x.isKho||(/^cá /i.test(x.n)&&/ kho( |$)/i.test(x.n));
+function remember(key,index,limit){
+  const list=(recentSuggestions.get(key)||[]).filter(n=>n!==D[index].n);
+  recentSuggestions.set(key,[...list,D[index].n].slice(-limit));
 }
-function freshChoices(indices,group){
-  const shown=recentSuggestions.get(group)||[];
-  const fresh=indices.filter(i=>!shown.includes(suggestionName(D[i])));
-  return fresh.length?fresh:indices;
-}
-function rememberSuggestion(group,index){
-  const limit=group==='Món mặn'?20:5;
-  const shown=recentSuggestions.get(group)||[];
-  recentSuggestions.set(group,[...shown,suggestionName(D[index])].slice(-limit));
+function savePick(key,index){
+  remember(key,index,key==='Món mặn'?30:10);
+  if(profiles[index].group==='fish')remember('fish',index,5);
   try{localStorage.setItem(suggestionKey,JSON.stringify(Object.fromEntries(recentSuggestions)))}catch{}
-}
-function smartPick(groupName,existingIdxs,avoidNames){
-  const existing=existingIdxs.filter(i=>i!==null&&i!==undefined).map(i=>D[i]);
-  const exIngs=existing.map(x=>x.ing);
-  const exFams=new Set();
-  existing.forEach(x=>dishFamilies(x).forEach(f=>exFams.add(f)));
-  const exMethods=existing.map(x=>baseMethod(x));
-  const exAroma=existing.reduce((a,x)=>a.concat(dishAromatics(x)),[]);
-  const hasRich=exMethods.some(m=>['kho','rim','chien','nuong','sot'].includes(m));
-  const hasFriedOrGrill=exMethods.some(m=>['chien','nuong','rang'].includes(m));
-
-  const base=D.map((x,i)=>i).filter(i=>D[i].menuGroup===groupName&&!avoidNames.includes(D[i].n));
-  let clean=base.filter(i=>isCulinaryDailyOk(D[i]));
-  if(!clean.length)clean=base;
-  clean=freshChoices(clean,groupName);
-  const cutoff=Date.now()-7*864e5;
-  const cooked=new Set(hist().filter(x=>x.t>cutoff).map(x=>x.n));
-  const uncooked=clean.filter(i=>!cooked.has(D[i].n));
-  if(uncooked.length)clean=uncooked;
-  if(groupName==='Món mặn'){
-    // Chỉ rút nhóm một lần. Các bước cân đối tiếp theo giữ nguyên nhóm.
-    const wantBraisedFish=Math.random()<0.60;
-    const matching=clean.filter(i=>isBraisedFish(D[i])===wantBraisedFish);
-    if(matching.length)clean=matching;
-  }
-  if(groupName==='Món canh'){
-    const mainIng=existing.map(x=>x.ing).join(' ');
-    const noDupProtein=clean.filter(i=>{const p=String(D[i].extra||'').split(',')[0].trim();return !p||p==='hành'||p==='đậu hũ'||p==='nấm'||!mainIng.includes(p);});
-    if(noDupProtein.length)clean=noDupProtein;
-  }
-  const pool=clean.length?clean:base;
-
-  const hasSlow=existing.some(x=>cookMinutes(x)>=25);
-  const hasSalty=existing.some(x=>isHighSodium(x));
-
-  const noIng=pool.filter(i=>!hasSharedFamily(D[i],exFams));
-  const noMethod=noIng.filter(i=>(groupName==='Món rau'&&baseMethod(D[i])==='xao')||!exMethods.includes(baseMethod(D[i])));
-  const noAroma=noMethod.filter(i=>!dishAromatics(D[i]).some(a=>exAroma.includes(a)));
-
-  let bal=noAroma;
-  if(hasSalty&&(groupName==='Món nhẹ'||groupName==='Món canh')){
-    const lessSalty=bal.filter(i=>!isHighSodium(D[i]));
-    if(lessSalty.length)bal=lessSalty;
-  }
-  if(hasSlow){
-    const faster=bal.filter(i=>cookMinutes(D[i])<=20);
-    if(faster.length)bal=faster;
-  }
-
-  let preferred=bal;
-  const mainDish=existing.find(x=>x.menuGroup==='Món mặn');
-  const lightDishNow=existing.find(x=>x.menuGroup==='Món nhẹ');
-  if(groupName==='Món nhẹ'&&mainDish){
-    const richMain=isHighSodium(mainDish)||['kho','rim','chien','nuong','rang'].includes(baseMethod(mainDish))||/ba chỉ|giò heo|vịt/.test(mainDish.ing);
-    const lr=Math.random();
-    let types;
-    if(richMain)types=lr<0.50?['thanh']:(lr<0.65?['chua']:(lr<0.75?['rau']:['dam']));
-    else types=lr<0.35?['dam']:(lr<0.55?['cuon']:(lr<0.85?['thanh']:['rau']));
-    let byType=preferred.filter(i=>types.includes(lightTypeOf(D[i])));
-    if(byType.length)preferred=byType;
-    // Không trùng đạm chính: mặn cá thì nhẹ không thêm tôm/cá/gà; mặn trứng thì nhẹ không thêm trứng
-    let noDup=preferred;
-    if(mainDish.cat==='sea')noDup=preferred.filter(i=>!/(tôm|cá|mực|gà|thịt|vịt)/i.test(D[i].n+' '+D[i].ing));
-    else if(/^trứng/i.test(mainDish.ing))noDup=preferred.filter(i=>!/trứng/i.test(D[i].n+' '+D[i].ing));
-    else if(/đậu/.test(mainDish.ing))noDup=preferred.filter(i=>!/đậu hũ|đậu phụ/.test(D[i].n+' '+D[i].ing));
-    if(noDup.length)preferred=noDup;
-    if(richMain||['chien','nuong'].includes(baseMethod(mainDish))){
-      const notFried=preferred.filter(i=>baseMethod(D[i])!=='chien');
-      if(notFried.length)preferred=notFried;
-    }
-  }
-  if(groupName==='Món rau'){
-    const xaoVeg=preferred.filter(i=>baseMethod(D[i])==='xao');
-    const lightVeg=preferred.filter(i=>['luoc','hap'].includes(baseMethod(D[i])));
-    const friedCount=existing.filter(x=>['chien','nuong','rang'].includes(baseMethod(x))).length;
-    const mainFried=mainDish&&['chien','nuong','rang'].includes(baseMethod(mainDish));
-    if(friedCount>=2&&lightVeg.length)preferred=lightVeg;
-    else if(mainFried&&lightVeg.length&&Math.random()<0.55)preferred=lightVeg;
-    else if(lightDishNow&&lightTypeOf(lightDishNow)==='thanh'&&xaoVeg.length)preferred=xaoVeg;
-    else if(xaoVeg.length&&(!lightVeg.length||Math.random()<0.75))preferred=xaoVeg;
-    else if(lightVeg.length)preferred=lightVeg;
-  }else if(groupName==='Món canh'){
-    let soupPool=preferred;
-    if(lightDishNow&&['dam','cuon'].includes(lightTypeOf(lightDishNow))){
-      const noAnimal=soupPool.filter(i=>!/^(tôm|thịt bằm|cua đồng|hến)$/i.test(String(D[i].extra||'').split(',')[0].trim()));
-      if(noAnimal.length)soupPool=noAnimal;
-    }
-    if(lightDishNow&&['thanh','chua'].includes(lightTypeOf(lightDishNow))){
-      const notSour=soupPool.filter(i=>!/canh chua/i.test(D[i].n));
-      if(notSour.length)soupPool=notSour;
-    }
-    if(hasRich||hasSalty){
-      const lightS=soupPool.filter(i=>isLightSoup(D[i]));
-      if(lightS.length)soupPool=lightS;
-    }
-    preferred=soupPool;
-  }
-
-  const noSaltyFallback=hasSalty&&(groupName==='Món nhẹ'||groupName==='Món canh')?noIng.filter(i=>!isHighSodium(D[i])):[];
-  const chosen=[preferred,noSaltyFallback,noAroma,noMethod,noIng,pool].find(t=>t.length);
-  if(!chosen)return null;
-  const index=chosen[Math.floor(Math.random()*chosen.length)];
-  rememberSuggestion(groupName,index);
   return index;
+}
+const allIndices=D.map((_,i)=>i);
+const dailyPools=SLOT_GROUPS.map(g=>allIndices.filter(i=>D[i].menuGroup===g&&!D[i].skipSuggestion&&isCulinaryDailyOk(D[i])&&(g!=='Món mặn'||profiles[i].group)));
+function chooseGroup(pool,last,cookedMain){
+  const available=new Set(pool.map(i=>profiles[i].group));
+  const chances={...weights};
+  // Bớt lặp heo và gia cầm liên tiếp, giữ tổng xác suất và tỷ lệ dài hạn.
+  if(last==='pork'){chances.pork-=6;chances.poultry+=6}
+  if(last==='poultry'){chances.poultry-=9;chances.pork+=9}
+  if(cookedMain&&cookedMain!=='fish'){
+    // Giảm trọng số nguyên liệu vừa nấu, phân bổ lại trong 40% ngoài cá kho.
+    const removed=chances[cookedMain]*0.65;
+    const rest=40-chances[cookedMain];
+    for(const key of Object.keys(chances)){
+      if(key!=='fish'&&key!==cookedMain)chances[key]*=1+removed/rest;
+    }
+    chances[cookedMain]-=removed;
+  }
+  const groups=Object.keys(chances).filter(g=>available.has(g));
+  let roll=Math.random()*groups.reduce((sum,g)=>sum+chances[g],0);
+  const selected=groups.find(g=>(roll-=chances[g])<0)||groups[groups.length-1];
+  return pool.filter(i=>profiles[i].group===selected);
+}
+function balanceCost(i,others,previous){
+  const p=profiles[i];
+  let cost=0;
+  for(const j of others){
+    const other=profiles[j];
+    for(const f of p.ingredients)if(other.ingredients.has(f)){cost+=60;break}
+    if(p.salty&&other.salty)cost+=28;
+    if(p.oily&&other.oily)cost+=24;
+    if(p.sour&&other.sour)cost+=22;
+    if(p.method!=='khac'&&p.method===other.method)cost+=12;
+    if(p.slow&&other.slow)cost+=2;
+    if((p.salty||p.oily)&&D[j].menuGroup==='Món canh'&&(other.sour||other.oily))cost+=5;
+    if((other.salty||other.oily)&&D[i].menuGroup==='Món canh'&&(p.sour||p.oily))cost+=5;
+  }
+  if(previous&&previous.group!=='fish'&&p.group!=='fish'){
+    for(const f of p.ingredients)if(previous.ingredients.has(f)){cost+=6;break}
+  }
+  return cost;
+}
+function draw(key,indices,others,avoid){
+  const now=Date.now(),history=hist().filter(h=>now-h.t<7*864e5);
+  const blocked=new Set([...avoid,...history.map(h=>h.n)]);
+  const shown=recentSuggestions.get(key)||[];
+  const eligible=indices.filter(i=>!blocked.has(D[i].n));
+  if(!eligible.length)return null;
+  let pool=eligible.filter(i=>!shown.includes(D[i].n));
+  // Với nhóm nhỏ, lấy lại món lâu nhất trước, không bỏ qua lịch sử đã nấu.
+  if(!pool.length){
+    const first=shown.find(n=>eligible.includes(byName.get(n)));
+    pool=[byName.get(first)];
+  }
+  const previous=profiles[byName.get(shown[shown.length-1])];
+  if(key==='Món mặn'){
+    const fishHistory=recentSuggestions.get('fish')||[];
+    const species=new Set(fishHistory.map(n=>profiles[byName.get(n)].species));
+    const lastCooked=history.find(h=>now-h.t<2*864e5&&profiles[byName.get(h.n)].group);
+    const cooked=lastCooked&&profiles[byName.get(lastCooked.n)];
+    if(cooked?.group==='fish')species.add(cooked.species);
+    pool=pool.filter(i=>profiles[i].group!=='fish'||!species.has(profiles[i].species));
+    if(!pool.length)return null;
+    pool=chooseGroup(pool,previous?.group,cooked?.group);
+  }
+  const scores=pool.map(i=>balanceCost(i,others,previous));
+  const best=Math.min(...scores);
+  const options=pool.filter((_,k)=>scores[k]===best);
+  return savePick(key,options[Math.floor(Math.random()*options.length)]);
+}
+function smartPick(group,others,avoid){
+  return draw(group,dailyPools[SLOT_GROUPS.indexOf(group)],others,avoid);
+}
+function emptySlot(pos,veg){
+  return '<article class="card"><p>Không còn '+esc(veg?'món chay':SLOT_GROUPS[pos].toLowerCase())+' phù hợp ngoài lịch sử 7 ngày.</p></article>';
 }
 function suggest(){
   menu=[null,null,null,null];
@@ -2382,42 +2421,35 @@ function suggest(){
   renderMenu();
 }
 function renderMenu(){
-  $('menu').innerHTML=menu.filter(idx=>idx!==null&&idx!==undefined).map((idx,pos)=>card(idx,pos,false)).join('');
+  $('menu').innerHTML=menu.map((idx,pos)=>idx===null?emptySlot(pos,false):card(idx,pos,false)).join('');
 }
 function changeDish(pos){
   const others=menu.filter((v,i)=>i!==pos&&v!==null);
   const avoid=menu.filter(v=>v!==null).map(i=>D[i].n);
   const idx=smartPick(SLOT_GROUPS[pos],others,avoid);
-  if(idx!==null){menu[pos]=idx;renderMenu()}
+  if(idx!==null){menu[pos]=idx;renderMenu()}else toast('Chưa có món khác phù hợp trong 7 ngày này.')
+}
+const vegPools=[
+  allIndices.filter(i=>D[i].menuGroup==='Món chay'),
+  allIndices.filter(i=>['Món rau','Món nhẹ'].includes(D[i].menuGroup)),
+  allIndices.filter(i=>D[i].menuGroup==='Món canh')
+].map(pool=>pool.filter(i=>isPureVeg(D[i])&&!D[i].skipSuggestion));
+function vegPick(pos){
+  const others=vegMenu.filter((i,k)=>k!==pos&&i!==null);
+  return draw('veg'+pos,vegPools[pos],others,vegMenu.filter(i=>i!==null).map(i=>D[i].n));
 }
 function suggestVeg(){
-  const allVeg=D.map((x,i)=>i).filter(i=>isPureVeg(D[i]));
-  let vegMain=allVeg.filter(i=>D[i].menuGroup==='Món chay'&&!/^(Canh|Súp)\b/i.test(D[i].n)&&!/^(lá lốt|diếp cá|rau càng cua|hẹ|rong biển)$/i.test(D[i].ing));
-  const vegProtein=vegMain.filter(i=>D[i].ing!=='nấm mèo'&&/(đậu hũ|đậu phụ|nấm|đậu phộng|đậu xanh|đậu đen)/i.test(D[i].n+' '+D[i].ing));
-  if(vegProtein.length)vegMain=vegProtein;
-  const vegSoup=allVeg.filter(i=>(D[i].cat==='soup'||/^Canh\b/i.test(D[i].n))&&!/rau càng cua|diếp cá/i.test(D[i].n));
-  const vegSide=allVeg.filter(i=>D[i].cat==='veg'||D[i].cat==='light');
-  vegMenu=[];
-  [vegMain,vegSide,vegSoup].forEach(pool=>{
-    const idx=pickFromPool(pool.length?pool:allVeg,vegMenu.map(i=>D[i].n),vegMenu.reduce((a,i)=>a.concat([...dishFamilies(D[i])]),[]));
-    if(idx!==null)vegMenu.push(idx);
-  });
+  vegMenu=[null,null,null];
+  for(let pos=0;pos<3;pos++)vegMenu[pos]=vegPick(pos);
   renderVegMenu();
 }
 function changeVegDish(pos){
-  const allVeg=D.map((x,i)=>i).filter(i=>isPureVeg(D[i]));
-  const pools=[
-    allVeg.filter(i=>D[i].menuGroup==='Món chay'&&!/^(Canh|Súp)\b/i.test(D[i].n)),
-    allVeg.filter(i=>D[i].cat==='veg'||D[i].cat==='light'),
-    allVeg.filter(i=>D[i].cat==='soup'||/^Canh\b/i.test(D[i].n))
-  ];
-  const others=vegMenu.filter((_,i)=>i!==pos);
-  const idx=pickFromPool((pools[pos]&&pools[pos].length)?pools[pos]:allVeg,vegMenu.map(i=>D[i].n),others.reduce((a,i)=>a.concat([...dishFamilies(D[i])]),[]));
+  const idx=vegPick(pos);
   if(idx!==null){vegMenu[pos]=idx;renderVegMenu()}
+  else toast('Chưa có món khác phù hợp trong 7 ngày này.');
 }
 function renderVegMenu(){
-  const el=$('vegMenu');if(!el)return;
-  el.innerHTML=vegMenu.map((idx,pos)=>card(idx,pos,true)).join('');
+  $('vegMenu').innerHTML=vegMenu.map((idx,pos)=>idx===null?emptySlot(pos,true):card(idx,pos,true)).join('');
 }
 function dishArt(x){
   const bg={Bắc:'#DCE9DE',Trung:'#F6DFC8',Nam:'#FBE8B8','Cả 3 miền':'#E4EFE2'}[x.r]||'#E4EFE2';
@@ -2479,16 +2511,17 @@ function recipe(idx){
   +'<p>'+esc(x.flavor)+'</p>'
   +'<p>Nguyên liệu chính cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b>. Nguyên liệu phụ: '+esc(x.extra)+'.</p>'
   +'<p class="muted">Lượng gia vị trong các bước tính cho 4 người, tăng giảm theo số người và khẩu vị.</p><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>';
+  if(x.template)$('dlgBody').insertAdjacentHTML('beforeend','<p class="muted">Hướng dẫn chung theo nhóm món. Thời gian và lượng nguyên liệu là ước tính.</p>');
   if(x.reference)$('dlgBody').insertAdjacentHTML('beforeend','<p><a target="_blank" rel="noopener noreferrer" href="'+esc(x.reference)+'">Xem nguồn công thức ↗</a></p>');
   const dlg=$('dlg');
   if(!dlg.open)dlg.showModal();
   dlg.scrollTop=0;$('dlgBody').focus({preventScroll:true});
 }
 function eat(idx){
-  const x=D[idx],h=hist();
+  const x=D[idx],h=hist().filter(item=>item.n!==x.n&&Date.now()-item.t<7*864e5);
   h.unshift({n:x.n,t:Date.now()});
-  try{localStorage.setItem('hnag',JSON.stringify(h.slice(0,100)));toast('Đã chọn nấu: '+x.n)}
-  catch(e){toast('Đã chọn: '+x.n)}
+  try{localStorage.setItem('hnag',JSON.stringify(h));sessionHistory=null;toast('Đã chọn nấu: '+x.n)}
+  catch(e){sessionHistory=h;toast('Đã nhớ trong phiên này: '+x.n)}
 }
 function renderDishes(){
   const q=normName($('q').value.trim());
