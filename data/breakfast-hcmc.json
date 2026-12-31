@@ -46,7 +46,8 @@
       "banhcuonnamviet.com",
       "zalopay.vn",
       "hochiminh-vi.mypl.net"
-    ]
+    ],
+    "has_coordinates": true
   },
   "places": [
     {
@@ -72,7 +73,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ2bCMX1kvdTER4n03luVZ6l0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.791456,
+      "lng": 106.704941,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q1-02",
@@ -108,7 +112,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJSajYaAAvdTERtb7FckBkcv8?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.76262,
+      "lng": 106.682015,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q1-03",
@@ -138,7 +145,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJtVlD9wgvdTERP3sGNcdAeHs?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.76311,
+      "lng": 106.687071,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q1-04",
@@ -168,7 +178,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJAzMgQAAvdTERXb7axrTcz8k?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.767296,
+      "lng": 106.684786,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q1-05",
@@ -198,7 +211,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJPTZft3QvdTERjiY_RsehA-c?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.760867,
+      "lng": 106.691496,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q1-06",
@@ -228,7 +244,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA6NUv8ovdTER-Celq2MET6s?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.775089,
+      "lng": 106.69893,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q1-07",
@@ -258,7 +277,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA9NUagApdTER3c3WrnuG84U?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.788829,
+      "lng": 106.692926,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q1-08",
@@ -288,7 +310,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJEaazOp0vdTERDdDGfE1F_c0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.763071,
+      "lng": 106.695021,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q1-09",
@@ -318,7 +343,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJayTA-MwodTERRla9hPwCzLk?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.756057,
+      "lng": 106.655274,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q1-10",
@@ -348,7 +376,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJtfYXokEvdTERNmJPwhSRTqI?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.787873,
+      "lng": 106.702473,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q1-11",
@@ -378,7 +409,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJk3GIfs4odTERMlU9gfT-CQ0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.795024,
+      "lng": 106.69078,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q1-12",
@@ -408,7 +442,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDWWAoREvdTERh5mZwVO0Yqc?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.759226,
+      "lng": 106.692164,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q4-01",
@@ -433,7 +470,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJx0OyZNcvdTERWcrcX9jPUQ8?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.756842,
+      "lng": 106.700696,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q4-02",
@@ -467,7 +507,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8SQRfmkvdTERu5lWdkc7lT4?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.76423,
+      "lng": 106.706451,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q4-03",
@@ -497,7 +540,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJwxTROQAvdTERAyz-1QYwRH0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.757609,
+      "lng": 106.700999,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q4-04",
@@ -527,7 +573,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJkwtKOlwvdTERIiwq8FhCLM0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.760043,
+      "lng": 106.696078,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q4-05",
@@ -557,7 +606,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJNz0ptsQvdTERX92XG7DqNi0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.759667,
+      "lng": 106.706424,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q4-06",
@@ -587,7 +639,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ20_P228vdTERJiJjFQJ3k4w?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.765331,
+      "lng": 106.702232,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q4-07",
@@ -631,7 +686,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXTdw5X8vdTERWf6Saoh-Huc?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.765331,
+      "lng": 106.702232,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q4-08",
@@ -661,7 +719,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJx4SWYW8vdTERWIQr3e0xu78?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.76529,
+      "lng": 106.702535,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q4-09",
@@ -691,7 +752,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJwbyiZW4vdTERGztms7fQLig?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.759667,
+      "lng": 106.706424,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q4-10",
@@ -721,7 +785,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJd31jBh4vdTERjlNXvRM5zmk?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.760043,
+      "lng": 106.696078,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q5-01",
@@ -751,7 +818,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJg3oAgV8udTERZNvYB1m86BY?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.74811,
+      "lng": 106.654955,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q5-02",
@@ -781,7 +851,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJeUVh_UQvdTER8mWG7ZR5TqY?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.755776,
+      "lng": 106.662903,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q5-03",
@@ -811,7 +884,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJk9XaHfEudTERH_XlN1f8fls?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.755217,
+      "lng": 106.66457,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q5-04",
@@ -841,7 +917,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJY9slStkvdTERYO0HuGXismk?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.754142,
+      "lng": 106.665779,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q5-05",
@@ -871,7 +950,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJe01BYP4udTERB2YptitjxDU?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.753017,
+      "lng": 106.668565,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q5-06",
@@ -901,7 +983,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJERJF128vdTERj71c0eubky0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.752172,
+      "lng": 106.662136,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q5-07",
@@ -931,7 +1016,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJUUu_VjIvdTER7U1rPfFBa7s?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.749992,
+      "lng": 106.656984,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q5-08",
@@ -961,7 +1049,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ9_gWtAQvdTERm2AjKpI6sH8?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps & banhcuonnamviet.com"
+      "source": "Google Maps & banhcuonnamviet.com",
+      "lat": 10.757115,
+      "lng": 106.683336,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q5-09",
@@ -991,7 +1082,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ1xbp03gvdTERLHzvdW1h2fo?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.794192,
+      "lng": 106.67625,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q5-10",
@@ -1025,7 +1119,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ_8UzL84vdTERZu3GwM1E8LM?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.753985,
+      "lng": 106.668302,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q5-11",
@@ -1056,7 +1153,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJJ1Mg0xwvdTER1d4LG_5PHdI?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.753843,
+      "lng": 106.666264,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q5-12",
@@ -1086,7 +1186,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJw_awYWwvdTER7k7FKpP6728?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.754142,
+      "lng": 106.665779,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q7-01",
@@ -1116,7 +1219,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKe8XFu4ldTERM5NhMsqjd8Y?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps & Zalopay"
+      "source": "Google Maps & Zalopay",
+      "lat": 10.724093,
+      "lng": 106.728259,
+      "geo_precision": "photon_street"
     },
     {
       "id": "q7-02",
@@ -1141,7 +1247,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJH713M5kvdTERSadbbhPgULY?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.737761,
+      "lng": 106.729804,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q7-03",
@@ -1171,7 +1280,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ4X7XOwAldTERsk79J6N-B4s?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.746773,
+      "lng": 106.709361,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q7-04",
@@ -1201,7 +1313,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJpQzJ3cEldTERYRw_01jVwI4?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.743815,
+      "lng": 106.732584,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q7-05",
@@ -1231,7 +1346,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJHZ1QL-8vdTER2Hfx-CuP7VI?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.746773,
+      "lng": 106.709361,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q7-06",
@@ -1261,7 +1379,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJD_gfZQAldTERWiZIla_B2nU?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.72928,
+      "lng": 106.70611,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q7-07",
@@ -1291,7 +1412,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJUcgHZAAvdTERS7TDx26axnY?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.740141,
+      "lng": 106.709834,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q7-08",
@@ -1325,7 +1449,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJM5dXdgAvdTER1ibD3yxJ-2A?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.746773,
+      "lng": 106.709361,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q7-09",
@@ -1355,7 +1482,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJdzds6TcvdTERUEW0L0Z3Pv4?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.739248,
+      "lng": 106.718796,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q7-10",
@@ -1385,7 +1515,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJg39YWpQvdTERNTzhbQCMCFw?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.73365,
+      "lng": 106.708287,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q7-11",
@@ -1415,7 +1548,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ_7hSzQUvdTERablBCHFvhhM?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.74986,
+      "lng": 106.714255,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q7-12",
@@ -1457,7 +1593,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJTV9TVm4vdTERa-BUb66Q9hE?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps & MyPL"
+      "source": "Google Maps & MyPL",
+      "lat": 10.729185,
+      "lng": 106.719547,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q8-01",
@@ -1491,7 +1630,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJNxqU7UgvdTERi6rwi0pcsDA?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.74803,
+      "lng": 106.668981,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q8-02",
@@ -1521,7 +1663,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ5ToPyQAvdTER8Xh-jO03HmI?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.740722,
+      "lng": 106.685525,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q8-03",
@@ -1551,7 +1696,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJmYoI6_kvdTER1z02id8C98w?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.74396,
+      "lng": 106.655733,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q8-04",
@@ -1581,7 +1729,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJU82hLq0vdTERD1TAPoqRUG4?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.737604,
+      "lng": 106.676975,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q8-05",
@@ -1611,7 +1762,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJc3zVAk4udTERKSDIgqE4eJo?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.736737,
+      "lng": 106.661066,
+      "geo_precision": "photon_street"
     },
     {
       "id": "q8-06",
@@ -1645,7 +1799,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJbz4mb9MvdTER2-ZJeqaaLrY?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.831236,
+      "lng": 106.785363,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q8-07",
@@ -1675,7 +1832,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ40t4GlYudTER2IKbj5qejmY?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.75012,
+      "lng": 106.678314,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q8-08",
@@ -1715,7 +1875,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA91I818vdTER540VQ-_gGlE?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.744782,
+      "lng": 106.666282,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q8-09",
@@ -1745,7 +1908,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJV1muAAAvdTERJgyGUpOsblk?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.748145,
+      "lng": 106.685976,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q8-10",
@@ -1775,7 +1941,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJG-62VA0vdTERXCXGf0r3qyc?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.739521,
+      "lng": 106.675652,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q10-01",
@@ -1805,7 +1974,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJy22CMQAvdTERy9pSo87dJAk?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.763764,
+      "lng": 106.672483,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q10-02",
@@ -1835,7 +2007,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-atOpM8udTERYLNbbSfsMw0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.78137,
+      "lng": 106.662501,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q10-03",
@@ -1865,7 +2040,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ1yNaQeEudTERRfD_J64pOb8?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.764567,
+      "lng": 106.67363,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q10-04",
@@ -1895,7 +2073,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJb_2wFd4udTER7KbyhPMbiM8?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.75953,
+      "lng": 106.651625,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q10-05",
@@ -1925,7 +2106,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-7uFiN0udTERr8hWdGUMNGQ?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.766374,
+      "lng": 106.664971,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q10-06",
@@ -1955,7 +2139,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJhUlLnnIvdTERtxrJ7455xAc?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.767975,
+      "lng": 106.666313,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q10-07",
@@ -1991,7 +2178,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJYdNg1g8vdTER1z9jIptMbBU?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.762928,
+      "lng": 106.673021,
+      "geo_precision": "photon_street"
     },
     {
       "id": "q10-08",
@@ -2021,7 +2211,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJib9iFjIvdTERJ9erWZQgABo?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.763022,
+      "lng": 106.673648,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q10-09",
@@ -2051,7 +2244,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJi9WKuucudTERarOlDG6jQmg?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.767408,
+      "lng": 106.660308,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q10-10",
@@ -2081,7 +2277,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJAda9SnYvdTERCY9s3fNXbCQ?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-19",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.777008,
+      "lng": 106.681161,
+      "geo_precision": "photon_street"
     },
     {
       "id": "q3-01",
@@ -2111,7 +2310,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x317529006cb1cc3d:0x659681fa526db9f4?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.791087,
+      "lng": 106.687586,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q3-02",
@@ -2141,7 +2343,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752f218f22cc1d:0x5989fc3cc9f4d5b7?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.770279,
+      "lng": 106.681836,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q3-03",
@@ -2171,7 +2376,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752fc8b72c9945:0xcc8dbf4fe2bc91b5?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.769553,
+      "lng": 106.682701,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q3-04",
@@ -2207,7 +2415,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752f0024a5b31f:0xc4d7eaa7e174749e?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.769553,
+      "lng": 106.682701,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "pn-01",
@@ -2242,7 +2453,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x317528d68553a7bb:0x32a428f17fdf663d?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.796104,
+      "lng": 106.678936,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "pn-02",
@@ -2276,7 +2490,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x3175293d8a4b1007:0xdfa5a18f6fa5dcb4?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.801115,
+      "lng": 106.689277,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "pn-03",
@@ -2306,7 +2523,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x3175296e5dd4c37b:0x6c623e1818b23938?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.809452,
+      "lng": 106.678779,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "pn-04",
@@ -2348,7 +2568,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x3175295bab3ffab3:0x67b2ed6e726c957c?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.79545,
+      "lng": 106.675471,
+      "geo_precision": "photon_street"
     },
     {
       "id": "bt-01",
@@ -2378,7 +2601,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x317528c5fe5dc2ad:0x27419951a8cb5275?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.800532,
+      "lng": 106.693746,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "bt-02",
@@ -2409,7 +2635,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x317528c1b65e2df9:0x82d44d9e84b1375c?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.807648,
+      "lng": 106.697092,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "bt-03",
@@ -2439,7 +2668,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x317529e9cc051d69:0xc59f82f1f737ef7f?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.80705,
+      "lng": 106.698983,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "bt-04",
@@ -2469,7 +2701,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x317528c4bf0cae1f:0x88800dc43c5ba787?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.80478,
+      "lng": 106.689101,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "td-01",
@@ -2499,7 +2734,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x3175297f9364c935:0x99bc26efae84f1d9?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.859914,
+      "lng": 106.726093,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "td-02",
@@ -2533,7 +2771,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x3175270f74fbc115:0xd3350687ee0e769c?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.851505,
+      "lng": 106.755473,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "td-03",
@@ -2563,7 +2804,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x317527bdb8855691:0x7e125ea435c9c567?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.848489,
+      "lng": 106.754183,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "td-04",
@@ -2593,7 +2837,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x317527bfba1f54c5:0xabe3dc0fe3dc9d9b?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.651937,
+      "lng": 106.474925,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q6-01",
@@ -2623,7 +2870,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752f00398c2179:0x712cf25798c2d22c?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.749161,
+      "lng": 106.646274,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q6-02",
@@ -2653,7 +2903,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752f002ce99b1b:0xfc4a3629acd7fbe0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.749161,
+      "lng": 106.646274,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q6-03",
@@ -2683,7 +2936,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752f8aa4770acb:0xcdb8d24c82fa8fd?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.745194,
+      "lng": 106.638785,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q6-04",
@@ -2713,7 +2969,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752f984ae49dfb:0xd4026a92806bac26?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.967823,
+      "lng": 106.716685,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q11-01",
@@ -2749,7 +3008,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752fd1f7c7d93b:0x1171dfd3bda01bf9?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.762834,
+      "lng": 106.654595,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q11-02",
@@ -2779,7 +3041,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752ef2b51d8505:0x7109a6990e26a62c?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.757768,
+      "lng": 106.652853,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q11-03",
@@ -2809,7 +3074,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752f762d18603b:0x1ec50977a90d4e29?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.757975,
+      "lng": 106.652315,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q11-04",
@@ -2839,7 +3107,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752ef28ae9cfed:0xb21087460d0efd3a?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.76262,
+      "lng": 106.682015,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "tb-01",
@@ -2873,7 +3144,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752ecb9f4b45fb:0x2e65514e5b8c0f1b?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.788327,
+      "lng": 106.659671,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "tb-02",
@@ -2903,7 +3177,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x3175294240e46225:0xafe456bd6f670b89?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.797936,
+      "lng": 106.641758,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "tb-03",
@@ -2937,7 +3214,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752eb11126824f:0x31235282ae35608?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.786027,
+      "lng": 106.644717,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "tb-04",
@@ -2967,7 +3247,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752914ec5592b1:0xaa98b300b456e9d7?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.794359,
+      "lng": 106.642695,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "tp-01",
@@ -3001,7 +3284,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752ebc78cb8bb9:0x175418f99ae17cd6?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.775882,
+      "lng": 106.644083,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "tp-02",
@@ -3031,7 +3317,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752d0065b1025b:0xbc774eaf27547693?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.78082,
+      "lng": 106.633817,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "tp-03",
@@ -3061,7 +3350,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752b00207b9b99:0x839abb96a66966d7?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.794902,
+      "lng": 106.618715,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "tp-04",
@@ -3091,7 +3383,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752feb7f1f536f:0x77dd4c72395eaa96?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.772344,
+      "lng": 106.636172,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "btan-01",
@@ -3131,7 +3426,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752ba23fa4a7e7:0xbf2b243860d8b55a?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.797994,
+      "lng": 106.604426,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "btan-02",
@@ -3161,7 +3459,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752d003a5c2243:0x27e012fb5be20eff?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.877884,
+      "lng": 106.801567,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "btan-03",
@@ -3191,7 +3492,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752d0025456827:0x4e2b6c2c8531d7eb?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.744399,
+      "lng": 106.613166,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "btan-04",
@@ -3221,7 +3525,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752de9199fda21:0x9574ecda6dea168c?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.751446,
+      "lng": 106.61364,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "gv-01",
@@ -3251,7 +3558,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x317529a5f342d3b7:0xfdb185967a9d56f9?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.83995,
+      "lng": 106.661247,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "gv-02",
@@ -3281,7 +3591,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752f93071977eb:0xcd370aef79d62d92?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.838904,
+      "lng": 106.667305,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "gv-03",
@@ -3315,7 +3628,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x317528faa7f20cfb:0xe2f2ec7906bb8531?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.82203,
+      "lng": 106.688533,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q12-01",
@@ -3345,7 +3661,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752bcfcc35f567:0x4461c7274e674462?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.826651,
+      "lng": 106.618849,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q12-02",
@@ -3375,7 +3694,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x317529060b9fda2d:0x688e7e7a4746ef1d?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.864974,
+      "lng": 106.640859,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "q12-03",
@@ -3405,7 +3727,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752bd5590b705f:0xd5784091241e4382?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.837892,
+      "lng": 106.630335,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "hm-01",
@@ -3435,7 +3760,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752ba3488bfd77:0x5b3056a54a4a4395?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.921027,
+      "lng": 106.588572,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "hm-02",
@@ -3465,7 +3793,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752bfce816b525:0x4262b6992f606647?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.883976,
+      "lng": 106.595832,
+      "geo_precision": "photon_street"
     },
     {
       "id": "hm-03",
@@ -3505,7 +3836,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752b0955a765cd:0x5d188efa0dbbfe06?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.88427,
+      "lng": 106.59831,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "bc-01",
@@ -3535,7 +3869,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752f64bec84459:0x36273a3f1bdf0c03?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.692544,
+      "lng": 106.646909,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "bc-02",
@@ -3565,7 +3902,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752f0003be720f:0x6154f8d96c15eb7a?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.73087,
+      "lng": 106.688904,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "nb-01",
@@ -3595,7 +3935,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31753bf5d99371dd:0x97fd26329f116b31?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.717099,
+      "lng": 106.737165,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "nb-02",
@@ -3625,7 +3968,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x31752f0d081322a7:0x943ff313db099d2c?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.722372,
+      "lng": 106.742198,
+      "geo_precision": "photon_street"
     },
     {
       "id": "cc-01",
@@ -3655,7 +4001,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x310b2b7e2e3d06c3:0xaaa3a71b92c54ca3?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.974134,
+      "lng": 106.491916,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "cc-02",
@@ -3685,7 +4034,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x310b2bf9c505a8dd:0x1e8d14bd4f65a48b?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.762868,
+      "lng": 106.657144,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "cc-03",
@@ -3721,7 +4073,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x310b2d9e3f798c1f:0xa83478812b85da67?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.97769,
+      "lng": 106.498714,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "cg-01",
@@ -3751,7 +4106,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x3175695bd1a5b38f:0xc7a5abbcb8eb5a4b?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.411504,
+      "lng": 106.969282,
+      "geo_precision": "photon_addr"
     },
     {
       "id": "cg-02",
@@ -3781,7 +4139,10 @@
       "map_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x317569724856f063:0x819ba04afdec238e?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
       "open_status": "Đang hoạt động",
       "verified_date": "2026-12-31",
-      "source": "Google Maps"
+      "source": "Google Maps",
+      "lat": 10.382682,
+      "lng": 106.883394,
+      "geo_precision": "photon_addr"
     }
   ],
   "rejected": [
@@ -3982,6 +4343,11 @@
     }
   ],
   "history": [
+    {
+      "ts": "2026-12-31T18:28:00+07:00",
+      "action": "geocode",
+      "note": "Bổ sung tọa độ lat/lng thực tế cho 120/120 quán (113 khớp địa chỉ, 7 khớp đường, 0 fallback tâm quận) để hỗ trợ sắp xếp Gần nhất (GPS)."
+    },
     {
       "ts": "2026-12-31T18:15:00+07:00",
       "action": "expand",
