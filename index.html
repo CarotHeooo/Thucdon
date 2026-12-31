@@ -903,7 +903,7 @@ D.forEach(x=>{
   else {x.menuGroup='Món mặn';}
 });
 
-let group='Món mặn',listLimit=60,vegLimit=60,menu=[],vegMenu=[],peopleCount=4,includeLight=true,includeSoup=true,starchIdx=0;
+let group='Món mặn',listLimit=60,vegLimit=60,menu=[],vegMenu=[],peopleCount=4;
 const SLOT_GROUPS=['Món mặn','Món nhẹ','Món rau','Món canh'];
 const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -914,12 +914,44 @@ function toast(msg){
 }
 function hist(){try{const h=JSON.parse(localStorage.getItem('hnag')||'[]');return Array.isArray(h)?h.filter(x=>x&&typeof x.n==='string'&&Number.isFinite(x.t)):[]}catch(e){return[]}}
 function recent(name){return hist().some(x=>x.n===name&&Date.now()-x.t<7*864e5)}
+function ingFamily(ing){
+  const s=normName(ing||'').trim();
+  if(/\bnam\b/.test(s))return 'nam';
+  if(/\bdau (hu|phu)\b/.test(s))return 'dauhu';
+  if(/\btrung\b/.test(s))return 'trung';
+  if(/^ca\b/.test(s)&&!/^ca (chua|rot|tim|phao)\b/.test(s))return 'ca';
+  if(/\btom\b/.test(s))return 'tom';
+  if(/\bmuc\b/.test(s))return 'muc';
+  if(/\b(thit heo|ba chi|suon heo|suon non|gio heo|thit bam|nac vai|thit nac|tai heo|gan heo)\b/.test(s))return 'heo';
+  if(/\b(bo|thit bo|bo nam|bap bo|bo bam)\b/.test(s))return 'bo';
+  if(/\b(ga|canh ga|dui ga|uc ga|long ga)\b/.test(s))return 'ga';
+  if(/\bvit\b/.test(s))return 'vit';
+  if(/\bbong cai\b/.test(s))return 'bongcai';
+  if(/\bkho qua\b/.test(s))return 'khoqua';
+  if(/\bbi (do|xanh|dao)\b/.test(s))return 'bi';
+  return s;
+}
+function dishFamilies(x){
+  const fams=new Set([ingFamily(x.ing)]);
+  const n=normName(x.n||'');
+  if(/\bnam\b/.test(n))fams.add('nam');
+  if(/\bdau (hu|phu)\b/.test(n))fams.add('dauhu');
+  if(/\btrung\b/.test(n))fams.add('trung');
+  if(/\btom\b/.test(n))fams.add('tom');
+  if(/\bmuc\b/.test(n))fams.add('muc');
+  return fams;
+}
+function hasSharedFamily(x,famSet){
+  for(const f of dishFamilies(x)){if(famSet.has(f))return true;}
+  return false;
+}
 function pickFromPool(pool,excludeNames,excludeIngs){
   excludeNames=excludeNames||[];excludeIngs=excludeIngs||[];
+  const exFams=new Set(excludeIngs.map(ingFamily));
   const avail=pool.filter(i=>!excludeNames.includes(D[i].n));
   const tiers=[
-    avail.filter(i=>!recent(D[i].n)&&!excludeIngs.includes(D[i].ing)),
-    avail.filter(i=>!excludeIngs.includes(D[i].ing)),
+    avail.filter(i=>!recent(D[i].n)&&!hasSharedFamily(D[i],exFams)),
+    avail.filter(i=>!hasSharedFamily(D[i],exFams)),
     avail.filter(i=>!recent(D[i].n)),
     avail
   ];
@@ -983,48 +1015,6 @@ function card(idx,pos,isVegCard){
   const third='<button type="button" class="light" onclick="eat('+idx+')">Nấu ngay</button>';
   return '<article class="card"><div class="card-meta"><span class="'+tagClass(label)+'">'+esc(label)+'</span><span class="muted">'+esc(x.r)+(!x.prov.startsWith('Nhiều tỉnh')&&!x.prov.startsWith('Phổ biến')?' · '+esc(x.prov):'')+'</span><span class="cook-time">⏱ '+cookMinutes(x)+'p</span></div><h3'+(x.n.length>=29?' class="long"':'')+'>'+esc(x.n)+'</h3><p>Cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b></p><div class="actions'+(pos===undefined?' two':'')+'"><button type="button" class="primary" onclick="recipe('+idx+')">Công thức</button>'+change+third+'</div></article>';
 }
-function emptySlotCard(pos){
-  const g=SLOT_GROUPS[pos];
-  const hint=pos===1?'Mâm vẫn đủ mặn và rau. Thêm món nhẹ khi muốn chống ngán hoặc bổ sung đạm phụ.':'Mâm vẫn đủ mặn và rau. Thêm canh khi muốn bữa ăn có món nước thanh.';
-  return '<article class="card empty-slot"><div class="card-meta"><span class="'+tagClass(g)+'">'+esc(g)+' · tùy chọn</span></div><h3>Không dùng '+esc(g.toLowerCase())+'</h3><p>'+esc(hint)+'</p><div class="actions two"><button type="button" class="primary" onclick="toggleSlot('+pos+')">+ Thêm '+esc(g.toLowerCase())+'</button><button type="button" class="light" onclick="suggest()">Quay mâm mới</button></div></article>';
-}
-const STARCHES=[
- {n:'Cơm trắng',ing:'gạo tẻ',raw:60,cooked:165},
- {n:'Cơm gạo lứt',ing:'gạo lứt',raw:55,cooked:150},
- {n:'Cơm độn đậu xanh',ing:'gạo tẻ',raw:50,cooked:155,extra:'đậu xanh',extraQ:15},
- {n:'Cơm độn khoai lang',ing:'gạo tẻ',raw:45,cooked:160,extra:'khoai lang',extraQ:50},
- {n:'Khoai lang hấp',ing:'khoai lang',raw:180,cooked:170,ready:true},
- {n:'Bún tươi',ing:'bún tươi',raw:150,cooked:150,ready:true}
-];
-function starchPerPerson(){
-  const s=STARCHES[starchIdx];
-  let raw=s.raw;
-  if(!s.ready){
-    const light=currentSlotDish('Món nhẹ');
-    const soup=currentSlotDish('Món canh');
-    const main=currentSlotDish('Món mặn');
-    if(light&&light.carb)raw-=15;
-    if(soup&&(/khoai|sắn/.test(soup.ing)||soup.ing==='bắp nếp'||soup.ing==='bắp'))raw-=10;
-    if(main&&isHighSodium(main))raw+=5;
-    raw=Math.max(45,raw);
-  }
-  return raw;
-}
-function starchText(){
-  const s=STARCHES[starchIdx],per=starchPerPerson();
-  const total=per*peopleCount;
-  const totalText=total>=1000?(total/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' kg':total+' g';
-  let txt=s.ing+' '+totalText+' cho '+peopleCount+' người ('+per+' g/người';
-  if(!s.ready)txt+=', chín khoảng '+Math.round(s.cooked*per/s.raw)+' g/người';
-  txt+=')';
-  if(s.extra)txt+=' + '+s.extra+' '+(s.extraQ*peopleCount)+' g';
-  return txt;
-}
-function starchCard(){
-  const s=STARCHES[starchIdx];
-  return '<article class="card starch-card"><div class="starch-row"><div style="flex:1;min-width:0"><div class="card-meta"><span class="tag gold">Cơm / tinh bột</span></div><h3>'+esc(s.n)+'</h3><p><b>'+esc(starchText())+'</b></p></div><button type="button" class="light" onclick="changeStarch()">↻ Đổi</button></div></article>';
-}
-function changeStarch(){starchIdx=(starchIdx+1)%STARCHES.length;renderMenu();}
 function cookMinutes(x){
   const m=String(x.time||'').match(/Nấu\s*(\d+)\s*phút/i);
   if(m)return parseInt(m[1],10);
@@ -1109,6 +1099,8 @@ function isLightSoup(x){
 function smartPick(groupName,existingIdxs,avoidNames){
   const existing=existingIdxs.filter(i=>i!==null&&i!==undefined).map(i=>D[i]);
   const exIngs=existing.map(x=>x.ing);
+  const exFams=new Set();
+  existing.forEach(x=>dishFamilies(x).forEach(f=>exFams.add(f)));
   const exMethods=existing.map(x=>baseMethod(x));
   const exAroma=existing.reduce((a,x)=>a.concat(dishAromatics(x)),[]);
   const hasRich=exMethods.some(m=>['kho','rim','chien','nuong','sot'].includes(m));
@@ -1126,7 +1118,7 @@ function smartPick(groupName,existingIdxs,avoidNames){
   const hasSlow=existing.some(x=>cookMinutes(x)>=25);
   const hasSalty=existing.some(x=>isHighSodium(x));
 
-  const noIng=pool.filter(i=>!exIngs.includes(D[i].ing));
+  const noIng=pool.filter(i=>!hasSharedFamily(D[i],exFams));
   const noMethod=noIng.filter(i=>(groupName==='Món rau'&&baseMethod(D[i])==='xao')||!exMethods.includes(baseMethod(D[i])));
   const noAroma=noMethod.filter(i=>!dishAromatics(D[i]).some(a=>exAroma.includes(a)));
 
@@ -1228,53 +1220,14 @@ function suggest(){
   });
   renderMenu();
 }
-function renderBalanceLine(){
-  const el=$('balanceLine');if(!el)return;
-  const main=currentSlotDish('Món mặn'),light=currentSlotDish('Món nhẹ'),veg=currentSlotDish('Món rau'),soup=currentSlotDish('Món canh');
-  if(!main||!veg){el.textContent='mặn · nhẹ · rau · canh';return;}
-  const mainTxt=isHighSodium(main)?'mặn đậm':(['chien','nuong'].includes(baseMethod(main))?'mặn chiên/nướng':'mặn thanh');
-  const lightTxt=!light?'nhẹ':({thanh:'nhẹ thanh chống ngán',chua:'đồ chua lượng nhỏ',dam:'nhẹ bổ sung đạm',rau:'rau chấm thanh',cuon:'cuốn thanh'}[lightTypeOf(light)]||'món nhẹ');
-  const vegTxt='rau '+({xao:'xào',luoc:'luộc',hap:'hấp'}[baseMethod(veg)]||'chính');
-  const soupTxt='canh thanh';
-  el.textContent=mainTxt+' · '+lightTxt+' · '+vegTxt+' · '+soupTxt;
-}
-function renderMealBalance(){
-  const el=$('mealBalance');if(!el||!menu.length)return;
-  const ds=menu.map(i=>D[i]);
-  const maxMin=Math.max(...ds.map(x=>cookMinutes(x)));
-  const saltyCount=ds.filter(x=>isHighSodium(x)).length;
-  const hasPlant=ds.some(x=>/\b(đậu hũ|nấm|đậu|rau)\b/i.test(x.n+' '+x.ing));
-  const saltPill=saltyCount<=1
-    ? '<span class="mb-pill ok">🧂 '+saltyCount+' món đậm · cân bằng</span>'
-    : '<span class="mb-pill warn">🧂 '+saltyCount+' món đậm · nêm canh nhạt</span>';
-  const fiberPill=hasPlant
-    ? '<span class="mb-pill ok">🥬 Đủ rau & chất xơ</span>'
-    : '<span class="mb-pill warn">🥬 Thêm rau xanh</span>';
-  el.innerHTML='<span class="mb-pill">⏱ ~'+maxMin+'p nấu song song</span>'+saltPill+fiberPill;
-}
 function renderMenu(){
-  $('menu').innerHTML=menu.map((idx,pos)=>idx===null||idx===undefined?emptySlotCard(pos):card(idx,pos,false)).join('');
-  renderBalanceLine();
+  $('menu').innerHTML=menu.filter(idx=>idx!==null&&idx!==undefined).map((idx,pos)=>card(idx,pos,false)).join('');
 }
 function changeDish(pos){
-  if(pos===1)includeLight=true;
-  if(pos===3)includeSoup=true;
   const others=menu.filter((v,i)=>i!==pos&&v!==null);
   const avoid=menu.filter(v=>v!==null).map(i=>D[i].n);
   const idx=smartPick(SLOT_GROUPS[pos],others,avoid);
   if(idx!==null){menu[pos]=idx;renderMenu()}
-}
-function toggleSlot(pos){
-  if(pos===1){
-    includeLight=!includeLight;
-    if(!includeLight){menu[1]=null;renderMenu();return;}
-    changeDish(1);return;
-  }
-  if(pos===3){
-    includeSoup=!includeSoup;
-    if(!includeSoup){menu[3]=null;renderMenu();return;}
-    changeDish(3);
-  }
 }
 function suggestVeg(){
   const allVeg=D.map((x,i)=>i).filter(i=>isPureVeg(D[i]));
@@ -1285,7 +1238,7 @@ function suggestVeg(){
   const vegSide=allVeg.filter(i=>D[i].cat==='veg'||D[i].cat==='light');
   vegMenu=[];
   [vegMain,vegSide,vegSoup].forEach(pool=>{
-    const idx=pickFromPool(pool.length?pool:allVeg,vegMenu.map(i=>D[i].n),vegMenu.map(i=>D[i].ing));
+    const idx=pickFromPool(pool.length?pool:allVeg,vegMenu.map(i=>D[i].n),vegMenu.reduce((a,i)=>a.concat([...dishFamilies(D[i])]),[]));
     if(idx!==null)vegMenu.push(idx);
   });
   renderVegMenu();
@@ -1298,7 +1251,7 @@ function changeVegDish(pos){
     allVeg.filter(i=>D[i].cat==='soup'||/^Canh\b/i.test(D[i].n))
   ];
   const others=vegMenu.filter((_,i)=>i!==pos);
-  const idx=pickFromPool((pools[pos]&&pools[pos].length)?pools[pos]:allVeg,vegMenu.map(i=>D[i].n),others.map(i=>D[i].ing));
+  const idx=pickFromPool((pools[pos]&&pools[pos].length)?pools[pos]:allVeg,vegMenu.map(i=>D[i].n),others.reduce((a,i)=>a.concat([...dishFamilies(D[i])]),[]));
   if(idx!==null){vegMenu[pos]=idx;renderVegMenu()}
 }
 function renderVegMenu(){
@@ -1340,7 +1293,6 @@ function shareCurrentMenu(isVeg){
   const header=(isVeg?'Thực đơn Món chay':'Mâm cơm hôm nay')+' (cho '+peopleCount+' người):';
   const present=list.filter(i=>i!==null&&i!==undefined);
   const lines=present.map(i=>{const x=D[i];return '• '+x.n+' ('+x.menuGroup+' · '+qtyText(x)+')';});
-  if(!isVeg)lines.push('• '+STARCHES[starchIdx].n+' ('+starchText()+')');
   shareText('Hôm Nay Ăn Gì',header+'\n'+lines.join('\n'),'https://carotheooo.github.io/Thucdon/index.html');
 }
 function shareCurrentDish(){
