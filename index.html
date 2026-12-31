@@ -1978,13 +1978,36 @@ function isUnrealisticDish(x){
   if(/^trứng (gà|vịt|cút)\s+om tương/i.test(n)||/^trứng cút xào khổ qua/i.test(n))return true;
   if(/^canh (diếp cá|lá lốt|rau má|rau sam|dưa leo|hành tây|sắn|nấm mèo|kèo nèo|bông súng|bắp non|ớt chuông|ngó sen)\b/i.test(n))return true;
   if(/^canh (khoai tây|khoai lang|cà rốt|bí đỏ|su hào|bắp cải|cải thảo|bông cải|nấm|hành tây|cà tím|ớt chuông|đậu que|đậu đũa|đậu bắp|củ dền|khoai môn|sắn|rong biển)\s+(nấu cua đồng|nấu hến)/i.test(n))return true;
-  if(/^súp (khoai môn|bí xanh|cà chua)\s+(trứng|đậu hũ|thịt bằm|tôm)/i.test(n))return true;
+  if(/^súp (khoai môn|bí xanh|cà chua)\s+(trứng|đậu hũ|thịt bằm|tôm|nấm|đậu)/i.test(n))return true;
+  if(/^cá nục kho măng chua$/i.test(n))return true;
+  // Rau/quả/củ ghép kiểu kho tiêu chay, om tương, kho chao, rim mặn ngọt, hấp lá chuối phi thực tế
+  if(/^(mướp|hẹ|bí xanh|cần tây|hoa chuối|bắp cải|cải thảo|bông cải xanh|bông cải trắng|đậu que|đậu đũa|đậu bắp|bắp non|ngó sen|củ sen|cà rốt|su hào|củ cải trắng|củ dền|khoai tây|khoai lang|khoai môn|khoai mỡ|hành tây|ớt chuông|su su|dưa leo|bầu|rong biển)\s+(kho tiêu chay|om tương|kho chao|rim mặn ngọt|hấp lá chuối)$/i.test(n))return true;
+  if(/^(mướp|hẹ|bắp cải|bông cải xanh|bông cải trắng|đậu bắp|bắp non|su su|dưa leo|ớt chuông|hành tây)\s+sốt cà chua$/i.test(n))return true;
+  // Cà chua / mít non / đu đủ xanh / chuối xanh chế biến lẻ phi thực tế
+  if(/^cà chua\s+(hấp|nướng|xào|kho|om|rim)/i.test(n))return true;
+  if(/^(mít non|đu đủ xanh|chuối xanh)\s+(hấp|nướng)/i.test(n))return true;
+  if(/^(ngó sen|củ sen|ớt chuông)\s+(nướng|hấp|xào sả ớt)/i.test(n))return true;
+  // Thịt / nội tạng ghép kiểu lạ
+  if(/^(giò heo)\s+(rim mặn ngọt|sốt cà chua|xào sả ớt|nướng)$/i.test(n))return true;
+  if(/^(tai heo|lòng gà)\s+(xào sả ớt|nướng)$/i.test(n))return true;
+  if(/^gan heo\s+(nướng|rim mặn ngọt)$/i.test(n))return true;
+  // Canh ghép tổ hợp lạ (chừa canh hoa chuối nấu xương/sườn/móng giò nếu có)
+  if(/^canh (hoa chuối|mít non|đu đủ xanh|chuối xanh|bông điên điển|củ dền|khoai lang|bắp cải|cải thảo|su hào)\s+(nấu cua đồng|nấu hến|nấu trứng)/i.test(n))return true;
+  if(/^súp (cà rốt|bông cải|đậu hà lan|bí đỏ|khoai tây)\s+đậu hũ$/i.test(n))return true;
   return false;
 }
+const REMOVED_LIST=[];
 const REMOVED_COUNT=(()=>{
   let c=0;
   for(let i=D.length-1;i>=OLD_COUNT;i--){
-    if(isUnrealisticDish(D[i])){D.splice(i,1);c++;}
+    if(isUnrealisticDish(D[i])){REMOVED_LIST.push(D[i].n);D.splice(i,1);c++;}
+  }
+  // Xóa trùng tên (chuẩn hóa dấu), giữ bản đầu tiên (ưu tiên bản gốc / đặc sản)
+  const seenN=new Set();
+  for(let i=0;i<D.length;i++){
+    const k=normName(D[i].n).trim();
+    if(seenN.has(k)){REMOVED_LIST.push(D[i].n+' [trùng]');D.splice(i,1);i--;c++;}
+    else seenN.add(k);
   }
   return c;
 })();
@@ -2050,6 +2073,7 @@ D.forEach(x=>{
     x.q=0.5;
   }
   // Chuẩn hóa gia vị chay: món thuần chay không dùng "nước mắm" mặn trong bước nấu
+  if(/^su su xào trứng$/i.test(x.n)){x.veg=false;x.g='Món rau xào';}
   if(isPureVeg(x)&&Array.isArray(x.steps)){
     x.steps=x.steps.map(st=>String(st).replace(/nước mắm(?!\s+chay)/gi,'nước mắm chay'));
   }
@@ -2062,6 +2086,9 @@ D.forEach(x=>{
   else if(x.g==='Món rau xào'||x.cat==='veg'){x.menuGroup='Món rau';}
   else {x.menuGroup='Món mặn';}
 });
+
+const MG_ORDER={'Món mặn':0,'Món nhẹ':1,'Món rau':2,'Món canh':3,'Món chay':4};
+D.sort((a,b)=>((MG_ORDER[a.menuGroup]??9)-(MG_ORDER[b.menuGroup]??9))||a.n.localeCompare(b.n,'vi'));
 
 let group='Món mặn',listLimit=60,vegLimit=60,menu=[],vegMenu=[],peopleCount=4;
 const SLOT_GROUPS=['Món mặn','Món nhẹ','Món rau','Món canh'];
