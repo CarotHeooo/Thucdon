@@ -1431,6 +1431,386 @@ const HEALTHY_DISHES=[
 ];
 fillTo(HEALTHY_DISHES,HEALTHY_DISHES.length);
 
+/* ---------- CÁ KHO MIỀN TRUNG & BÌNH ĐỊNH (đối chiếu nguồn thực tế) ---------- */
+const CA_KHO_TRUNG=[
+  healthyDish('Cá lóc nướng kho rim kiểu Bình Định','Món mặn','Trung','sea','cá lóc',120,'Kho','dầu phụng, nước mắm nhỉ, nước dừa xiêm, nghệ tươi, ớt nguyên trái, hành phi','Chuẩn bị 25 phút · Nấu 45 phút','Đậm đà đặc sản Bình Định, vị mặn ngọt cay thơm mùi khói nướng.',[
+    'Cá lóc đồng đánh vảy, rửa sạch, để nguyên con cuộn tròn và xuyên que tre giữ dáng.',
+    'Nướng cá trên than hồng lửa nhỏ đến khi chín đều từ trong ra ngoài.',
+    'Chiên sơ cá bằng dầu phụng đến khi vàng ươm, gắp nóng cho ngay vào chảo nước mắm nhỉ để cá thấm sâu.',
+    'Pha nước mắm ướp với nước dừa xiêm, ít đường, nghệ tươi giã, hành phi và ớt nguyên trái rồi kho rim lửa nhỏ đến khi nước sánh đỏ.'
+  ],{isKho:true,fish:'cá lóc',prov:'Bình Định',diff:'Trung bình'}),
+  healthyDish('Cá đù một nắng kho ba chỉ Bình Định','Món mặn','Trung','sea','cá đù một nắng',110,'Kho','thịt ba chỉ, hành tím, tỏi, ớt, nước màu, nước mắm','Chuẩn bị 10 phút · Nấu 25 phút','Thịt cá dai thơm đặc trưng xứ Nẫu, quyện mỡ ba chỉ rất đưa cơm.',[
+    'Cá đù một nắng rửa sạch, để ráo nước, để nguyên con hoặc cắt đôi.',
+    'Phi thơm hành, tỏi, ớt với ít dầu rồi cho thịt ba chỉ cắt miếng vào đảo săn cùng nước mắm.',
+    'Xếp cá đù một nắng vào nồi, thêm ít nước màu và nước nóng xâm xấp.',
+    'Kho lửa nhỏ liu riu đến khi mỡ ba chỉ tiết ra, nước kho keo lại và cá ửng màu đẹp, rắc hành lá.'
+  ],{isKho:true,fish:'cá đù một nắng',prov:'Bình Định'}),
+  healthyDish('Cá nục kho mật mía','Món mặn','Trung','sea','cá nục',120,'Kho','mật mía, ớt bột, hành tím, tỏi, nước mắm, tiêu','Chuẩn bị 15 phút · Nấu 25 phút','Màu cánh gián đẹp, vị ngọt dịu từ mật mía hòa với cay nhẹ chuẩn miền Trung.',[
+    'Cá nục làm sạch, ướp mật mía, nước mắm, muối, tiêu và ớt bột khoảng 30 đến 60 phút.',
+    'Thắng ít đường đến màu cánh gián, phi thơm hành tím, tỏi và đầu hành lá.',
+    'Xếp cá vào nồi cùng toàn bộ nước ướp, thêm nước xâm xấp mặt cá.',
+    'Kho lửa nhỏ 20 phút đến khi nước sánh, thêm ớt lát và tiêu xay rồi tắt bếp.'
+  ],{isKho:true,fish:'cá nục',prov:'Miền Trung'}),
+  healthyDish('Cá nục kho keo miền Trung','Món mặn','Trung','sea','cá nục',120,'Kho','nước màu dừa, nước mắm, đường, hành tím, ớt, hành lá','Chuẩn bị 15 phút · Nấu 25 phút','Vị mặn ngọt cay nồng, nước kho sánh keo ăn kèm cơm nóng hoặc rau sống.',[
+    'Cá nục làm sạch, rửa muối gừng cho hết tanh, cắt khúc và chiên sơ hai mặt.',
+    'Phi thơm hành tím với dầu ăn, cho nước mắm, đường, nước màu dừa và ít nước đun sôi.',
+    'Xếp cá vào nồi, thêm ớt tươi và kho lửa nhỏ đến khi nước keo sánh.',
+    'Cho đầu hành và hành lá cắt khúc vào, tắt bếp.'
+  ],{isKho:true,fish:'cá nục',prov:'Miền Trung'}),
+  healthyDish('Cá nục kho măng chua','Món mặn','Trung','sea','cá nục',120,'Kho','măng chua, riềng giã, hành tím, ớt, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Thịt cá béo chắc kết hợp măng chua giòn giúp chống ngán.',[
+    'Cá nục làm sạch, cắt khúc, rán sơ hai mặt. Măng chua rửa kỹ nhiều lần, luộc sơ 10 phút rồi vắt ráo.',
+    'Thắng ít đường tạo màu, phi thơm hành tím và riềng giã.',
+    'Cho cá và măng vào đảo nhẹ với nước mắm, ít muối đường và ớt tươi.',
+    'Kho lửa nhỏ đến khi nước cạn sánh, cá thấm và mềm.'
+  ],{isKho:true,fish:'cá nục',prov:'Miền Trung'}),
+  healthyDish('Cá nục kho khế chuối chát','Món mặn','Trung','sea','cá nục',120,'Kho','khế xanh, chuối chát, thịt ba chỉ, hành tỏi, ớt','Chuẩn bị 15 phút · Nấu 30 phút','Vị chua thanh của khế và chát bùi của chuối khử tanh rất tốt.',[
+    'Cá nục bỏ đầu ruột, rửa sạch để ráo. Khế và chuối chát thái lát.',
+    'Áp chảo thịt ba chỉ không dầu cho vàng hai mặt và ra mỡ rồi gắp ra.',
+    'Xếp cá, khế, chuối chát, thịt ba chỉ, hành tỏi ớt và nước mắm vào nồi.',
+    'Kho lửa liu riu đến khi nước cạn sánh, cá chắc và thấm vị.'
+  ],{isKho:true,fish:'cá nục',prov:'Miền Trung'}),
+  healthyDish('Cá nục kho riềng','Món mặn','Trung','sea','cá nục',120,'Kho','riềng thái lát, hành tím, ớt, nước mắm, nước màu','Chuẩn bị 15 phút · Nấu 25 phút','Thơm nồng mùi riềng đặc trưng, không tanh và đậm vị.',[
+    'Cá nục làm sạch, rửa muối, ướp với nước mắm, nước màu và hành tím 15 phút.',
+    'Lót riềng thái lát dưới đáy nồi rồi xếp cá lên trên.',
+    'Thêm nước sôi xâm xấp và vài trái ớt, kho lửa nhỏ 20 đến 25 phút.',
+    'Khi nước sánh lại, nêm vừa ăn và rắc tiêu.'
+  ],{isKho:true,fish:'cá nục',prov:'Miền Trung'}),
+  healthyDish('Cá nục kho tiêu xanh','Món mặn','Trung','sea','cá nục',120,'Kho','tiêu xanh đập dập, hành tím, tỏi, ớt, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Cay thơm nồng vị tiêu xanh tươi, thịt cá mềm béo.',[
+    'Cá nục làm sạch với muối, cắt đôi, để ráo.',
+    'Phi thơm hành tím và tỏi băm với tiêu xanh giã dập.',
+    'Xếp cá vào nồi, thêm nước mắm, ít đường, nước màu, tiêu xanh nguyên nhánh và nước xâm xấp.',
+    'Kho lửa nhỏ đến khi nước sánh lại, rắc hành lá và tắt bếp.'
+  ],{isKho:true,fish:'cá nục',prov:'Miền Trung'}),
+  healthyDish('Cá nục kho thịt ba chỉ','Món mặn','Trung','sea','cá nục',120,'Kho','thịt ba chỉ, hành tím, ớt, tiêu, nước mắm','Chuẩn bị 15 phút · Nấu 30 phút','Béo ngậy nhờ thịt ba chỉ cháy cạnh, rất hao cơm.',[
+    'Cá nục làm sạch, ướp nước mắm, tiêu, hành tím 15 phút.',
+    'Thịt ba chỉ cắt miếng, đảo cháy cạnh cho ra bớt mỡ.',
+    'Xếp cá vào kho chung với thịt, thêm ớt và nước nóng xâm xấp.',
+    'Kho lửa nhỏ đến khi nước sệt lại, rắc hành lá và tiêu.'
+  ],{isKho:true,fish:'cá nục',prov:'Miền Trung'}),
+  healthyDish('Cá hố kho cay miền Trung','Món mặn','Trung','sea','cá hố',120,'Kho','ớt đỏ, ớt xanh, gừng, tỏi, nước tương, nước mắm','Chuẩn bị 15 phút · Nấu 18 phút','Thịt cá hố mềm ngọt, vị cay nồng ấm bụng ngày mưa.',[
+    'Cá hố làm sạch, cắt khúc, ướp nhẹ tiêu và ít rượu trắng rồi thấm khô.',
+    'Chiên sơ cá hai mặt cho săn thịt.',
+    'Phi thơm tỏi, gừng thái lát và ớt băm, thêm nước tương, nước mắm, ít đường và nước.',
+    'Cho cá vào kho lửa vừa 7 đến 10 phút đến khi nước sốt sệt lại.'
+  ],{isKho:true,fish:'cá hố',prov:'Miền Trung'}),
+  healthyDish('Cá chai kho kẹo','Món mặn','Trung','sea','cá chai',120,'Kho','nước mắm, đường, ớt bột, ớt tươi, hành tỏi, dầu ăn','Chuẩn bị 15 phút · Nấu 25 phút','Thịt cá chai chắc ngọt, nước kho kẹo cay mặn đậm đà.',[
+    'Cá chai bỏ đầu ruột, chà muối hạt sạch nhớt, rửa ráo rồi ướp ít muối cho cứng thịt.',
+    'Cho cá vào nồi cùng nước mắm và đường, đun sôi nhẹ.',
+    'Thêm ớt bột, hành tỏi băm, ớt tươi và ít dầu ăn.',
+    'Kho lửa nhỏ đến khi nước kho kẹo sệt bám đều miếng cá.'
+  ],{isKho:true,fish:'cá chai',prov:'Miền Trung'}),
+  healthyDish('Cá phèn kho tiêu','Món mặn','Trung','sea','cá phèn',120,'Kho','tiêu xay, ớt bột, nước mắm, hành tím, nước màu','Chuẩn bị 15 phút · Nấu 25 phút','Đậm vị biển miền Trung, thơm mùi tiêu và ớt bột.',[
+    'Cá phèn làm sạch, rửa muối cho ráo.',
+    'Ướp cá với nước mắm, nước màu, hành tím, tiêu xay và ít ớt bột trong 15 phút.',
+    'Kho lửa vừa cho sôi rồi hạ nhỏ lửa, thêm ít nước nóng xâm xấp.',
+    'Kho đến khi nước vàng nâu sánh lại, rắc thêm tiêu khi tắt bếp.'
+  ],{isKho:true,fish:'cá phèn',prov:'Miền Trung'}),
+  healthyDish('Cá đuối kho nghệ','Món mặn','Trung','sea','cá đuối',120,'Kho','nghệ tươi giã, sả băm, ớt, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Sụn giòn béo, thơm sả nghệ khử sạch mùi tanh.',[
+    'Cá đuối rửa kỹ với muối và gừng, cắt miếng vừa ăn.',
+    'Ướp cá với nghệ tươi giã, sả băm, ớt và nước mắm 20 phút.',
+    'Phi thơm sả nghệ, cho cá vào đảo săn rồi thêm ít nước.',
+    'Kho lửa nhỏ 15 đến 20 phút đến khi cá thấm vị và nước sánh vàng.'
+  ],{isKho:true,fish:'cá đuối',prov:'Miền Trung'}),
+  healthyDish('Cá nhám kho nghệ','Món mặn','Trung','sea','cá nhám',120,'Kho','nghệ tươi giã, sả băm, hành tím, ớt, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Thịt mềm béo ít xương dăm, vàng ươm thơm lừng nghệ sả.',[
+    'Cá nhám sơ chế sạch với muối gừng, cắt khúc vừa ăn.',
+    'Ướp nghệ tươi giã, sả băm, hành tím, ớt và nước mắm 20 phút.',
+    'Đảo săn cá trên bếp rồi thêm nước sôi xâm xấp.',
+    'Kho lửa nhỏ đến khi nước sánh vàng, ăn kèm rau sống và dưa leo.'
+  ],{isKho:true,fish:'cá nhám',prov:'Miền Trung'}),
+  healthyDish('Cá lăng kho nghệ củ nén','Món mặn','Trung','sea','cá lăng',120,'Kho','thịt ba chỉ, nghệ tươi, củ nén, nước dừa, ớt','Chuẩn bị 15 phút · Nấu 30 phút','Thơm đặc trưng củ nén và nghệ miền Trung, béo dịu nhờ nước dừa.',[
+    'Cá lăng rửa sạch nhớt bằng muối chanh, cắt khúc vừa ăn.',
+    'Ướp cá với nghệ giã, củ nén đập dập, nước mắm và ớt 20 phút.',
+    'Xào sơ thịt ba chỉ cho săn, xếp cá lên trên và thêm nước dừa xâm xấp.',
+    'Kho lửa nhỏ 25 đến 30 phút đến khi nước sánh vàng.'
+  ],{isKho:true,fish:'cá lăng',prov:'Miền Trung'}),
+  healthyDish('Cá cơm kho thịt ba chỉ','Món mặn','Trung','sea','cá cơm',110,'Kho','thịt ba chỉ, ớt bột, hành tím, tỏi, nước mắm, đường','Chuẩn bị 15 phút · Nấu 25 phút','Cá cơm nhỏ thấm gia vị béo mặn, ăn rất tốn cơm.',[
+    'Cá cơm rửa sạch, để ráo, ướp hành tím, tỏi băm, nước mắm, đường, tiêu và ớt bột 30 phút.',
+    'Đun lửa lớn cho cá sôi bùng rồi hạ lửa thật nhỏ, không đảo để cá khỏi nát.',
+    'Kho khoảng 15 phút rồi cho thịt ba chỉ đã ướp vào kho chung.',
+    'Đun đến khi nước dần cạn sánh thì tắt bếp.'
+  ],{isKho:true,fish:'cá cơm',prov:'Miền Trung'}),
+  healthyDish('Cá cơm kho khô','Món mặn','Trung','sea','cá cơm',100,'Kho','tỏi hành phi, nước mắm, đường, tiêu, ớt','Chuẩn bị 10 phút · Nấu 20 phút','Khô ráo đậm đà, để được lâu, hợp mang đi làm hoặc ăn mùa mưa.',[
+    'Cá cơm rửa với nước muối loãng rồi vớt để thật ráo.',
+    'Đảo cá trên chảo nóng cho săn mặt rồi trút ra.',
+    'Phi thơm hành tỏi, cho cá vào nêm nước mắm, đường, ớt và chút nước.',
+    'Kho lửa nhỏ đến khi cạn khô ráo mặt, rắc tiêu.'
+  ],{isKho:true,fish:'cá cơm',prov:'Miền Trung'}),
+  healthyDish('Cá ngừ kho thịt ba chỉ thơm','Món mặn','Trung','sea','cá ngừ',120,'Kho','thịt ba chỉ, thơm, tỏi ớt, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Cá ngừ săn chắc quyện thơm chua ngọt và thịt ba chỉ béo.',[
+    'Cá ngừ rửa sạch với muối gừng, cắt khúc và chiên sơ.',
+    'Đảo thịt ba chỉ săn cạnh, xếp thơm và cá ngừ vào nồi.',
+    'Nêm nước mắm, đường, tỏi ớt và thêm nước xâm xấp.',
+    'Kho lửa nhỏ 20 phút đến khi nước sánh lại.'
+  ],{isKho:true,fish:'cá ngừ',prov:'Miền Trung'}),
+  healthyDish('Cá trích kho thịt ba chỉ','Món mặn','Trung','sea','cá trích',120,'Kho','thịt ba chỉ, nước màu, tiêu, ớt, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Thịt cá trích mềm béo hòa quyện mỡ thịt ba chỉ đậm đà.',[
+    'Cá trích làm sạch, ướp nước mắm, nước màu, hành tím, tiêu và ớt 15 phút.',
+    'Xếp xen kẽ thịt ba chỉ với cá trích trong nồi đất.',
+    'Thêm ít nước nóng xâm xấp, kho lửa nhỏ liu riu đến khi nước sệt và cá mềm.',
+    'Rắc hành lá và tiêu trước khi dọn.'
+  ],{isKho:true,fish:'cá trích',prov:'Miền Trung'}),
+  healthyDish('Cá bống kho thịt ba chỉ','Món mặn','Trung','sea','cá bống',110,'Kho','thịt ba chỉ, hành tím, tiêu, nước màu, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Màu cánh gián đẹp mắt, cá mềm bùi kết hợp thịt ba chỉ béo ngậy.',[
+    'Cá bống làm sạch, ướp nước mắm, nước màu, tiêu và hành tím 20 phút.',
+    'Đảo thịt ba chỉ cháy cạnh rồi xếp cá bống vào nồi.',
+    'Thêm ít nước nóng, kho lửa nhỏ đến khi nước sánh bám đều.',
+    'Rắc thêm tiêu và hành lá.'
+  ],{isKho:true,fish:'cá bống',prov:'Miền Trung'}),
+  healthyDish('Cá cam kho cà chua','Món mặn','Trung','sea','cá cam',120,'Kho','cà chua chín, hành tím, tiêu, ớt, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Thịt cá cam mềm ngọt, nước sốt cà chua chua dịu rất đưa cơm.',[
+    'Cá cam rửa sạch, cắt khúc, chiên sơ hai mặt cho săn.',
+    'Phi thơm hành tím, xào cà chua chín mềm thành sốt.',
+    'Cho cá vào cùng nước mắm, ít đường và ớt tươi.',
+    'Kho lửa nhỏ 15 đến 20 phút đến khi sốt sánh, rắc tiêu và hành lá.'
+  ],{isKho:true,fish:'cá cam',prov:'Miền Trung'}),
+  healthyDish('Cá trê kho nghệ nước cốt dừa','Món mặn','Trung','sea','cá trê',120,'Kho','nghệ tươi, bột cà ri ít, nước cốt dừa, hành lá, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Màu vàng thơm nghệ béo dịu nước cốt dừa, mềm ngọt.',[
+    'Cá trê xát muối chanh sạch nhớt, cắt khoanh vừa ăn.',
+    'Ướp nghệ tươi giã, ít bột cà ri, hành lá băm, đường và nước mắm 30 phút.',
+    'Xếp cá vào nồi, thêm nước cốt dừa xâm xấp mặt cá.',
+    'Đun sôi rồi hạ lửa nhỏ kho đến khi nước cạn sánh bám đều cá.'
+  ],{isKho:true,fish:'cá trê',prov:'Miền Trung'})
+];
+fillTo(CA_KHO_TRUNG,CA_KHO_TRUNG.length);
+
+/* ---------- ĐẶC SẢN CÁ KHO NỔI TIẾNG 3 MIỀN (đối chiếu nguồn thực tế) ---------- */
+const CA_KHO_DAC_SAN=[
+  healthyDish('Cá bống sông Trà kho tiêu','Món mặn','Trung','sea','cá bống sông Trà',110,'Kho','tiêu xay, ớt, nước mắm, đường, dầu ăn','Chuẩn bị 15 phút · Nấu 30 phút','Đặc sản trứ danh Quảng Ngãi: cá bống cát săn chắc, mặn ngọt cay thơm.',[
+    'Cá bống cát sông Trà rửa sạch, để ráo nước.',
+    'Ướp cá với nước mắm, đường, tiêu xay, ớt và ít dầu ăn trong 20 phút.',
+    'Xếp cá vào nồi đất, kho lửa nhỏ liu riu đến khi thịt cá săn cứng và thấm đậm gia vị.',
+    'Rắc thêm tiêu xay, dùng nóng với cơm trắng hoặc cháo trắng và rau luộc.'
+  ],{isKho:true,fish:'cá bống sông Trà',prov:'Quảng Ngãi'}),
+  healthyDish('Cá bống thệ kho rau răm Huế','Món mặn','Trung','sea','cá bống thệ',110,'Kho','thịt ba rọi xắt mỏng, rau răm, ớt bột, tiêu, nước mắm, nước màu','Chuẩn bị 15 phút · Nấu 35 phút','Đặc sản Huế: con cá kho riu riu không nát, bùi béo và thơm rau răm.',[
+    'Cá bống thệ làm sạch, để ráo. Thịt ba rọi thái mỏng vừa ăn.',
+    'Xếp một lớp cá xen kẽ một lớp thịt ba rọi, rau răm, ớt bột và tiêu.',
+    'Nêm nước mắm, đường, nước màu vừa miệng rồi để thấm 20 phút.',
+    'Kho lửa riu riu đến khi cá săn chắc, gần như trong suốt và nước cạn sánh.'
+  ],{isKho:true,fish:'cá bống thệ',prov:'Thừa Thiên Huế'}),
+  healthyDish('Cá chuồn kho mít non','Món mặn','Trung','sea','cá chuồn',120,'Kho','mít non, nghệ, hành tím, ớt, nước mắm','Chuẩn bị 20 phút · Nấu 30 phút','Đặc sản đất Quảng: thịt cá chuồn chắc ngọt hòa với mít non bùi thơm.',[
+    'Cá chuồn làm sạch, chặt khúc vừa ăn, ướp muối nghệ và hành tím.',
+    'Mít non gọt vỏ, cắt miếng vừa ăn, luộc sơ rồi để ráo.',
+    'Xếp mít non dưới đáy nồi, đặt cá chuồn lên trên, thêm nước mắm và ớt.',
+    'Kho lửa nhỏ 25 đến 30 phút đến khi mít mềm bùi và cá thấm đậm.'
+  ],{isKho:true,fish:'cá chuồn',prov:'Quảng Nam'}),
+  healthyDish('Cá chuồn kho cà chua bi','Món mặn','Trung','sea','cá chuồn',120,'Kho','cà chua bi, hành tím, tiêu, ớt, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Kiểu kho đất Quảng với cà chua trái nhỏ chua dịu tự nhiên.',[
+    'Cá chuồn gành làm sạch, chặt khúc, chiên sơ cho săn mặt.',
+    'Phi thơm hành tím, cho cà chua bi nguyên trái vào đảo nhẹ.',
+    'Xếp cá vào nồi, nêm nước mắm, ít đường, tiêu và ớt tươi.',
+    'Kho lửa nhỏ đến khi nước sánh lại và cá thấm vị chua mặn.'
+  ],{isKho:true,fish:'cá chuồn',prov:'Quảng Nam'}),
+  healthyDish('Cá nục chuối kho dưa hường','Món mặn','Trung','sea','cá nục chuối',120,'Kho','dưa hường, hành tím, ớt, nước mắm, tiêu','Chuẩn bị 15 phút · Nấu 30 phút','Đặc sản Hội An (cửa Đại Chiêm): béo ngọt thanh dịu nhờ dưa hường.',[
+    'Cá nục chuối làm sạch, ướp nước mắm, hành tím, tiêu và ớt 15 phút.',
+    'Dưa hường thái miếng vừa ăn.',
+    'Xếp xen kẽ dưa hường với cá nục chuối trong nồi đất.',
+    'Kho lửa nhỏ đến khi dưa mềm, nước kho sánh và cá thấm vị.'
+  ],{isKho:true,fish:'cá nục chuối',prov:'Hội An, Quảng Nam'}),
+  healthyDish('Cá đối kho dưa cải','Món mặn','Trung','sea','cá đối',120,'Kho','dưa cải chua, hành tím, ớt, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Món kho quen thuộc đất Quảng, vị chua dịu chống ngán.',[
+    'Cá đối làm sạch, ướp nhẹ nước mắm và tiêu.',
+    'Dưa cải chua rửa bớt mặn, vắt ráo, cắt khúc.',
+    'Xếp dưa cải xen kẽ cá, thêm ớt và nước nóng xâm xấp.',
+    'Kho lửa nhỏ 20 đến 25 phút đến khi dưa mềm và cá thấm.'
+  ],{isKho:true,fish:'cá đối',prov:'Quảng Nam'}),
+  healthyDish('Cá hố kho tép mỡ','Món mặn','Trung','sea','cá hố',120,'Kho','tép mỡ, hành tím, ớt, nước mắm, đường','Chuẩn bị 15 phút · Nấu 25 phút','Đặc sản đất Quảng, nước kho béo thơm chấm rau sống Trà Quế.',[
+    'Cá hố làm sạch, cắt khúc vừa ăn, ướp nước mắm và tiêu.',
+    'Thắng mỡ heo lấy tép mỡ giòn.',
+    'Xếp cá vào nồi, thêm tép mỡ, hành tím, ớt và nước màu.',
+    'Kho lửa nhỏ đến khi nước kho sánh béo, dùng kèm rau sống.'
+  ],{isKho:true,fish:'cá hố',prov:'Quảng Nam'}),
+  healthyDish('Cá ngạnh kho măng chua','Món mặn','Trung','sea','cá ngạnh',120,'Kho','măng chua, hành tím, nghệ, ớt, nước mắm','Chuẩn bị 15 phút · Nấu 30 phút','Đặc sản Quảng Bình: thịt cá dai ngọt hòa quyện măng chua giòn.',[
+    'Cá ngạnh làm sạch nhớt với muối, cắt khúc vừa ăn.',
+    'Măng chua rửa kỹ, luộc sơ và vắt ráo.',
+    'Xếp măng và cá vào nồi, ướp nước mắm, nghệ, hành tím và ớt.',
+    'Kho lửa nhỏ đến khi nước cạn sánh, cá thấm vị chua cay.'
+  ],{isKho:true,fish:'cá ngạnh',prov:'Quảng Bình'}),
+  healthyDish('Cá rô thóp kho lá nghệ','Món mặn','Trung','sea','cá rô',120,'Kho','lá nghệ tươi, ớt, nước mắm, nước màu','Chuẩn bị 15 phút · Nấu 40 phút','Đặc sản Quảng Bình: cá rô con kho rục thơm lừng mùi lá nghệ.',[
+    'Cá rô con (rô thóp) rửa sạch kỹ, để ráo.',
+    'Lót lá nghệ tươi rửa sạch dưới đáy nồi, xếp cá lên trên.',
+    'Ướp nước mắm, nước màu, tiêu và ớt rồi kho lửa thật nhỏ.',
+    'Kho lâu đến khi xương cá mềm rục, thấm đượm hương lá nghệ.'
+  ],{isKho:true,fish:'cá rô',prov:'Quảng Bình'}),
+  healthyDish('Cá ngừ kho khế muối','Món mặn','Trung','sea','cá ngừ',120,'Kho','khế muối, hành tím, ớt, nước mắm, tiêu','Chuẩn bị 15 phút · Nấu 25 phút','Món kho dân dã miền Trung: cá ngừ săn chắc đậm vị khế muối.',[
+    'Cá ngừ làm sạch, cắt khúc, ướp muối tiêu và hành tím.',
+    'Khế muối rửa sơ, vắt nhẹ cho bớt mặn.',
+    'Xếp khế muối và cá vào nồi, thêm ít nước và ớt.',
+    'Kho lửa nhỏ 20 đến 25 phút đến khi nước sánh lại.'
+  ],{isKho:true,fish:'cá ngừ',prov:'Quảng Bình'}),
+  healthyDish('Cá mòi kho rục','Món mặn','Trung','sea','cá mòi',120,'Kho','riềng, gừng, ớt, nước mắm, nước màu','Chuẩn bị 15 phút · Nấu 50 phút','Xương đầu và xương sống mềm rục, ăn trọn canxi rất béo thơm.',[
+    'Cá mòi làm sạch vảy và ruột, rửa muối gừng cho hết tanh.',
+    'Lót riềng và gừng dưới đáy nồi, xếp cá lên trên.',
+    'Nêm nước mắm, nước màu, ớt và đổ nước xâm xấp.',
+    'Kho lửa thật nhỏ liu riu đến khi xương cá mềm rục, nước cạn sánh.'
+  ],{isKho:true,fish:'cá mòi',prov:'Quảng Nam'}),
+  healthyDish('Cá trắm đen kho dưa chua','Món mặn','Bắc','sea','cá trắm đen',130,'Kho','dưa cải chua, thịt ba chỉ, riềng, gừng, nước mắm','Chuẩn bị 15 phút · Nấu 40 phút','Thịt cá trắm đen chắc ngọt, dưa cải chua dịu thanh đậm vị Bắc.',[
+    'Cá trắm đen làm sạch, cắt khúc dày, ướp nước mắm và tiêu.',
+    'Lót riềng và dưa cải chua dưới đáy nồi, xếp cá và thịt ba chỉ lên trên.',
+    'Thêm nước dưa pha loãng xâm xấp mặt cá.',
+    'Kho lửa nhỏ 35 đến 40 phút đến khi nước sánh và cá thấm đều.'
+  ],{isKho:true,fish:'cá trắm đen',prov:'Miền Bắc'}),
+  healthyDish('Cá chạch kho tương riềng','Món mặn','Bắc','sea','cá chạch',120,'Kho','tương bần, riềng giã, gừng, ớt, nước màu','Chuẩn bị 20 phút · Nấu 40 phút','Đậm đà đưa cơm, thịt chạch dai thơm mùi tương riềng.',[
+    'Cá chạch làm sạch nhớt kỹ bằng muối hoặc tro, để ráo.',
+    'Lót riềng giã dưới đáy nồi, xếp cá chạch lên trên.',
+    'Thêm tương bần pha loãng, gừng, nước màu và ớt.',
+    'Kho lửa nhỏ 35 đến 40 phút đến khi nước sánh keo.'
+  ],{isKho:true,fish:'cá chạch',prov:'Miền Bắc'}),
+  healthyDish('Cá mè kho trái chay','Món mặn','Bắc','sea','cá mè',120,'Kho','trái chay chua, riềng, ớt khô, nước mắm','Chuẩn bị 15 phút · Nấu 40 phút','Cách kho cổ truyền miền Bắc giúp khử tanh hoàn toàn và tạo vị chua dịu.',[
+    'Cá mè làm sạch, rán sơ hai mặt cho săn thịt.',
+    'Lót riềng và trái chay chua thái lát dưới đáy nồi.',
+    'Xếp cá lên trên, thêm nước mắm, nước màu và ớt khô.',
+    'Kho lửa nhỏ đến khi nước sánh và cá thấm vị chua thanh.'
+  ],{isKho:true,fish:'cá mè',prov:'Miền Bắc'}),
+  healthyDish('Cá đồng kho lá gừng non','Món mặn','Bắc','sea','cá đồng',120,'Kho','lá gừng non, nước mắm, tiêu, ớt, nước màu','Chuẩn bị 15 phút · Nấu 30 phút','Thơm nồng vị lá gừng non, dân dã đậm chất đồng quê.',[
+    'Cá đồng làm sạch, ướp nước mắm, nước màu và tiêu 15 phút.',
+    'Lá gừng non rửa sạch, thái nhỏ hoặc lót nguyên lá dưới đáy nồi.',
+    'Xếp cá lên trên, thêm ớt và ít nước nóng xâm xấp.',
+    'Kho lửa nhỏ đến khi nước sánh lại và dậy mùi lá gừng.'
+  ],{isKho:true,fish:'cá đồng',prov:'Miền Bắc'}),
+  healthyDish('Cá trê kho trần bì','Món mặn','Bắc','sea','cá trê',120,'Kho','trần bì (vỏ quýt khô), gừng, hành tím, nước mắm','Chuẩn bị 20 phút · Nấu 35 phút','Mùi trần bì thơm ấm, khử tanh và làm món kho thanh hơn.',[
+    'Cá trê xát muối chanh sạch nhớt, cắt khúc vừa ăn.',
+    'Trần bì ngâm mềm, thái sợi nhỏ; gừng thái lát.',
+    'Ướp cá với nước mắm, nước màu, gừng và hành tím 20 phút.',
+    'Kho lửa nhỏ cùng trần bì đến khi nước sánh keo và dậy mùi thơm.'
+  ],{isKho:true,fish:'cá trê',prov:'Miền Bắc',diff:'Trung bình'}),
+  healthyDish('Cá rô đồng kho khế','Món mặn','Bắc','sea','cá rô đồng',120,'Kho','khế chua, hành tím, ớt, nước mắm, nước màu','Chuẩn bị 15 phút · Nấu 30 phút','Thịt cá rô chắc ngọt hòa với khế chua thanh dịu.',[
+    'Cá rô đồng làm sạch, khứa nhẹ, ướp nước mắm và tiêu.',
+    'Khế chua cắt lát, lót một phần dưới đáy nồi.',
+    'Xếp cá và phần khế còn lại lên trên, thêm nước màu và ớt.',
+    'Kho lửa nhỏ 25 đến 30 phút đến khi nước cạn sánh.'
+  ],{isKho:true,fish:'cá rô đồng',prov:'Miền Bắc'}),
+  healthyDish('Cá bống kho dừa rám','Món mặn','Nam','sea','cá bống',110,'Kho','cùi dừa rám thái lát, tiêu, hành tím, nước mắm','Chuẩn bị 15 phút · Nấu 30 phút','Đặc trưng miền Nam: béo bùi thơm ngon từ cùi dừa rám.',[
+    'Cá bống làm sạch, ướp nước mắm, đường, tiêu và hành tím 20 phút.',
+    'Dừa rám xắt lát mỏng dài bằng hai lóng tay.',
+    'Xếp cá và dừa rám vào nồi đất, thêm ít nước màu và nước nóng.',
+    'Kho lửa nhỏ đến khi nước sánh lại và dừa thấm đậm gia vị.'
+  ],{isKho:true,fish:'cá bống',prov:'Nam Bộ'}),
+  healthyDish('Cá bống kèo kho tộ','Món mặn','Nam','sea','cá bống kèo',120,'Kho','tiêu xay, hành tím, ớt, nước mắm, nước màu','Chuẩn bị 15 phút · Nấu 25 phút','Đặc sản miền Tây kho kẹo cay tiêu trong tộ đất.',[
+    'Cá bống kèo chà sạch nhớt bằng muối và chanh, rửa kỹ để ráo.',
+    'Ướp cá với nước mắm, đường, nước màu, tiêu và hành tím 20 phút.',
+    'Kho lửa vừa trong tộ đất đến khi sôi rồi hạ nhỏ lửa.',
+    'Kho đến khi nước sệt lại, rắc thêm nhiều tiêu xay và ớt lát.'
+  ],{isKho:true,fish:'cá bống kèo',prov:'Miền Tây'}),
+  healthyDish('Cá dứa kho tộ','Món mặn','Nam','sea','cá dứa',120,'Kho','tiêu xay, hành tím, tỏi, ớt, nước mắm, nước màu','Chuẩn bị 10 phút · Nấu 25 phút','Thịt cá dứa béo thơm mềm ngọt, ít tanh và rất đưa cơm.',[
+    'Cá dứa cắt khứa rửa sạch, ướp nước màu, hành tím, tiêu và nước mắm 10 phút.',
+    'Cho cá vào tộ đất, thêm ít dầu ăn, tỏi băm và ớt.',
+    'Kho lửa nhỏ đến khi nước sánh keo và bám đều khứa cá.',
+    'Rắc hành lá và tiêu xay trước khi dọn.'
+  ],{isKho:true,fish:'cá dứa',prov:'Nam Bộ'}),
+  healthyDish('Cá kho quẹt miền Nam','Món mặn','Nam','sea','cá lòng tong',100,'Kho','nước mắm, đường, tiêu sọ đập dập, hành tím, ớt','Chuẩn bị 15 phút · Nấu 25 phút','Kho kẹo mặn ngọt cay nồng trong tộ đất, chấm rau củ luộc cực ngon.',[
+    'Cá lòng tong làm sạch, để thật ráo nước.',
+    'Thắng nước màu với ít dầu ăn, phi thơm hành tím và tỏi.',
+    'Cho nước mắm, đường, tiêu sọ đập dập và cá vào tộ đất.',
+    'Kho lửa thật nhỏ đến khi nước kẹo sệt, chấm cùng bông bí hoặc rau củ luộc.'
+  ],{isKho:true,fish:'cá lòng tong',prov:'Miền Tây'})
+];
+fillTo(CA_KHO_DAC_SAN,CA_KHO_DAC_SAN.length);
+
+/* ---------- CÁ HEO & CÁ XÁC MIỀN TÂY (đối chiếu nguồn thực tế) ---------- */
+const CA_MIEN_TAY=[
+  healthyDish('Cá heo sông kho tộ','Món mặn','Nam','sea','cá heo',120,'Kho','nước màu dừa, nước mắm, đường, tiêu giã dập, ớt, tóp mỡ','Chuẩn bị 15 phút · Nấu 30 phút','Đặc sản mùa nước nổi miền Tây: thịt cá béo mềm, nước kho sền sệt đậm đà.',[
+    'Cá heo sông cắt đầu (bỏ phần miệng có ngạnh nhọn), bỏ ruột, vây, đuôi; chà kỹ bằng muối chanh hoặc lá sả cho hết nhớt rồi rửa sạch.',
+    'Xếp cá vào tộ đất, ướp nước màu dừa, nước mắm, đường, tiêu giã dập và ớt xắt lát 20 phút.',
+    'Kho lửa liu riu đến khi nước rút sền sệt và thịt cá chín mềm.',
+    'Thêm ít tóp mỡ hoặc dầu ăn, rắc tiêu xay và dùng nóng với cơm trắng.'
+  ],{isKho:true,fish:'cá heo',prov:'Miền Tây'}),
+  healthyDish('Cá heo kho tiêu','Món mặn','Nam','sea','cá heo',120,'Kho','tiêu xay, hành tím, tỏi, nước mắm, đường, ớt, hành lá','Chuẩn bị 15 phút · Nấu 25 phút','Thịt cá heo béo thơm tự nhiên hòa cùng nước kho cay nồng mùi tiêu.',[
+    'Cá heo cắt bỏ ngạnh miệng, vây, đuôi, chà sạch nhớt bằng nước muối chanh rồi rửa ráo.',
+    'Ướp cá với nước mắm, đường, muối và ít bột ngọt trong 20 phút.',
+    'Thắng đường thành màu cánh gián, phi thơm tỏi hành tím rồi cho cá vào đảo săn.',
+    'Thêm 1 chén nước xâm xấp, kho lửa vừa 20 đến 25 phút đến khi sệt lại, thêm hành lá, tiêu xay và ớt.'
+  ],{isKho:true,fish:'cá heo',prov:'Miền Tây'}),
+  healthyDish('Cá heo kho lạt','Món mặn','Nam','sea','cá heo',120,'Kho','me tươi, tiêu xanh, đầu hành lá, hành tím, tương ớt, nước mắm','Chuẩn bị 15 phút · Nấu 25 phút','Vị mặn ngọt chua dịu, nước kho nhiều để chấm rau đồng miền Tây.',[
+    'Cá heo trụng sơ nước sôi, chà muối hạt sạch nhớt, cắt bỏ ngạnh miệng và rửa sạch.',
+    'Xào thơm hành tím, gốc hành lá và tiêu xanh đập dập, thêm nước màu rồi cho cá vào xóc săn.',
+    'Thêm nước mắm, đường, 2 trái me tươi và nước lọc xâm xấp, kho lửa vừa.',
+    'Khi sôi cho ít tương ớt tạo độ sánh, kho đến khi cá mềm, rắc tiêu xay, hành lá và ăn kèm rau đồng.'
+  ],{isKho:true,fish:'cá heo',prov:'Miền Tây'}),
+  healthyDish('Cá xác sọc kho tộ','Món mặn','Nam','sea','cá xác sọc',120,'Kho','nước màu dừa, đầu hành lá, nước mắm, tiêu xay, ớt, mỡ heo','Chuẩn bị 15 phút · Nấu 25 phút','Món kho dân dã miền Tây: thịt cá béo ngọt, thơm đầu hành và tiêu.',[
+    'Cá xác sọc làm sạch ruột, vây, chà muối sạch nhớt rồi rửa ráo.',
+    'Ướp cá trong tộ đất với nước mắm, nước màu dừa, đầu hành lá xắt nhuyễn và ớt 15 phút.',
+    'Kho lửa liu riu, trở nhẹ hai mặt đến khi nước rút gần cạn đáy nồi.',
+    'Thêm ít mỡ heo và tiêu xay rồi nhắc xuống ăn nóng.'
+  ],{isKho:true,fish:'cá xác sọc',prov:'Miền Tây'}),
+  healthyDish('Cá xác kho tiêu','Món mặn','Nam','sea','cá xác sọc',120,'Kho','nước màu, nước mắm, đường, tiêu xay, hành lá','Chuẩn bị 15 phút · Nấu 20 phút','Đậm đà, dễ làm, thịt cá xác mềm béo quyện mùi tiêu cay thơm.',[
+    'Cá xác làm sạch ruột, vây, đuôi, chà muối khử tanh rồi rửa ráo.',
+    'Ướp cá với nước màu và ít đường khoảng 10 phút.',
+    'Làm nóng chảo với ít dầu, đảo cho cá săn mặt rồi thêm nước mắm và nước xâm xấp.',
+    'Kho lửa nhỏ 15 phút đến khi nước sệt lại, rắc tiêu xay và hành lá rồi tắt bếp.'
+  ],{isKho:true,fish:'cá xác sọc',prov:'Miền Tây'})
+];
+fillTo(CA_MIEN_TAY,CA_MIEN_TAY.length);
+
+/* ---------- MÓN DÂN DÃ LẠ MIỆNG 3 MIỀN & BÌNH ĐỊNH (đối chiếu nguồn thực tế) ---------- */
+const DAN_DA_VUNG_MIEN=[
+  healthyDish('Thịt xíu Huế','Món mặn','Trung','meat','thịt ba chỉ',110,'Kho','mật mía, dầu màu điều, nước tương, nước mắm, ngũ vị hương, hành tím, mè rang','Chuẩn bị 20 phút · Nấu 45 phút','Đậm đà đặc sản Huế, thịt mềm bóng sốt mặn ngọt, ăn với cơm hoặc bánh mì.',[
+    'Thịt ba chỉ (hoặc nạc vai) rửa sạch, chần sơ nước sôi rồi cắt miếng vừa ăn.',
+    'Ướp thịt với mật mía, nước tương, nước mắm và hành tím băm trong 20 đến 30 phút.',
+    'Phi thơm hành tím với ít dầu màu điều, cho thịt vào đảo săn mặt.',
+    'Thêm nước xâm xấp, rim lửa nhỏ đến khi thịt mềm và sốt sánh lại, thêm ít ngũ vị hương và mè rang.'
+  ],{prov:'Thừa Thiên Huế'}),
+  healthyDish('Thịt xá xíu Quảng Nam','Món mặn','Trung','meat','thịt ba chỉ',110,'Kho','ngũ vị hương, xì dầu, tỏi, tiêu, đường','Chuẩn bị 15 phút · Nấu 30 phút','Bên ngoài vàng nâu thơm ngũ vị, bên trong mềm đậm vị đất Quảng.',[
+    'Thịt ba rọi rút sườn rửa sạch, thái miếng mỏng vừa dài khoảng nửa gang tay.',
+    'Ướp thịt với ngũ vị hương, đường, muối, tiêu, xì dầu và tỏi băm 15 đến 20 phút.',
+    'Chiên sơ thịt cho vàng đều hai mặt.',
+    'Thêm ít nước sôi vào nước ướp rồi đổ vào chảo rim lửa nhỏ đến khi nước sốt sánh đặc.'
+  ],{prov:'Quảng Nam'}),
+  healthyDish('Ếch chiên sả ớt','Món mặn','Trung','meat','ếch',120,'Chiên','sả băm, ớt băm, tỏi, nghệ, nước mắm, tiêu','Chuẩn bị 20 phút · Nấu 18 phút','Thịt ếch trắng chắc săn giòn ngoài, cay thơm mùi sả ớt rất đưa cơm.',[
+    'Thịt ếch làm sạch, bóp muối và gừng (hoặc rượu gừng) cho hết mùi, chặt miếng vừa ăn, để thật ráo.',
+    'Ướp ếch với nước mắm, tiêu, ít nghệ và tỏi băm 20 phút.',
+    'Chiên ếch lửa vừa đến khi vàng săn rồi vớt ra để ráo dầu.',
+    'Phi thơm sả băm và ớt băm, cho ếch vào xóc đều 1 đến 2 phút trên lửa lớn.'
+  ],{prov:'Miền Trung & Nam'}),
+  healthyDish('Ếch xào sả ớt','Món mặn','Trung','meat','ếch',120,'Xào','sả băm, ớt tươi, hành tím, tỏi, nước màu, nước mắm','Chuẩn bị 20 phút · Nấu 15 phút','Món đồng nội quen thuộc của cơm niêu Huế và miền Trung, thơm cay đậm đà.',[
+    'Ếch làm sạch với muối gừng, chặt miếng vừa ăn, để thật ráo nước.',
+    'Ướp ếch với nước mắm, nước màu, tiêu, hành tỏi ớt băm 30 phút.',
+    'Phi thơm hành tỏi, cho ếch vào xào lửa lớn cho săn thịt.',
+    'Thêm sả ớt băm vào đảo đều đến khi chín thơm, thêm hành lá rồi tắt bếp.'
+  ],{prov:'Thừa Thiên Huế'}),
+  healthyDish('Ếch xào lăn','Món mặn','Nam','meat','ếch',120,'Xào','bột cà ri, sả băm, nước cốt dừa, hành tây, đậu phộng rang','Chuẩn bị 20 phút · Nấu 15 phút','Thơm béo mùi cà ri và nước cốt dừa, ăn kèm cơm nóng hoặc bánh mì.',[
+    'Ếch làm sạch với muối gừng, chặt miếng vừa ăn, ướp bột cà ri, sả băm, tỏi và nước mắm 20 phút.',
+    'Phi thơm sả tỏi, cho ếch vào xào săn.',
+    'Thêm ít nước cốt dừa và hành tây múi cau, đảo đều đến khi sánh.',
+    'Rắc đậu phộng rang đập dập và ngò ôm trước khi dọn.'
+  ],{prov:'Miền Tây'}),
+  healthyDish('Ếch xào lá cách','Món mặn','Nam','meat','ếch',120,'Xào','lá cách, sả băm, ớt, tỏi, nước cốt dừa ít','Chuẩn bị 20 phút · Nấu 15 phút','Đặc sản dân dã miền Tây: thịt ếch ngọt dai hòa với mùi thơm lạ của lá cách.',[
+    'Ếch làm sạch, chặt miếng vừa ăn, ướp sả băm, ớt, tỏi, tiêu và nước mắm 20 phút.',
+    'Lá cách rửa sạch, cắt miếng vừa ăn.',
+    'Phi thơm sả tỏi, xào ếch lửa lớn cho săn chín.',
+    'Cho lá cách vào đảo nhanh 1 đến 2 phút đến khi vừa mềm, nêm lại vừa ăn.'
+  ],{prov:'Miền Tây'}),
+  healthyDish('Tré Bình Định','Món nhẹ','Trung','light','tai heo',70,'Trộn','thịt ba chỉ, da heo, thính gạo, riềng, tỏi, ớt, mè rang, lá ổi non','Chuẩn bị 30 phút · Nấu 45 phút','Đặc sản xứ Nẫu: giòn sần sật, chua nhẹ lên men, thơm thính gạo và lá ổi.',[
+    'Luộc chín thịt ba chỉ, da heo và tai heo với gừng muối, vớt ngâm nước đá rồi thái sợi.',
+    'Trộn đều với tỏi, riềng, ớt băm, nước mắm, đường, tiêu, mè rang và thính gạo.',
+    'Gói chặt cùng lá ổi non và lá chuối, ủ nơi thoáng mát 2 đến 3 ngày cho lên men chua dịu.',
+    'Khi ăn đánh tơi tré, ăn kèm bánh tráng nướng, rau sống hoặc trộn xoài xanh.'
+  ],{prov:'Bình Định',lightType:'chua',diff:'Trung bình'}),
+  healthyDish('Mực ngào Bình Định','Món mặn','Trung','sea','mực khô',90,'Rim','tỏi băm, tương cà, tương ớt, mạch nha, đường, chanh','Chuẩn bị 15 phút · Nấu 15 phút','Đặc sản Quy Nhơn: mực khô nướng dai ngọt áo sốt tỏi ớt chua cay bóng đẹp.',[
+    'Mực khô nướng than hồng khoảng 1 phút mỗi mặt cho săn thơm rồi cắt miếng vừa ăn.',
+    'Phi thơm tỏi băm, cho tương cà, tương ớt, đường và mạch nha đun lửa nhỏ đến khi sánh.',
+    'Cho mực nướng vào đảo đều lửa nhỏ 4 phút để sốt áo kín.',
+    'Vắt ít nước cốt chanh đảo thêm 2 phút rồi tắt bếp.'
+  ],{prov:'Bình Định'}),
+  healthyDish('Trứng cá chuồn rán Cù Lao Xanh','Món mặn','Trung','sea','trứng cá chuồn',100,'Chiên','dầu ăn, nước mắm chua ngọt, ớt tỏi','Chuẩn bị 10 phút · Nấu 10 phút','Đặc sản biển Bình Định: hạt trứng giòn lụp bụp độc đáo, béo thơm.',[
+    'Trứng cá chuồn nhúng nước rửa nhẹ, để thật ráo.',
+    'Đun dầu nóng, thả từng mảng trứng cá vào chiên lửa vừa.',
+    'Chiên đến khi trứng chuyển trắng sữa và giòn đều thì vớt ra giấy thấm dầu.',
+    'Dùng nóng cùng nước mắm tỏi ớt chua ngọt.'
+  ],{prov:'Bình Định'}),
+  healthyDish('Chả ram tôm đất Bình Định','Món mặn','Trung','sea','tôm đất',100,'Chiên','thịt heo băm, bánh tráng gạo, hành tím, tiêu','Chuẩn bị 25 phút · Nấu 15 phút','Đặc sản nổi tiếng Bình Định: cuốn nhỏ giòn rụm, ngọt đậm tôm đất.',[
+    'Tôm đất bóc vỏ, bỏ đầu, ướp nhẹ hành tím, muối và tiêu.',
+    'Trộn ít thịt ba chỉ băm cùng gia vị.',
+    'Đặt tôm đất và chút thịt lên bánh tráng mỏng, cuốn gọn chặt tay.',
+    'Chiên lửa vừa đến khi vàng giòn rụm, ăn kèm rau sống và nước mắm chua ngọt.'
+  ],{prov:'Bình Định',diff:'Trung bình'}),
+  healthyDish('Gié bò Tây Sơn','Món mặn','Trung','meat','ruột non bò',110,'Kho','lá giang, sả, gừng, ớt, nước dừa, mắm ruốc','Chuẩn bị 25 phút · Nấu 35 phút','Món dân dã độc đáo vùng đất võ Bình Định: vị béo, cay nồng, chua dịu và đắng nhẹ lạ miệng.',[
+    'Chọn ruột non bò tươi có dịch gié, làm sạch mặt ngoài và sơ chế cùng nội tạng bò.',
+    'Phi thơm sả, gừng, ớt và ít mắm ruốc.',
+    'Cho gié bò và nước dừa vào nấu sôi, thêm lá giang tạo vị chua thanh.',
+    'Nấu đến khi nước sánh nâu thơm nồng, dọn nóng kèm bún tươi, rau sống và bánh tráng mè nướng.'
+  ],{prov:'Bình Định',diff:'Khó'}),
+  healthyDish('Khô cá đù chiên cháy tỏi Bình Định','Món mặn','Trung','sea','cá đù một nắng',100,'Chiên','tỏi băm, nước mắm, đường, giấm, ớt băm','Chuẩn bị 10 phút · Nấu 15 phút','Đặc sản Bình Định: thịt dai ngọt giòn mặt, thấm sốt mắm tỏi ớt đậm đà.',[
+    'Cá đù một nắng rửa sạch, để ráo rồi chiên vàng giòn hai mặt, gắp ra.',
+    'Phi thơm nhiều tỏi băm với ít dầu.',
+    'Cho nước mắm, đường, giấm, ớt băm và chút nước đun lửa nhỏ cho keo.',
+    'Thả cá vào đảo đều cho thấm sốt cháy tỏi rồi tắt bếp.'
+  ],{prov:'Bình Định'})
+];
+fillTo(DAN_DA_VUNG_MIEN,DAN_DA_VUNG_MIEN.length);
+
 D.push(...NEW);
 /* Dọn dẹp các món ghép tổ hợp phi thực tế (AI-generated combos) khỏi thực đơn */
 function isUnrealisticDish(x){

@@ -716,7 +716,6 @@ function bfPickRandom(isClick) {
       <a class="light" href="${bfEsc(p.map_url)}" target="_blank" rel="noopener">📍 Chỉ đường</a>
     </div>
   `;
-  if (isClick) bfToast('Gợi ý sáng nay: ' + p.name);
 }
 function bfOpenDetail(id) {
   const p = bfState.places.find(x => x.id === id);
