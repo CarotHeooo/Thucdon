@@ -827,7 +827,638 @@ const LIGHT4=[
 ];
 fillTo(LIGHT4,LIGHT4.length);
 
+/* ---------- BỔ SUNG MÓN HEALTHY / EAT CLEAN (Mặn · Nhẹ · Rau · Canh · Chay) ---------- */
+function healthyDish(n,g,r,cat,ing,q,method,extra,time,nutri,steps,opts){
+  opts=opts||{};
+  return {n:n,g:g,r:r,cat:cat,ing:ing,q:q,method:method,extra:extra,
+    time:time,diff:opts.diff||'Dễ',nutri:nutri,pair:opts.pair||PAIR[cat],
+    veg:!!opts.veg,isKho:!!opts.isKho,fish:opts.fish||'',
+    lightType:opts.lightType||'',carb:!!opts.carb,
+    prov:opts.prov||(r==='Cả 3 miền'?'Phổ biến cả 3 miền':'Nhiều tỉnh miền '+r),
+    season:opts.season||'Quanh năm',steps:steps};
+}
+const HEALTHY_DISHES=[
+  // --- MÓN MẶN HEALTHY (30 món) ---
+  healthyDish('Ức gà áp chảo chanh tỏi','Món mặn','Cả 3 miền','meat','ức gà',120,'Áp chảo','tỏi băm, nước cốt chanh, tiêu, ít dầu ô liu','Chuẩn bị 10 phút · Nấu 12 phút','Giàu đạm nạc, ít béo, ít dầu mỡ, phù hợp ăn kiêng và tập luyện.',[
+    'Rửa sạch ức gà, thấm khô rồi khứa nhẹ hoặc thái lát dày khoảng 1,5 cm.',
+    'Ướp ức gà với tỏi băm, muối, tiêu và ít nước cốt chanh trong 10 phút.',
+    'Làm nóng chảo chống dính với 1 muỗng cà phê dầu ô liu, áp chảo mỗi mặt 4 đến 5 phút lửa vừa đến khi vàng chín.',
+    'Để nghỉ 2 phút rồi thái lát, rắc thêm tiêu và ngò, ăn kèm rau xanh.'
+  ]),
+  healthyDish('Ức gà nướng mật ong tỏi','Món mặn','Cả 3 miền','meat','ức gà',120,'Nướng','mật ong ít, tỏi băm, tiêu, nước tương nhạt','Chuẩn bị 10 phút · Nấu 18 phút','Đạm nạc cao, nướng không ngập dầu, vị thanh nhẹ dễ ăn.',[
+    'Ức gà rửa sạch, thấm khô, khứa vài đường để dễ thấm gia vị.',
+    'Ướp với ít mật ong, nước tương nhạt, tỏi băm và tiêu trong 15 phút.',
+    'Nướng nồi chiên không dầu hoặc lò nướng ở 180 độ C trong 15 đến 18 phút, trở mặt giữa chừng.',
+    'Thái miếng vừa ăn, dùng nóng cùng rau luộc hoặc salad.'
+  ]),
+  healthyDish('Ức gà hấp sả gừng','Món mặn','Nam','meat','ức gà',120,'Hấp','sả đập dập, gừng thái sợi, hành lá','Chuẩn bị 10 phút · Nấu 18 phút','Không dùng dầu mỡ, giữ vị ngọt tự nhiên và độ mềm của ức gà.',[
+    'Ức gà rửa sạch, ướp nhẹ với muối, tiêu và gừng thái sợi 10 phút.',
+    'Lót sả đập dập dưới đáy xửng, xếp ức gà lên trên.',
+    'Hấp lửa vừa 15 đến 18 phút đến khi xiên vào không còn nước hồng.',
+    'Để nguội bớt rồi xé sợi hoặc thái lát, rắc hành lá và tiêu.'
+  ]),
+  healthyDish('Ức gà xào nấm ít dầu','Món mặn','Cả 3 miền','meat','ức gà',100,'Xào','nấm hương, hành tây, tỏi, nước tương nhạt','Chuẩn bị 10 phút · Nấu 10 phút','Kết hợp đạm nạc và chất xơ từ nấm, ít calo, nhanh gọn.',[
+    'Ức gà thái miếng mỏng vừa ăn, ướp ít nước tương nhạt và tiêu.',
+    'Nấm hương rửa sạch, cắt đôi; hành tây cắt múi cau.',
+    'Dùng 1 muỗng cà phê dầu, phi tỏi rồi xào nhanh ức gà đến khi săn.',
+    'Cho nấm và hành tây vào đảo thêm 3 đến 4 phút lửa lớn, nêm nhạt và tắt bếp.'
+  ]),
+  healthyDish('Ức gà kho nghệ nhạt','Món mặn','Trung','meat','ức gà',120,'Kho','nghệ tươi, hành tím, tiêu, ít nước mắm','Chuẩn bị 10 phút · Nấu 18 phút','Đạm nạc kết hợp nghệ tươi tốt cho tiêu hóa, nêm nhạt ít đường.',[
+    'Ức gà cắt khối vuông vừa ăn, ướp nghệ tươi giã, hành tím, tiêu và ít nước mắm.',
+    'Làm nóng chảo chống dính với ít dầu, đảo ức gà cho săn mặt.',
+    'Thêm ít nước sôi xâm xấp, kho lửa vừa 12 đến 15 phút đến khi nước cạn sánh.',
+    'Rắc hành lá và tiêu, ăn nóng cùng cơm gạo lứt hoặc rau luộc.'
+  ]),
+  healthyDish('Ức gà sốt cam tươi','Món mặn','Cả 3 miền','meat','ức gà',120,'Áp chảo','nước cam tươi, gừng, mật ong ít, vỏ cam','Chuẩn bị 10 phút · Nấu 12 phút','Giàu vitamin C và đạm nạc, vị chua ngọt thanh từ cam tươi.',[
+    'Ức gà thái lát dày, ướp muối tiêu 10 phút rồi áp chảo ít dầu đến khi chín vàng.',
+    'Vắt nước cam tươi, trộn cùng ít gừng băm và vài giọt mật ong.',
+    'Đổ sốt cam vào chảo, rim lửa nhỏ 2 đến 3 phút đến khi sốt hơi sánh.',
+    'Rưới sốt lên ức gà, thêm ít vỏ cam bào mỏng.'
+  ]),
+  healthyDish('Ức gà cuộn cải thảo hấp','Món mặn','Cả 3 miền','meat','ức gà',110,'Hấp','cải thảo, cà rốt sợi, gừng, tiêu','Chuẩn bị 15 phút · Nấu 15 phút','Ít tinh bột, không dầu mỡ, kết hợp đạm nạc và rau củ trong một món.',[
+    'Trụng mềm lá cải thảo qua nước sôi 30 giây, để ráo.',
+    'Ức gà băm hoặc thái mỏng, trộn cà rốt sợi, gừng băm, muối và tiêu.',
+    'Đặt nhân lên lá cải thảo, cuộn gọn tay.',
+    'Hấp 12 đến 15 phút đến khi nhân chín hẳn, chấm nước tương gừng nhạt.'
+  ]),
+  healthyDish('Cá hồi áp chảo chanh dây','Món mặn','Cả 3 miền','sea','cá hồi',120,'Áp chảo','chanh dây, tỏi, tiêu, dầu ô liu','Chuẩn bị 10 phút · Nấu 10 phút','Giàu omega-3 và đạm tốt, giúp tốt cho tim mạch và ít dầu thừa.',[
+    'Cá hồi thấm khô, ướp muối và tiêu nhẹ hai mặt trong 5 phút.',
+    'Áp chảo mặt da trước khoảng 3 đến 4 phút trên chảo chống dính với ít dầu ô liu.',
+    'Trở mặt áp chảo thêm 2 đến 3 phút đến khi cá chín vừa, gắp ra.',
+    'Lọc nước cốt chanh dây, đun nhanh với ít nước cho sánh nhẹ rồi rưới lên cá.'
+  ]),
+  healthyDish('Cá hồi nướng giấy bạc','Món mặn','Cả 3 miền','sea','cá hồi',120,'Nướng','chanh vàng, thì là, tỏi, tiêu','Chuẩn bị 10 phút · Nấu 15 phút','Giữ trọn omega-3 và độ ẩm tự nhiên, không cần nhiều dầu ăn.',[
+    'Đặt phi lê cá hồi lên giấy bạc, ướp muối, tiêu, tỏi băm và thì là.',
+    'Xếp vài lát chanh mỏng lên trên mặt cá, gói kín giấy bạc.',
+    'Nướng nồi chiên không dầu hoặc lò 180 độ C trong 12 đến 15 phút.',
+    'Mở giấy bạc, dùng nóng cùng măng tây hoặc bông cải xanh hấp.'
+  ]),
+  healthyDish('Cá hồi hấp gừng hành','Món mặn','Cả 3 miền','sea','cá hồi',120,'Hấp','gừng thái sợi, hành lá, nước tương nhạt','Chuẩn bị 10 phút · Nấu 12 phút','Thanh đạm, không chiên rán, giữ nguyên vị béo tự nhiên của cá hồi.',[
+    'Cá hồi rửa sạch, thấm khô, xếp lên đĩa chịu nhiệt.',
+    'Rải gừng thái sợi và đầu hành lên mặt cá, thêm 1 muỗng cà phê nước tương nhạt.',
+    'Hấp lửa vừa 10 đến 12 phút đến khi cá vừa chín tới.',
+    'Rắc hành lá và tiêu, dùng nóng.'
+  ]),
+  healthyDish('Cá hồi kho tộ nhạt','Món mặn','Nam','sea','cá hồi',120,'Kho','hành tím, tiêu, ít nước mắm, gừng','Chuẩn bị 10 phút · Nấu 18 phút','Đạm tốt và omega-3, biến tấu vị truyền thống nhưng giảm mặn giảm đường.',[
+    'Cá hồi cắt khúc dày, ướp ít nước mắm, tiêu, hành tím và gừng.',
+    'Đặt cá vào nồi đất, thêm ít nước sôi xâm xấp.',
+    'Kho lửa nhỏ 12 đến 15 phút, trở nhẹ một lần để cá không nát.',
+    'Rắc hành lá, tiêu và dùng nóng với cơm gạo lứt.'
+  ]),
+  healthyDish('Cá thu nướng sả ớt','Món mặn','Trung','sea','cá thu',120,'Nướng','sả băm, ớt ít, tỏi, nghệ','Chuẩn bị 10 phút · Nấu 18 phút','Giàu omega-3 và protein, nướng không ngập dầu giúp giảm béo.',[
+    'Cá thu rửa sạch, thấm khô, khứa nhẹ hai bên.',
+    'Ướp cá với sả băm, nghệ, tỏi, ít muối và tiêu trong 15 phút.',
+    'Nướng nồi chiên không dầu 180 độ C trong 15 đến 18 phút, trở mặt một lần.',
+    'Dọn nóng ăn kèm rau sống và dưa leo.'
+  ]),
+  healthyDish('Cá basa hấp sả gừng','Món mặn','Nam','sea','cá basa',120,'Hấp','sả, gừng, hành lá, tiêu','Chuẩn bị 10 phút · Nấu 15 phút','Ít calo, mềm ngọt dễ ăn, không dùng dầu mỡ.',[
+    'Phi lê cá basa rửa sạch với muối và chanh, để ráo.',
+    'Ướp cá với gừng sợi, tiêu và ít nước mắm.',
+    'Lót sả dưới xửng, hấp cá 12 đến 15 phút đến khi chín mềm.',
+    'Rắc hành lá, ăn nóng cùng rau luộc.'
+  ]),
+  healthyDish('Cá basa áp chảo tiêu chanh','Món mặn','Nam','sea','cá basa',120,'Áp chảo','tiêu xanh, nước cốt chanh, tỏi','Chuẩn bị 10 phút · Nấu 10 phút','Đạm dễ tiêu, ít dầu mỡ, vị chua thanh dễ ăn.',[
+    'Cá basa thấm khô, ướp muối và tiêu 10 phút.',
+    'Áp chảo mỗi mặt 3 đến 4 phút với 1 muỗng cà phê dầu ô liu.',
+    'Thêm tỏi phi nhẹ và vắt ít nước cốt chanh lên mặt cá trước khi tắt bếp.',
+    'Dùng nóng cùng bông cải hấp hoặc salad.'
+  ]),
+  healthyDish('Cá diêu hồng hấp gừng hành','Món mặn','Nam','sea','cá diêu hồng',130,'Hấp','gừng, hành lá, thì là, tiêu','Chuẩn bị 10 phút · Nấu 15 phút','Đạm trắng ít béo, hấp giữ nguyên dinh dưỡng và vị ngọt thanh.',[
+    'Cá diêu hồng làm sạch, khứa nhẹ hai bên mình cá.',
+    'Nhét vài lát gừng vào bụng cá, ướp nhẹ muối và tiêu.',
+    'Hấp lửa vừa 15 phút đến khi thịt cá trắng đục và dễ tách xương.',
+    'Rắc hành lá và thì là, tắt bếp.'
+  ]),
+  healthyDish('Cá chẽm áp chảo thảo mộc','Món mặn','Cả 3 miền','sea','cá chẽm',120,'Áp chảo','tỏi, tiêu, chanh vàng, dầu ô liu','Chuẩn bị 10 phút · Nấu 10 phút','Cá thịt trắng ít béo, giàu đạm và khoáng chất.',[
+    'Phi lê cá chẽm thấm khô, ướp ít muối và tiêu.',
+    'Làm nóng chảo với 1 muỗng cà phê dầu ô liu, áp chảo mặt da trước 4 phút.',
+    'Trở mặt áp thêm 2 đến 3 phút đến khi cá chín vàng.',
+    'Vắt nhẹ chanh vàng và dùng kèm rau củ hấp.'
+  ]),
+  healthyDish('Cá ngừ áp chảo tiêu đen','Món mặn','Trung','sea','cá ngừ',120,'Áp chảo','tiêu đen đập dập, tỏi, nước tương nhạt','Chuẩn bị 10 phút · Nấu 8 phút','Giàu đạm nạc và ít chất béo bão hòa, rất hợp thực đơn eat clean.',[
+    'Cá ngừ thấm khô, áo đều lớp tiêu đen đập dập và ít muối.',
+    'Áp chảo lửa vừa với rất ít dầu khoảng 2 đến 3 phút mỗi mặt.',
+    'Rưới nhẹ 1 muỗng cà phê nước tương nhạt khi vừa tắt bếp.',
+    'Thái lát dày, ăn kèm dưa leo và rau xanh.'
+  ]),
+  healthyDish('Tôm hấp sả chanh','Món mặn','Cả 3 miền','sea','tôm',110,'Hấp','sả, lá chanh, gừng, tiêu','Chuẩn bị 10 phút · Nấu 8 phút','Ít calo, giàu đạm và canxi, không dùng dầu mỡ.',[
+    'Tôm rửa sạch, cắt râu, rút chỉ đen, để ráo.',
+    'Lót sả đập dập và lá chanh trong nồi hấp.',
+    'Hấp tôm 5 đến 7 phút đến khi vỏ chuyển đỏ cam và thịt săn.',
+    'Chấm muối tiêu chanh nhạt.'
+  ]),
+  healthyDish('Tôm nướng muối ớt ít dầu','Món mặn','Nam','sea','tôm',110,'Nướng','muối hột, ớt băm, tỏi, tiêu','Chuẩn bị 10 phút · Nấu 10 phút','Đạm cao, chất béo thấp, nướng giòn thơm không chiên ngập dầu.',[
+    'Tôm làm sạch, thấm khô, xẻ nhẹ lưng để thấm gia vị.',
+    'Trộn ít muối, ớt băm, tỏi và tiêu rồi xoa đều lên tôm.',
+    'Nướng nồi chiên không dầu 180 độ C trong 8 đến 10 phút.',
+    'Dùng nóng cùng dưa leo và rau thơm.'
+  ]),
+  healthyDish('Tôm áp chảo tỏi chanh','Món mặn','Cả 3 miền','sea','tôm',110,'Áp chảo','tỏi băm, nước cốt chanh, dầu ô liu, tiêu','Chuẩn bị 10 phút · Nấu 7 phút','Chế biến nhanh, giàu protein nạc, vị chanh tỏi thanh nhẹ.',[
+    'Tôm bóc vỏ, rút chỉ đen, thấm khô.',
+    'Phi thơm tỏi với 1 muỗng cà phê dầu ô liu.',
+    'Áp chảo tôm lửa lớn 3 đến 4 phút đến khi săn hồng.',
+    'Nêm ít muối tiêu và vắt nước cốt chanh trước khi dọn.'
+  ]),
+  healthyDish('Thịt bò nạc áp chảo tỏi','Món mặn','Cả 3 miền','meat','thịt bò',110,'Áp chảo','tỏi lát, tiêu đen, ít dầu ô liu','Chuẩn bị 10 phút · Nấu 8 phút','Giàu sắt và đạm nạc, áp chảo nhanh không ngấy mỡ.',[
+    'Thịt bò nạc thái lát vừa hoặc miếng dày khoảng 1 cm, thấm khô.',
+    'Ướp với muối, tiêu đen và ít dầu ô liu 10 phút.',
+    'Áp chảo lửa lớn 2 phút mỗi mặt cùng vài lát tỏi.',
+    'Để nghỉ 2 phút rồi thái miếng, ăn kèm salad hoặc măng tây.'
+  ]),
+  healthyDish('Bò nạc xào cần tây ít dầu','Món mặn','Cả 3 miền','meat','thịt bò',100,'Xào','cần tây, hành tây, tỏi, tiêu','Chuẩn bị 10 phút · Nấu 8 phút','Đạm sắt cao kết hợp chất xơ từ cần tây, hạn chế dầu mỡ.',[
+    'Thịt bò thái mỏng, ướp tỏi, tiêu và ít nước tương nhạt.',
+    'Cần tây rửa sạch cắt khúc; hành tây thái múi.',
+    'Xào bò nhanh tay lửa lớn với 1 muỗng cà phê dầu rồi trút ra.',
+    'Xào cần tây và hành tây 2 phút, cho bò vào đảo đều 1 phút rồi tắt bếp.'
+  ]),
+  healthyDish('Bò nạc nhúng giấm rau sống','Món mặn','Nam','meat','thịt bò',100,'Luộc','giấm gạo, sả, hành tây, rau sống','Chuẩn bị 15 phút · Nấu 10 phút','Không dầu mỡ, ăn kèm nhiều rau sống giàu chất xơ.',[
+    'Thịt bò thái thật mỏng, bày ra đĩa cùng hành tây.',
+    'Đun nước dùng với giấm gạo, sả đập dập và nêm chua thanh.',
+    'Nhúng bò từng lát vừa chín tái để thịt mềm ngọt.',
+    'Ăn kèm rau sống, dưa leo và chuối chát.'
+  ]),
+  healthyDish('Mực hấp gừng hành','Món mặn','Trung','sea','mực',110,'Hấp','gừng, hành lá, sả, tiêu','Chuẩn bị 10 phút · Nấu 8 phút','Đạm hải sản ít béo, chế biến hấp giữ nguyên độ giòn ngọt.',[
+    'Mực làm sạch, khứa vảy rồng, để ráo.',
+    'Xếp mực lên đĩa cùng gừng thái sợi và sả đập dập.',
+    'Hấp lửa lớn 5 đến 7 phút đến khi mực vừa chín, không hấp lâu bị dai.',
+    'Rắc hành lá và chấm muối tiêu chanh.'
+  ]),
+  healthyDish('Mực nướng sa tế nhạt','Món mặn','Trung','sea','mực',110,'Nướng','tỏi, ớt băm, ít sa tế, tiêu','Chuẩn bị 10 phút · Nấu 12 phút','Giàu đạm nạc, nướng bằng nồi chiên không dầu giảm đáng kể dầu thừa.',[
+    'Mực làm sạch, thấm khô, khứa nhẹ thân.',
+    'Ướp với tỏi, tiêu, ít muối và lượng nhỏ sa tế trong 10 phút.',
+    'Nướng 180 độ C khoảng 10 đến 12 phút đến khi săn vàng.',
+    'Cắt khoanh, dùng kèm rau răm và dưa leo.'
+  ]),
+  healthyDish('Trứng hấp kiểu Nhật','Món mặn','Cả 3 miền','meat','trứng',1.5,'Hấp','nước dùng thanh, hành lá, tiêu','Chuẩn bị 5 phút · Nấu 12 phút','Đạm dễ hấp thu, mềm mịn, hoàn toàn không dùng dầu mỡ.',[
+    'Đánh tan trứng với lượng nước dùng gấp đôi, nêm rất nhạt.',
+    'Lọc hỗn hợp qua rây cho mịn rồi đổ vào chén chịu nhiệt.',
+    'Bọc miệng chén, hấp lửa nhỏ 10 đến 12 phút đến khi đông mịn.',
+    'Rắc hành lá và tiêu, dùng nóng.'
+  ]),
+  healthyDish('Trứng cuộn rau củ ít dầu','Món mặn','Cả 3 miền','meat','trứng',1.5,'Áp chảo','cà rốt băm, hành lá, bí ngòi băm','Chuẩn bị 10 phút · Nấu 8 phút','Bổ sung đạm và rau củ ngay trong món trứng, ít dầu.',[
+    'Cà rốt, bí ngòi và hành lá băm thật nhỏ.',
+    'Đánh tan trứng, trộn đều rau củ với ít muối tiêu.',
+    'Phết lớp dầu thật mỏng lên chảo chống dính, đổ từng lớp trứng và cuộn lại.',
+    'Cắt khoanh vừa ăn, dùng nóng.'
+  ]),
+  healthyDish('Đậu hũ non sốt thịt bằm nạc','Món mặn','Bắc','meat','đậu hũ',100,'Kho','thịt nạc bằm, hành lá, cà chua, tiêu','Chuẩn bị 10 phút · Nấu 12 phút','Đạm thực vật kết hợp đạm nạc, mềm thanh dễ tiêu.',[
+    'Đậu hũ non cắt miếng vừa, chần nhẹ nước sôi có muối để không nát.',
+    'Xào thịt nạc bằm với tỏi và cà chua băm đến khi chín.',
+    'Thêm ít nước sôi và nước tương nhạt, thả đậu hũ vào rim nhẹ 5 phút.',
+    'Rắc hành lá và tiêu, tắt bếp.'
+  ]),
+  healthyDish('Sườn cốt lết nạc nướng sả','Món mặn','Nam','meat','thịt heo',110,'Nướng','sả băm, tỏi, nước tương nhạt, tiêu','Chuẩn bị 15 phút · Nấu 18 phút','Chọn thịt nạc, nướng thay vì chiên để giảm dầu mỡ đáng kể.',[
+    'Sườn cốt lết lọc bớt mỡ viền, đập nhẹ cho mềm.',
+    'Ướp với sả băm, tỏi, nước tương nhạt và tiêu 15 phút.',
+    'Nướng nồi chiên không dầu 180 độ C khoảng 15 đến 18 phút, trở mặt giữa chừng.',
+    'Dùng kèm dưa leo, cà chua và rau xanh.'
+  ]),
+  healthyDish('Thịt gà xé phay bóp hành','Món mặn','Trung','meat','gà',120,'Trộn','hành tây, rau răm, nước cốt chanh, tiêu','Chuẩn bị 15 phút · Nấu 15 phút','Thanh mát, không dầu chiên, giàu đạm và rau thơm.',[
+    'Luộc chín thịt gà (ưu tiên phần ức hoặc đùi lọc da), để nguội rồi xé sợi.',
+    'Hành tây thái mỏng ngâm nước đá cho bớt hăng, rau răm rửa sạch.',
+    'Trộn gà xé với hành tây, rau răm, nước cốt chanh, ít muối và tiêu.',
+    'Dọn ngay để hành còn giòn.'
+  ]),
+
+  // --- MÓN NHẸ / SALAD HEALTHY (25 món) ---
+  healthyDish('Salad ức gà xé mè rang','Món nhẹ','Cả 3 miền','light','ức gà',80,'Trộn','xà lách, dưa leo, cà chua bi, sốt mè rang ít','Chuẩn bị 10 phút · Nấu 10 phút','Cân bằng đạm nạc và chất xơ, ít calo, no lâu.',[
+    'Luộc hoặc hấp chín ức gà rồi xé sợi vừa ăn.',
+    'Xà lách, dưa leo và cà chua bi rửa sạch, để ráo.',
+    'Trộn rau với ức gà xé và 1 đến 2 muỗng cà phê sốt mè rang.',
+    'Rắc thêm ít mè rang trước khi ăn.'
+  ],{lightType:'dam'}),
+  healthyDish('Salad cá ngừ cà chua bi','Món nhẹ','Cả 3 miền','light','cá ngừ',75,'Trộn','xà lách, cà chua bi, dưa leo, chanh, tiêu','Chuẩn bị 10 phút · Nấu 0 phút','Giàu protein và omega-3, làm nhanh gọn không cần dầu nặng.',[
+    'Cá ngừ ngâm nước (vắt ráo) xé nhỏ vừa ăn.',
+    'Xà lách xé miếng, cà chua bi bổ đôi, dưa leo thái lát.',
+    'Trộn đều với nước cốt chanh, ít tiêu đen và vài giọt dầu ô liu.',
+    'Dùng ngay khi rau còn giòn tươi.'
+  ],{lightType:'dam'}),
+  healthyDish('Salad tôm bơ chanh leo','Món nhẹ','Cả 3 miền','light','tôm',75,'Trộn','bơ chín, xà lách, dưa leo, chanh leo','Chuẩn bị 10 phút · Nấu 5 phút','Giàu đạm sạch và chất béo tốt từ quả bơ.',[
+    'Tôm luộc chín, bóc vỏ, rút chỉ đen và để nguội.',
+    'Bơ chín cắt khối vuông, xà lách và dưa leo rửa sạch.',
+    'Trộn nhẹ tay tôm, bơ và rau với nước cốt chanh leo và ít muối tiêu.',
+    'Dọn ngay để bơ giữ màu đẹp.'
+  ],{lightType:'dam'}),
+  healthyDish('Salad trứng luộc rau mầm','Món nhẹ','Cả 3 miền','light','trứng',1,'Trộn','rau mầm, cà chua bi, dưa leo, dầu ô liu chanh','Chuẩn bị 10 phút · Nấu 8 phút','Giàu đạm, vitamin và chất xơ tươi từ rau mầm.',[
+    'Luộc trứng 7 đến 8 phút, ngâm nước lạnh, bóc vỏ và cắt múi cau.',
+    'Rau mầm rửa nhẹ tay, để thật ráo; cà chua bi cắt đôi.',
+    'Pha sốt từ nước cốt chanh, dầu ô liu, muối và tiêu.',
+    'Trộn rau rồi xếp trứng lên trên.'
+  ],{lightType:'dam'}),
+  healthyDish('Salad đậu hũ áp chảo mè rang','Món nhẹ','Cả 3 miền','light','đậu hũ',80,'Trộn','xà lách, cà rốt sợi, dưa leo, mè rang','Chuẩn bị 10 phút · Nấu 8 phút','Thuần chay, giàu đạm thực vật và chất xơ.',[
+    'Đậu hũ cứng cắt khối, áp chảo ít dầu đến khi vàng nhẹ các mặt.',
+    'Xà lách, cà rốt bào sợi và dưa leo rửa sạch, để ráo.',
+    'Trộn rau với nước tương chanh nhạt.',
+    'Xếp đậu hũ lên trên, rắc mè rang.'
+  ],{veg:true,lightType:'dam'}),
+  healthyDish('Salad bắp cải tím cà rốt','Món nhẹ','Cả 3 miền','light','bắp cải tím',80,'Trộn','cà rốt, giấm táo, dầu ô liu, mè rang','Chuẩn bị 10 phút · Nấu 0 phút','Giàu chất chống oxy hóa và chất xơ, rất ít calo.',[
+    'Bắp cải tím và cà rốt thái sợi mảnh, ngâm nước đá 5 phút rồi vắt ráo.',
+    'Pha sốt giấm táo, vài giọt dầu ô liu, ít muối và tiêu.',
+    'Trộn đều để rau thấm vị chua nhẹ.',
+    'Rắc mè rang trước khi dùng.'
+  ],{veg:true,lightType:'thanh'}),
+  healthyDish('Salad dưa leo cà chua bi','Món nhẹ','Cả 3 miền','light','dưa leo',80,'Trộn','cà chua bi, hành tây tím, chanh, rau thơm','Chuẩn bị 8 phút · Nấu 0 phút','Thanh mát, nhiều nước, giúp bữa ăn nhẹ bụng.',[
+    'Dưa leo cắt lát, cà chua bi bổ đôi, hành tím thái mỏng.',
+    'Trộn với nước cốt chanh, ít muối, tiêu và rau thơm cắt nhỏ.',
+    'Để mát 5 phút trước khi dùng.'
+  ],{veg:true,lightType:'thanh'}),
+  healthyDish('Salad bí đỏ nướng hạt','Món nhẹ','Cả 3 miền','light','bí đỏ',80,'Trộn','hạt bí, xà lách, dầu ô liu, tiêu','Chuẩn bị 10 phút · Nấu 15 phút','Giàu beta-carotene, chất xơ và chất béo tốt từ hạt.',[
+    'Bí đỏ cắt khối nhỏ, trộn ít dầu ô liu và muối, nướng 180 độ C 15 phút.',
+    'Để bí nguội bớt, xếp lên đĩa xà lách.',
+    'Rắc hạt bí rang và rưới nhẹ giấm táo.'
+  ],{veg:true,lightType:'thanh'}),
+  healthyDish('Salad cải bó xôi táo xanh','Món nhẹ','Cả 3 miền','light','cải bó xôi',75,'Trộn','táo xanh, hạt điều rang ít, chanh, dầu ô liu','Chuẩn bị 10 phút · Nấu 0 phút','Giàu sắt, vitamin và vị chua giòn thanh mát.',[
+    'Cải bó xôi non rửa sạch, để ráo; táo xanh thái lát mỏng.',
+    'Pha sốt chanh, dầu ô liu, ít muối và tiêu.',
+    'Trộn đều rau và táo, rắc vài hạt điều rang đập dập.'
+  ],{veg:true,lightType:'thanh'}),
+  healthyDish('Salad rau càng cua bò áp chảo','Món nhẹ','Nam','light','rau càng cua',80,'Trộn','thịt bò nạc, cà chua bi, hành tím, chanh','Chuẩn bị 10 phút · Nấu 6 phút','Thanh mát, giàu sắt và vitamin C giúp hấp thu sắt tốt hơn.',[
+    'Rau càng cua nhặt sạch, rửa nhẹ tay để khỏi dập, để ráo.',
+    'Thịt bò nạc thái mỏng, áp chảo lửa lớn thật nhanh với ít tỏi.',
+    'Trộn rau với cà chua bi, nước cốt chanh, tiêu và xếp thịt bò lên trên.'
+  ],{lightType:'dam'}),
+  healthyDish('Gỏi cuốn gạo lứt tôm','Món nhẹ','Nam','light','tôm',75,'Cuốn','bánh tráng gạo lứt, rau sống, dưa leo','Chuẩn bị 15 phút · Nấu 5 phút','Tinh bột chậm từ gạo lứt, giàu đạm tôm và rau xanh.',[
+    'Tôm luộc chín, bóc vỏ, chẻ đôi. Rau sống và dưa leo rửa sạch.',
+    'Làm ẩm bánh tráng gạo lứt, xếp rau, dưa leo và tôm.',
+    'Cuốn chặt tay, cắt đôi.',
+    'Chấm nước tương đậu phộng nhạt hoặc nước mắm chua ngọt pha loãng.'
+  ],{lightType:'cuon',carb:true}),
+  healthyDish('Gỏi cuốn ức gà rau củ','Món nhẹ','Cả 3 miền','light','ức gà',80,'Cuốn','bánh tráng, cà rốt, dưa leo, xà lách','Chuẩn bị 15 phút · Nấu 10 phút','Món cuốn nhẹ bụng, giàu protein nạc và chất xơ.',[
+    'Ức gà luộc hoặc hấp chín, thái sợi dài.',
+    'Cà rốt và dưa leo thái thanh dài, rau sống rửa sạch.',
+    'Làm ẩm bánh tráng, xếp rau và ức gà rồi cuốn chặt.',
+    'Chấm sốt tương mè hoặc nước tương chanh tỏi.'
+  ],{lightType:'cuon',carb:true}),
+  healthyDish('Gỏi cuốn đậu hũ rau củ','Món nhẹ','Cả 3 miền','light','đậu hũ',80,'Cuốn','bánh tráng, xà lách, cà rốt, dưa leo','Chuẩn bị 15 phút · Nấu 8 phút','Thuần chay, không nấm, giàu chất xơ và đạm thực vật.',[
+    'Đậu hũ cứng thái thanh, áp chảo ít dầu cho săn vàng.',
+    'Rửa sạch xà lách, thái thanh cà rốt và dưa leo.',
+    'Cuốn chặt cùng bánh tráng ẩm.',
+    'Chấm nước tương pha chanh tỏi nhạt.'
+  ],{veg:true,lightType:'cuon',carb:true}),
+  healthyDish('Gỏi dưa leo tôm luộc','Món nhẹ','Nam','light','dưa leo',80,'Trộn','tôm luộc, rau răm, nước cốt chanh, đậu phộng ít','Chuẩn bị 10 phút · Nấu 5 phút','Ít calo, giòn mát, nêm chua cay nhẹ chống ngán.',[
+    'Dưa leo bỏ bớt ruột, thái mỏng. Tôm luộc chín bóc vỏ.',
+    'Trộn dưa leo, tôm, rau răm với nước cốt chanh, ít muối và tiêu.',
+    'Rắc ít đậu phộng rang đập dập rồi dùng ngay.'
+  ],{lightType:'thanh'}),
+  healthyDish('Gỏi bưởi tôm tươi','Món nhẹ','Nam','light','tôm',75,'Trộn','bưởi tách múi, rau thơm, chanh, đậu phộng ít','Chuẩn bị 15 phút · Nấu 5 phút','Giàu vitamin C và chất xơ, ít đường hơn gỏi trộn thông thường.',[
+    'Bưởi tách tép nhẹ tay để không nát. Tôm luộc bóc vỏ.',
+    'Trộn bưởi, tôm và rau thơm với nước mắm chanh pha loãng.',
+    'Rắc vài hạt đậu phộng rang và dùng ngay.'
+  ],{lightType:'thanh'}),
+  healthyDish('Trứng luộc lòng đào muối tiêu','Món nhẹ','Cả 3 miền','light','trứng',1,'Luộc','muối tiêu chanh, dưa leo','Chuẩn bị 2 phút · Nấu 7 phút','Món đạm phụ gọn nhẹ, không dầu mỡ.',[
+    'Đun nước sôi, thả trứng vào luộc đúng 6 đến 7 phút.',
+    'Vớt ra ngâm nước đá 2 phút rồi bóc vỏ.',
+    'Bổ đôi, rắc ít muối tiêu, ăn kèm lát dưa leo.'
+  ],{lightType:'dam'}),
+  healthyDish('Khoai lang luộc mè rang','Món nhẹ','Cả 3 miền','light','khoai lang',80,'Luộc','mè rang, muối ít','Chuẩn bị 5 phút · Nấu 18 phút','Tinh bột chậm giàu chất xơ, giúp no lâu và ổn định đường huyết.',[
+    'Khoai lang rửa sạch, gọt hoặc để vỏ tùy thích.',
+    'Luộc hoặc hấp lửa vừa 15 đến 18 phút đến khi xiên đũa mềm.',
+    'Cắt miếng, rắc chút muối mè rang.'
+  ],{veg:true,lightType:'rau',carb:true}),
+  healthyDish('Bắp Mỹ hấp nguyên hạt','Món nhẹ','Cả 3 miền','light','bắp Mỹ',80,'Hấp','muối nhẹ','Chuẩn bị 5 phút · Nấu 15 phút','Giàu chất xơ và năng lượng lành mạnh, không dầu mỡ.',[
+    'Bắp Mỹ lột bớt vỏ, bỏ râu, rửa sạch.',
+    'Hấp 12 đến 15 phút đến khi hạt bắp chín mềm và thơm ngọt.',
+    'Dùng nguyên trái hoặc tách hạt trộn cùng món salad.'
+  ],{veg:true,lightType:'rau',carb:true}),
+  healthyDish('Đậu nành Nhật luộc edamame','Món nhẹ','Cả 3 miền','light','đậu nành Nhật',75,'Luộc','muối biển nhẹ','Chuẩn bị 2 phút · Nấu 6 phút','Giàu đạm thực vật và chất xơ, ăn vặt hoặc món phụ đều tốt.',[
+    'Đậu nành Nhật rửa sạch với ít muối.',
+    'Luộc trong nước sôi có chút muối khoảng 5 đến 6 phút.',
+    'Vớt ra để ráo, rắc nhẹ muối biển khi còn ấm.'
+  ],{veg:true,lightType:'dam'}),
+  healthyDish('Súp lơ xanh hấp mè rang','Món nhẹ','Cả 3 miền','light','bông cải xanh',80,'Hấp','mè rang, nước tương nhạt','Chuẩn bị 5 phút · Nấu 6 phút','Giàu vitamin C, K và chất xơ, giữ được độ giòn xanh.',[
+    'Bông cải xanh tách bông vừa ăn, rửa sạch.',
+    'Hấp 4 đến 6 phút đến khi vừa chín tới.',
+    'Xếp ra đĩa, rắc mè rang và chấm ít nước tương nhạt.'
+  ],{veg:true,lightType:'rau'}),
+  healthyDish('Nấm đùi gà nướng giấy bạc','Món nhẹ','Cả 3 miền','light','nấm đùi gà',80,'Nướng','tỏi, tiêu, nước tương nhạt, ít dầu ô liu','Chuẩn bị 8 phút · Nấu 15 phút','Ít calo, dai ngọt tự nhiên thay thế món nướng nhiều mỡ.',[
+    'Nấm đùi gà cắt lát dày vừa ăn, khứa nhẹ caro.',
+    'Phết rất ít dầu ô liu, nước tương nhạt, tỏi và tiêu rồi gói giấy bạc.',
+    'Nướng 180 độ C trong 12 đến 15 phút, mở gói rắc thêm tiêu.'
+  ],{veg:true,lightType:'dam'}),
+  healthyDish('Bí ngòi áp chảo tỏi','Món nhẹ','Cả 3 miền','light','bí ngòi',80,'Áp chảo','tỏi băm, tiêu, dầu ô liu ít','Chuẩn bị 5 phút · Nấu 6 phút','Ít năng lượng, giàu nước và kali.',[
+    'Bí ngòi rửa sạch, thái khoanh dày khoảng 0,7 cm.',
+    'Áp chảo chảo chống dính với vài giọt dầu ô liu khoảng 2 phút mỗi mặt.',
+    'Rắc tỏi băm, muối và tiêu nhẹ trước khi dọn.'
+  ],{veg:true,lightType:'rau'}),
+  healthyDish('Đậu bắp hấp chấm tương gừng','Món nhẹ','Nam','light','đậu bắp',80,'Hấp','nước tương nhạt, gừng sợi','Chuẩn bị 5 phút · Nấu 6 phút','Giàu chất xơ hòa tan tốt cho hệ tiêu hóa.',[
+    'Đậu bắp rửa sạch, giữ nguyên trái để không ra nhớt.',
+    'Hấp 5 đến 6 phút đến khi chín giòn.',
+    'Chấm nước tương nhạt pha gừng sợi.'
+  ],{veg:true,lightType:'rau'}),
+  healthyDish('Rau mầm trộn dầu giấm chanh','Món nhẹ','Cả 3 miền','light','rau mầm',70,'Trộn','dầu ô liu, nước cốt chanh, tiêu','Chuẩn bị 5 phút · Nấu 0 phút','Giàu enzym và vitamin tươi, giải ngán cho bữa chính.',[
+    'Rau mầm rửa nhẹ nhàng, để ráo hoàn toàn.',
+    'Trộn với nước cốt chanh, vài giọt dầu ô liu và tiêu ngay trước khi ăn.'
+  ],{veg:true,lightType:'thanh'}),
+
+  // --- MÓN RAU HEALTHY (20 món) ---
+  healthyDish('Bông cải xanh hấp tỏi','Món rau xào','Cả 3 miền','veg','bông cải xanh',120,'Hấp','tỏi băm, muối nhẹ, dầu ô liu ít','Chuẩn bị 5 phút · Nấu 6 phút','Giàu chất xơ, vitamin C và chất chống oxy hóa.',[
+    'Bông cải xanh tách bông vừa ăn, rửa sạch.',
+    'Hấp 4 đến 6 phút đến khi xanh giòn.',
+    'Trộn nhẹ với tỏi phi thơm ít dầu và chút muối.'
+  ],{veg:true}),
+  healthyDish('Cải bó xôi chần mè rang','Món rau xào','Cả 3 miền','veg','cải bó xôi',130,'Luộc','mè rang, nước tương nhạt, tỏi','Chuẩn bị 5 phút · Nấu 3 phút','Giàu sắt, folate và vitamin A, không xào nhiều dầu.',[
+    'Cải bó xôi rửa sạch, chần nước sôi 1 phút rồi vắt nhẹ cho ráo.',
+    'Cắt khúc vừa ăn, trộn nước tương nhạt và mè rang.'
+  ],{veg:true}),
+  healthyDish('Măng tây áp chảo tỏi','Món rau xào','Cả 3 miền','veg','măng tây',120,'Áp chảo','tỏi băm, tiêu, dầu ô liu ít','Chuẩn bị 5 phút · Nấu 6 phút','Giàu folate, chất xơ và vitamin K, ít calo.',[
+    'Măng tây cắt bỏ phần gốc già, rửa sạch.',
+    'Áp chảo lửa vừa với 1 muỗng cà phê dầu ô liu 3 đến 4 phút.',
+    'Thêm tỏi băm, muối và tiêu đảo đều 1 phút rồi tắt bếp.'
+  ],{veg:true}),
+  healthyDish('Đậu que hấp chấm mè','Món rau xào','Cả 3 miền','veg','đậu que',120,'Hấp','mè rang, nước tương nhạt','Chuẩn bị 5 phút · Nấu 6 phút','Giàu chất xơ và giữ trọn độ giòn xanh.',[
+    'Đậu que tước xơ, cắt khúc, rửa sạch.',
+    'Hấp 5 đến 6 phút đến khi chín giòn.',
+    'Dọn nóng cùng muối mè hoặc nước tương nhạt.'
+  ],{veg:true}),
+  healthyDish('Rau củ thập cẩm hấp','Món rau xào','Cả 3 miền','veg','rau củ',140,'Hấp','cà rốt, bông cải, bí ngòi, muối nhẹ','Chuẩn bị 10 phút · Nấu 8 phút','Đa dạng vitamin và khoáng chất, hoàn toàn không dầu mỡ.',[
+    'Cắt miếng vừa ăn cà rốt, bông cải và bí ngòi.',
+    'Hấp cà rốt trước 3 phút rồi cho bông cải và bí ngòi hấp thêm 4 đến 5 phút.',
+    'Chấm nhẹ muối mè hoặc nước tương tỏi.'
+  ],{veg:true}),
+  healthyDish('Bí ngòi xào tỏi ít dầu','Món rau xào','Cả 3 miền','veg','bí ngòi',130,'Xào','tỏi băm, tiêu, 1 muỗng cà phê dầu','Chuẩn bị 5 phút · Nấu 5 phút','Thanh mát, ít calo, nhanh gọn.',[
+    'Bí ngòi thái lát mỏng hoặc bán nguyệt.',
+    'Phi tỏi với 1 muỗng cà phê dầu, xào bí lửa lớn 3 đến 4 phút.',
+    'Nêm nhạt, rắc tiêu và tắt bếp ngay để bí không ra nước.'
+  ],{veg:true}),
+  healthyDish('Cà rốt luộc chấm muối mè','Món rau xào','Cả 3 miền','veg','cà rốt',120,'Luộc','mè rang, muối ít','Chuẩn bị 5 phút · Nấu 8 phút','Giàu beta-carotene tốt cho mắt và da.',[
+    'Cà rốt gọt vỏ, cắt thanh hoặc khoanh vừa ăn.',
+    'Luộc 6 đến 8 phút đến khi vừa chín mềm.',
+    'Vớt ráo, dùng kèm muối mè rang.'
+  ],{veg:true}),
+  healthyDish('Cải thìa chần dầu hào nhạt','Món rau xào','Nam','veg','cải thìa',130,'Luộc','dầu hào ít, tỏi băm','Chuẩn bị 5 phút · Nấu 4 phút','Ít dầu hơn xào, giữ màu xanh và vị ngọt của cải.',[
+    'Cải thìa rửa sạch, chần nước sôi có muối 1 đến 2 phút.',
+    'Xếp ra đĩa, rưới 1 muỗng cà phê dầu hào pha nước ấm và tỏi phi nhẹ.'
+  ],{veg:true}),
+  healthyDish('Đậu bắp luộc chấm chao nhạt','Món rau xào','Nam','veg','đậu bắp',120,'Luộc','chao ít, nước ấm, ớt','Chuẩn bị 5 phút · Nấu 5 phút','Nhiều chất xơ hòa tan, giúp nhẹ bụng.',[
+    'Đậu bắp rửa sạch, luộc nguyên trái 3 đến 4 phút.',
+    'Vớt ra ngâm nước lạnh nhanh cho xanh giòn.',
+    'Dọn kèm chao pha loãng với ít nước ấm.'
+  ],{veg:true}),
+  healthyDish('Su hào hấp gừng','Món rau xào','Bắc','veg','su hào',120,'Hấp','gừng sợi, hành lá, muối nhẹ','Chuẩn bị 8 phút · Nấu 10 phút','Thanh ngọt, ít calo, giàu vitamin C.',[
+    'Su hào gọt vỏ, thái thanh vừa ăn.',
+    'Hấp cùng vài sợi gừng 8 đến 10 phút đến khi mềm vừa.',
+    'Rắc hành lá và chút muối tiêu.'
+  ],{veg:true}),
+  healthyDish('Cải kale xào tỏi ít dầu','Món rau xào','Cả 3 miền','veg','cải kale',120,'Xào','tỏi băm, tiêu, dầu ô liu ít','Chuẩn bị 5 phút · Nấu 5 phút','Giàu canxi, chất xơ và chất chống oxy hóa.',[
+    'Cải kale bỏ cọng cứng, rửa sạch, cắt khúc.',
+    'Phi tỏi với ít dầu ô liu, xào lá cải lửa vừa 3 đến 4 phút.',
+    'Nêm rất nhạt và dùng nóng.'
+  ],{veg:true}),
+  healthyDish('Bông cải trắng nướng nghệ','Món rau xào','Cả 3 miền','veg','bông cải trắng',130,'Nướng','bột nghệ, tiêu, ít dầu ô liu','Chuẩn bị 8 phút · Nấu 18 phút','Thơm mùi nghệ, ít tinh bột, tốt cho tiêu hóa.',[
+    'Bông cải trắng tách bông vừa ăn, thấm khô.',
+    'Trộn đều với ít dầu ô liu, bột nghệ, muối và tiêu.',
+    'Nướng 180 độ C trong 15 đến 18 phút đến khi xém vàng nhẹ.'
+  ],{veg:true}),
+  healthyDish('Bắp cải tím hấp mè','Món rau xào','Cả 3 miền','veg','bắp cải tím',130,'Hấp','mè rang, nước tương nhạt','Chuẩn bị 5 phút · Nấu 6 phút','Giàu anthocyanin và chất xơ, không dầu mỡ.',[
+    'Bắp cải tím thái miếng vừa, rửa sạch.',
+    'Hấp 5 đến 6 phút đến khi mềm vừa.',
+    'Rắc mè rang và dùng kèm nước tương nhạt.'
+  ],{veg:true}),
+  healthyDish('Giá đỗ xào hẹ ít dầu','Món rau xào','Cả 3 miền','veg','giá đỗ',130,'Xào','hẹ, tỏi, ít dầu','Chuẩn bị 5 phút · Nấu 3 phút','Ít calo, nhanh gọn, giàu vitamin.',[
+    'Giá đỗ và hẹ rửa sạch, để thật ráo.',
+    'Xào lửa lớn với rất ít dầu 1 đến 2 phút.',
+    'Nêm nhạt, tắt bếp ngay để giá giữ độ giòn.'
+  ],{veg:true}),
+  healthyDish('Nấm hương xào cải xanh','Món rau xào','Bắc','veg','nấm hương',120,'Xào','cải xanh, tỏi, tiêu, ít dầu','Chuẩn bị 8 phút · Nấu 6 phút','Kết hợp chất xơ của cải và đạm thực vật từ nấm.',[
+    'Nấm hương rửa sạch cắt đôi; cải xanh cắt khúc.',
+    'Xào nấm với tỏi và ít dầu 2 phút.',
+    'Cho cải xanh vào đảo lửa lớn 2 đến 3 phút, nêm nhạt.'
+  ],{veg:true}),
+  healthyDish('Rau dền luộc thanh mát','Món rau xào','Cả 3 miền','veg','rau dền',130,'Luộc','tỏi, muối nhẹ','Chuẩn bị 5 phút · Nấu 4 phút','Giàu sắt và chất xơ, thanh nhiệt.',[
+    'Rau dền nhặt lá non, rửa sạch.',
+    'Luộc trong nước sôi có ít muối 2 đến 3 phút.',
+    'Vớt ra đĩa, dùng nóng.'
+  ],{veg:true}),
+  healthyDish('Mồng tơi luộc chấm tương','Món rau xào','Cả 3 miền','veg','mồng tơi',130,'Luộc','nước tương nhạt, tỏi','Chuẩn bị 5 phút · Nấu 3 phút','Mát, giàu chất nhầy tốt cho tiêu hóa.',[
+    'Mồng tơi nhặt lá, rửa sạch.',
+    'Luộc nước sôi 2 phút rồi vớt ráo.',
+    'Chấm nước tương tỏi nhạt.'
+  ],{veg:true}),
+  healthyDish('Rau lang luộc thanh nhẹ','Món rau xào','Trung','veg','rau lang',130,'Luộc','nước tương nhạt, tỏi','Chuẩn bị 5 phút · Nấu 3 phút','Giàu chất xơ, hỗ trợ tiêu hóa và rất ít năng lượng.',[
+    'Rau lang nhặt đọt non, rửa sạch.',
+    'Luộc nhanh 2 phút rồi vớt ra để ráo.',
+    'Chấm nước tương nhạt.'
+  ],{veg:true}),
+  healthyDish('Bắp non xào nấm ít dầu','Món rau xào','Nam','veg','bắp non',120,'Xào','nấm bào ngư, hành lá, ít dầu','Chuẩn bị 8 phút · Nấu 6 phút','Vị ngọt tự nhiên, giàu chất xơ, ít béo.',[
+    'Bắp non chẻ đôi, nấm bào ngư xé vừa.',
+    'Xào nhanh với tỏi và 1 muỗng cà phê dầu trong 4 phút.',
+    'Nêm nhạt và rắc hành lá.'
+  ],{veg:true}),
+  healthyDish('Củ dền luộc thanh ngọt','Món rau xào','Cả 3 miền','veg','củ dền',120,'Luộc','muối nhẹ, mè rang','Chuẩn bị 5 phút · Nấu 20 phút','Giàu chất chống oxy hóa, hỗ trợ tuần hoàn máu.',[
+    'Củ dền rửa sạch, gọt vỏ, cắt khối.',
+    'Luộc 18 đến 20 phút đến khi xiên đũa mềm.',
+    'Cắt lát, ăn kèm muối mè hoặc trộn salad.'
+  ],{veg:true}),
+
+  // --- MÓN CANH HEALTHY (20 món — có nhiều món chay KHÔNG nấm/đậu hũ) ---
+  healthyDish('Canh rau củ thập cẩm chay','Món canh','Cả 3 miền','soup','rau củ',120,'Canh','cà rốt, su su, bắp Mỹ, hành ngò','Chuẩn bị 10 phút · Nấu 18 phút','Ngọt thanh tự nhiên từ rau củ, không nấm không đậu hũ, ít calo.',[
+    'Cà rốt, su su và bắp Mỹ rửa sạch, cắt miếng vừa ăn.',
+    'Nấu bắp Mỹ trước 10 phút để nước ngọt.',
+    'Cho cà rốt và su su vào nấu thêm 8 phút đến khi mềm vừa, nêm nhạt.',
+    'Rắc hành ngò và tiêu.'
+  ],{veg:true}),
+  healthyDish('Canh bí đỏ hạt sen chay','Món canh','Trung','soup','bí đỏ',110,'Canh','hạt sen tươi, ngò rí, muối nhẹ','Chuẩn bị 10 phút · Nấu 20 phút','Bổ dưỡng, giàu chất xơ, dễ ngủ và hoàn toàn không nấm/đậu hũ.',[
+    'Hạt sen bỏ tim sen, rửa sạch, hầm 12 phút cho mềm.',
+    'Cho bí đỏ cắt khối vào nấu thêm 8 phút.',
+    'Nêm nhạt, rắc ngò rí và tiêu.'
+  ],{veg:true}),
+  healthyDish('Canh cải bó xôi bắp non chay','Món canh','Cả 3 miền','soup','cải bó xôi',100,'Canh','bắp non, cà rốt lát, muối nhẹ','Chuẩn bị 8 phút · Nấu 10 phút','Giàu sắt và chất xơ, nước canh ngọt dịu không dầu mỡ.',[
+    'Đun nước sôi, cho bắp non và cà rốt lát mỏng vào nấu 6 phút.',
+    'Thả cải bó xôi vào nấu sôi lại 2 phút.',
+    'Nêm nhạt rồi tắt bếp ngay để rau xanh.'
+  ],{veg:true}),
+  healthyDish('Canh mồng tơi mướp hương chay','Món canh','Cả 3 miền','soup','mồng tơi',110,'Canh','mướp hương, hành tím, muối nhẹ','Chuẩn bị 8 phút · Nấu 8 phút','Mát gan, dễ tiêu, không nấm không đậu hũ.',[
+    'Mướp hương gọt vỏ, cắt miếng; mồng tơi nhặt lá rửa sạch.',
+    'Đun nước sôi với ít hành tím, cho mướp vào nấu 3 phút.',
+    'Cho mồng tơi nấu thêm 2 phút, nêm nhạt và tắt bếp.'
+  ],{veg:true}),
+  healthyDish('Canh rau dền nấu bầu chay','Món canh','Cả 3 miền','soup','bầu',110,'Canh','rau dền, hành lá, muối nhẹ','Chuẩn bị 8 phút · Nấu 8 phút','Thanh nhiệt mùa nóng, giàu chất xơ và nước.',[
+    'Bầu gọt vỏ, thái miếng vừa; rau dền rửa sạch.',
+    'Nấu bầu trong nước sôi 4 phút.',
+    'Thả rau dền vào nấu 2 phút, nêm nhạt và tắt bếp.'
+  ],{veg:true}),
+  healthyDish('Canh cải xoong cà chua chay','Món canh','Bắc','soup','cải xoong',100,'Canh','cà chua, hành lá, tiêu','Chuẩn bị 5 phút · Nấu 8 phút','Chua thanh nhẹ, giàu vitamin C và chất chống oxy hóa.',[
+    'Cà chua bổ múi cau, nấu với nước sôi 5 phút cho ra màu.',
+    'Thả cải xoong vào nấu sôi lại 1 đến 2 phút.',
+    'Nêm nhạt, rắc tiêu và tắt bếp.'
+  ],{veg:true}),
+  healthyDish('Canh su su cà rốt khoai tây chay','Món canh','Cả 3 miền','soup','su su',110,'Canh','cà rốt, khoai tây, ngò rí','Chuẩn bị 10 phút · Nấu 18 phút','Đậm vị ngọt rau củ, no lâu, không nấm không đậu hũ.',[
+    'Su su, cà rốt và khoai tây gọt vỏ, cắt khối.',
+    'Nấu cà rốt và khoai tây 10 phút, thêm su su nấu thêm 8 phút.',
+    'Nêm nhạt, rắc ngò rí và tiêu.'
+  ],{veg:true}),
+  healthyDish('Canh bí xanh nấu gừng chay','Món canh','Cả 3 miền','soup','bí xanh',120,'Canh','gừng sợi, hành lá, muối nhẹ','Chuẩn bị 5 phút · Nấu 10 phút','Rất ít calo, thanh mát và ấm bụng nhờ gừng.',[
+    'Bí xanh gọt vỏ, bỏ ruột, cắt miếng vừa ăn.',
+    'Đun nước sôi với gừng thái sợi.',
+    'Cho bí xanh vào nấu 5 đến 6 phút đến khi trong mềm, nêm nhạt.'
+  ],{veg:true}),
+  healthyDish('Canh rong biển chay gừng','Món canh','Cả 3 miền','soup','rong biển',15,'Canh','gừng sợi, cà rốt lát, muối nhẹ','Chuẩn bị 10 phút · Nấu 8 phút','Giàu khoáng chất và i-ốt, không nấm không đậu hũ.',[
+    'Rong biển khô ngâm nước lạnh 5 phút rồi rửa sạch.',
+    'Nấu nước sôi với gừng sợi và cà rốt lát mỏng 4 phút.',
+    'Cho rong biển vào nấu 2 phút, nêm nhạt và tắt bếp.'
+  ],{veg:true}),
+  healthyDish('Canh rau ngót nấu bí đỏ chay','Món canh','Cả 3 miền','soup','rau ngót',100,'Canh','bí đỏ, muối nhẹ','Chuẩn bị 8 phút · Nấu 12 phút','Ngọt thanh tự nhiên, giàu vitamin A và sắt.',[
+    'Bí đỏ cắt miếng nhỏ, nấu mềm trong nước sôi 8 phút.',
+    'Cho rau ngót vò nhẹ vào nấu 2 phút.',
+    'Nêm nhạt và tắt bếp ngay.'
+  ],{veg:true}),
+  healthyDish('Canh ức gà nấu bắp non','Món canh','Cả 3 miền','soup','ức gà',90,'Canh','bắp non, cà rốt, hành ngò','Chuẩn bị 10 phút · Nấu 15 phút','Giàu đạm nạc, nước trong ít béo.',[
+    'Ức gà cắt khối nhỏ, chần nhanh rồi nấu với nước sôi 8 phút.',
+    'Cho bắp non và cà rốt cắt lát vào nấu thêm 6 phút.',
+    'Nêm nhạt, rắc hành ngò và tiêu.'
+  ]),
+  healthyDish('Canh ức gà hạt sen','Món canh','Bắc','soup','ức gà',90,'Canh','hạt sen tươi, hành lá, gừng','Chuẩn bị 10 phút · Nấu 20 phút','Bồi bổ nhẹ nhàng, đạm nạc cao và ít chất béo.',[
+    'Hạt sen bỏ tim, hầm 10 phút.',
+    'Cho ức gà thái miếng và lát gừng vào nấu thêm 10 phút, vớt bọt.',
+    'Nêm nhạt, rắc hành lá.'
+  ]),
+  healthyDish('Canh cá hồi nấu măng chua','Món canh','Nam','soup','cá hồi',90,'Canh','măng chua, cà chua, ngò om','Chuẩn bị 10 phút · Nấu 15 phút','Chua thanh ít dầu, giàu omega-3 và giải ngán.',[
+    'Măng chua rửa kỹ, vắt ráo; cà chua bổ múi.',
+    'Đun nước sôi với măng và cà chua 5 phút.',
+    'Cho cá hồi vào nấu nhẹ 6 đến 8 phút, nêm vừa, rắc ngò om.'
+  ]),
+  healthyDish('Canh cá chẽm nấu ngót','Món canh','Nam','soup','cá chẽm',100,'Canh','cà chua, cần tây, hành lá','Chuẩn bị 10 phút · Nấu 12 phút','Nước canh trong ngọt, hoàn toàn không dùng dầu phi.',[
+    'Cá chẽm làm sạch, cắt khúc.',
+    'Đun nước sôi với cà chua bổ múi.',
+    'Cho cá vào nấu 6 đến 8 phút, vớt bọt, thêm cần tây và hành lá.'
+  ]),
+  healthyDish('Canh tôm nấu cải xoong','Món canh','Cả 3 miền','soup','tôm',80,'Canh','cải xoong, hành lá, tiêu','Chuẩn bị 8 phút · Nấu 8 phút','Giàu đạm, canxi và vitamin, thanh nhẹ nhanh gọn.',[
+    'Tôm bóc vỏ, rút chỉ đen, ướp ít muối tiêu.',
+    'Đun nước sôi, cho tôm vào nấu 2 phút.',
+    'Thả cải xoong vào nấu sôi lại 1 phút, nêm nhạt và tắt bếp.'
+  ]),
+  healthyDish('Canh tôm nấu bí xanh','Món canh','Nam','soup','tôm',80,'Canh','bí xanh, hành lá, tiêu','Chuẩn bị 8 phút · Nấu 10 phút','Thanh mát, ít calo, ngọt tự nhiên từ tôm và bí.',[
+    'Bí xanh gọt vỏ, cắt miếng vừa; tôm bóc vỏ.',
+    'Đun nước sôi, cho bí xanh vào nấu 5 phút.',
+    'Thả tôm vào nấu thêm 2 phút, nêm nhạt và rắc hành lá.'
+  ]),
+  healthyDish('Canh ngao nấu cải thảo','Món canh','Bắc','soup','ngao',90,'Canh','cải thảo, gừng sợi, hành lá','Chuẩn bị 10 phút · Nấu 10 phút','Giàu kẽm và khoáng chất, nước canh trong ngọt.',[
+    'Ngao ngâm nhả cát, luộc mở miệng, gạn lấy nước trong.',
+    'Đun nước ngao với gừng sợi, cho cải thảo cắt khúc vào nấu 3 phút.',
+    'Cho thịt ngao trở lại, nêm nhạt và rắc hành lá.'
+  ]),
+  healthyDish('Canh rong biển thịt bò nạc','Món canh','Cả 3 miền','soup','rong biển',20,'Canh','thịt bò nạc, tỏi, nước tương nhạt','Chuẩn bị 10 phút · Nấu 12 phút','Giàu sắt và i-ốt, ít béo, thanh nhẹ.',[
+    'Rong biển khô ngâm nở, rửa sạch. Thịt bò nạc thái nhỏ.',
+    'Đảo sơ thịt bò với tỏi không dầu hoặc 1 giọt dầu cho săn.',
+    'Thêm nước sôi và rong biển, nấu 8 phút, nêm nhạt.'
+  ]),
+  healthyDish('Canh chua cá diêu hồng ít dầu','Món canh','Nam','soup','cá diêu hồng',100,'Canh','me, cà chua, đậu bắp, giá, ngò om','Chuẩn bị 10 phút · Nấu 15 phút','Biến tấu canh chua truyền thống, không phi dầu và giảm đường.',[
+    'Nấu nước me sôi, cho cá diêu hồng vào nấu 6 đến 8 phút.',
+    'Cho cà chua và đậu bắp nấu thêm 3 phút, nêm chua thanh.',
+    'Thả giá và ngò om, tắt bếp.'
+  ]),
+  healthyDish('Canh đậu hũ rong biển gừng','Món canh','Cả 3 miền','soup','đậu hũ',80,'Canh','rong biển, gừng sợi, hành lá','Chuẩn bị 8 phút · Nấu 8 phút','Nhẹ bụng, giàu khoáng chất và đạm thực vật.',[
+    'Rong biển ngâm nở, đậu hũ non cắt khối vuông.',
+    'Đun nước sôi với gừng sợi, cho rong biển và đậu hũ vào nấu 4 phút.',
+    'Nêm nhạt, rắc hành lá và tiêu.'
+  ],{veg:true}),
+
+  // --- MÓN CHAY HEALTHY (15 món) ---
+  healthyDish('Đậu hũ non hấp tương gừng','Món chay','Cả 3 miền','veg','đậu hũ',100,'Hấp','gừng sợi, hành lá, nước tương nhạt','Chuẩn bị 5 phút · Nấu 10 phút','Không dầu mỡ, giàu đạm thực vật, dễ tiêu.',[
+    'Đậu hũ non xếp vào đĩa sâu lòng.',
+    'Rải gừng thái sợi lên mặt, hấp 8 đến 10 phút.',
+    'Rưới 1 muỗng cà phê nước tương nhạt và rắc hành lá.'
+  ],{veg:true}),
+  healthyDish('Đậu hũ áp chảo sốt chanh dây','Món chay','Cả 3 miền','veg','đậu hũ',100,'Áp chảo','chanh dây, tiêu, ít dầu ô liu','Chuẩn bị 8 phút · Nấu 10 phút','Giàu đạm thực vật, sốt chua thanh tự nhiên.',[
+    'Đậu hũ thấm khô, cắt miếng, áp chảo ít dầu vàng hai mặt.',
+    'Lọc nước cốt chanh dây, đun nhẹ với ít nước cho sánh.',
+    'Rưới sốt lên đậu hũ và dùng nóng.'
+  ],{veg:true}),
+  healthyDish('Đậu gà trộn rau củ chanh','Món chay','Cả 3 miền','veg','đậu gà',90,'Trộn','dưa leo, cà chua bi, chanh, rau thơm','Chuẩn bị 10 phút · Nấu 0 phút','Giàu đạm thực vật và chất xơ, no lâu.',[
+    'Dùng đậu gà đã luộc chín, rửa ráo.',
+    'Trộn cùng dưa leo, cà chua bi cắt hạt lựu và rau thơm.',
+    'Nêm nước cốt chanh, tiêu và chút muối.'
+  ],{veg:true}),
+  healthyDish('Đậu lăng hầm cà chua chay','Món chay','Cả 3 miền','veg','đậu lăng',80,'Kho','cà chua, cà rốt, hành tây, tiêu','Chuẩn bị 10 phút · Nấu 25 phút','Giàu sắt, đạm thực vật và chất xơ hòa tan.',[
+    'Đậu lăng vo sạch. Cà chua, cà rốt và hành tây cắt nhỏ.',
+    'Đun đậu lăng cùng cà chua, cà rốt và nước xâm xấp khoảng 20 đến 25 phút.',
+    'Nêm nhạt, rắc tiêu và ngò rí.'
+  ],{veg:true}),
+  healthyDish('Đậu đen xào rau củ chay','Món chay','Cả 3 miền','veg','đậu đen',80,'Xào','ớt chuông, hành tây, tỏi, ít dầu','Chuẩn bị 10 phút · Nấu 10 phút','Đạm thực vật cao kết hợp vitamin từ ớt chuông.',[
+    'Dùng đậu đen đã hầm chín mềm vừa, để ráo.',
+    'Xào ớt chuông và hành tây với tỏi và ít dầu 3 phút.',
+    'Cho đậu đen vào đảo đều 3 phút, nêm nhạt và rắc tiêu.'
+  ],{veg:true}),
+  healthyDish('Bí đỏ hấp mè rang chay','Món chay','Cả 3 miền','veg','bí đỏ',120,'Hấp','mè rang, muối nhẹ','Chuẩn bị 5 phút · Nấu 12 phút','Giàu vitamin A, ngọt tự nhiên không cần nêm đường.',[
+    'Bí đỏ gọt vỏ, cắt miếng vừa ăn.',
+    'Hấp 10 đến 12 phút đến khi mềm bùi.',
+    'Rắc mè rang và chút muối nhẹ.'
+  ],{veg:true}),
+  healthyDish('Cà tím nướng hành lá chay','Món chay','Nam','veg','cà tím',120,'Nướng','hành lá, ít dầu ô liu, nước tương nhạt','Chuẩn bị 8 phút · Nấu 15 phút','Ít calo, nướng không ngập dầu giúp cà tím giữ vị ngọt.',[
+    'Cà tím bổ đôi theo chiều dọc, khứa caro nhẹ.',
+    'Phết lớp dầu ô liu mỏng, nướng 180 độ C trong 12 đến 15 phút.',
+    'Rắc hành lá và rưới ít nước tương nhạt.'
+  ],{veg:true}),
+  healthyDish('Nấm đùi gà áp chảo tiêu xanh','Món chay','Nam','veg','nấm đùi gà',110,'Áp chảo','tiêu xanh, tỏi, nước tương nhạt','Chuẩn bị 8 phút · Nấu 10 phút','Đạm thực vật, thơm mùi tiêu xanh, ít dầu mỡ.',[
+    'Nấm đùi gà cắt lát dày, khứa nhẹ mặt.',
+    'Áp chảo với ít dầu đến khi xém vàng hai mặt.',
+    'Thêm tiêu xanh đập dập và nước tương nhạt đảo nhanh 2 phút.'
+  ],{veg:true}),
+  healthyDish('Bông cải trắng xào nghệ chay','Món chay','Trung','veg','bông cải trắng',120,'Xào','bột nghệ, hành lá, ít dầu','Chuẩn bị 8 phút · Nấu 8 phút','Kháng viêm nhẹ nhờ nghệ, giàu chất xơ.',[
+    'Bông cải trắng tách nhỏ, rửa sạch.',
+    'Xào nhanh với bột nghệ và ít dầu 5 đến 6 phút.',
+    'Nêm nhạt, rắc hành lá và tiêu.'
+  ],{veg:true}),
+  healthyDish('Đậu que trộn dầu ô liu chanh','Món chay','Cả 3 miền','veg','đậu que',110,'Trộn','dầu ô liu, chanh, tỏi, tiêu','Chuẩn bị 5 phút · Nấu 5 phút','Thanh giòn, giàu chất xơ và chất béo tốt.',[
+    'Đậu que tước xơ, luộc 3 phút rồi ngâm nước lạnh cho giòn.',
+    'Trộn đều với ít dầu ô liu, nước cốt chanh, muối và tiêu.'
+  ],{veg:true}),
+  healthyDish('Gỏi xoài đậu hũ chay','Món chay','Nam','veg','xoài xanh',100,'Trộn','đậu hũ áp chảo, rau răm, đậu phộng ít','Chuẩn bị 10 phút · Nấu 6 phút','Chua giòn kích thích vị giác, giàu vitamin C và đạm thực vật.',[
+    'Xoài xanh bào sợi; đậu hũ áp chảo ít dầu cắt sợi.',
+    'Trộn xoài, đậu hũ và rau răm với nước tương chanh pha nhạt.',
+    'Rắc ít đậu phộng rang trước khi dùng.'
+  ],{veg:true}),
+  healthyDish('Cơm súp lơ trộn rau củ chay','Món chay','Cả 3 miền','veg','bông cải trắng',120,'Xào','cà rốt, đậu Hà Lan, bắp Mỹ, nước tương nhạt','Chuẩn bị 10 phút · Nấu 8 phút','Ít tinh bột, nhiều rau củ, thay thế cơm trắng rất nhẹ bụng.',[
+    'Bông cải trắng xay hoặc băm nhỏ như hạt cơm.',
+    'Xào cà rốt, đậu Hà Lan và bắp Mỹ với rất ít dầu 3 phút.',
+    'Cho súp lơ vào đảo lửa lớn 3 phút, nêm nước tương nhạt.'
+  ],{veg:true}),
+  healthyDish('Đậu hũ cuộn rong biển hấp','Món chay','Cả 3 miền','veg','đậu hũ',100,'Hấp','rong biển, cà rốt sợi, tiêu','Chuẩn bị 10 phút · Nấu 10 phút','Không chiên dầu, giàu đạm thực vật và khoáng chất.',[
+    'Nghiền đậu hũ cứng, trộn cà rốt sợi, ít muối và tiêu.',
+    'Trải lá rong biển, cho nhân đậu hũ và cuộn chặt tay.',
+    'Hấp 8 đến 10 phút, cắt khoanh vừa ăn.'
+  ],{veg:true}),
+  healthyDish('Bí xanh kho tiêu chay nhạt','Món chay','Cả 3 miền','veg','bí xanh',120,'Kho','tiêu xay, hành tím, nước tương nhạt','Chuẩn bị 8 phút · Nấu 12 phút','Thanh mát, ít calo, không nấm không đậu hũ.',[
+    'Bí xanh gọt vỏ, cắt khối dày.',
+    'Ướp với nước tương nhạt, tiêu và hành tím.',
+    'Kho lửa nhỏ với ít nước 10 đến 12 phút đến khi bí thấm vừa mềm.'
+  ],{veg:true}),
+  healthyDish('Đậu hũ kho cà chua chay nhạt','Món chay','Bắc','veg','đậu hũ',100,'Kho','cà chua, hành lá, nước tương nhạt','Chuẩn bị 8 phút · Nấu 12 phút','Biến tấu thanh nhẹ hơn chiên ngập dầu, giàu đạm và lycopene.',[
+    'Đậu hũ cắt miếng, áp chảo sơ cho săn mặt.',
+    'Nấu cà chua chín mềm với ít nước thành sốt.',
+    'Cho đậu hũ vào rim 6 phút với nước tương nhạt, rắc hành lá.'
+  ],{veg:true})
+];
+fillTo(HEALTHY_DISHES,HEALTHY_DISHES.length);
+
 D.push(...NEW);
+/* Dọn dẹp các món ghép tổ hợp phi thực tế (AI-generated combos) khỏi thực đơn */
+function isUnrealisticDish(x){
+  const n=String(x.n||'');
+  if(/(tôm|thịt heo luộc|cá chiên|trứng chiên) cuốn chay/i.test(n))return true;
+  if(/(trứng chiên|đậu hũ|nấm|tôm|cá chiên) cuốn mắm nêm/i.test(n))return true;
+  if(/^(diếp cá|lá lốt|rau má|rau sam|rau đắng đất|rau càng cua)\s+(kho|om|sốt|hấp|luộc|xào|nướng|rim)/i.test(n))return true;
+  if(/^(rau muống|rau lang|rau ngót|mồng tơi|rau dền đỏ|cải xanh|cải ngọt|cải thìa|cải bó xôi|tần ô|cải xoong|rau bí|ngọn su su|rau nhút|bông súng|kèo nèo|bông điên điển|hoa thiên lý)\s+(kho tiêu|om tương|sốt cà chua|kho chao|rim mặn ngọt)/i.test(n))return true;
+  if(/^(dưa leo|hành tây)\s+(kho|om|nướng|rim|sốt cà|luộc|hấp)/i.test(n))return true;
+  if(/^(sắn|khoai tây|khoai lang|khoai môn|khoai mỡ|củ cải trắng|su hào)\s+(trộn dầu giấm|gỏi chua ngọt)/i.test(n))return true;
+  if(/^sắn\s+(xào|kho|om|sốt|rim)/i.test(n))return true;
+  if(/^(nấm mèo|nấm kim châm)\s+(kho tiêu|nướng|rim mặn ngọt|om tương|sốt cà chua|hấp gừng|hấp lá chuối|kho chao)/i.test(n))return true;
+  if(/^(cua đồng|hến)\s+(nướng muối ớt|rang muối|sốt me|rim mặn ngọt|xào tỏi)/i.test(n))return true;
+  if(/^ốc bươu\s+(rim mặn ngọt|rang muối|sốt me)/i.test(n))return true;
+  if(/^(tai heo|lòng gà|gan heo)\s+(om tương|kho tiêu|sốt cà chua|hấp gừng)/i.test(n))return true;
+  if(/^trứng (gà|vịt|cút)\s+om tương/i.test(n)||/^trứng cút xào khổ qua/i.test(n))return true;
+  if(/^canh (diếp cá|lá lốt|rau má|rau sam|dưa leo|hành tây|sắn|nấm mèo|kèo nèo|bông súng|bắp non|ớt chuông|ngó sen)\b/i.test(n))return true;
+  if(/^canh (khoai tây|khoai lang|cà rốt|bí đỏ|su hào|bắp cải|cải thảo|bông cải|nấm|hành tây|cà tím|ớt chuông|đậu que|đậu đũa|đậu bắp|củ dền|khoai môn|sắn|rong biển)\s+(nấu cua đồng|nấu hến)/i.test(n))return true;
+  if(/^súp (khoai môn|bí xanh|cà chua)\s+(trứng|đậu hũ|thịt bằm|tôm)/i.test(n))return true;
+  return false;
+}
+const REMOVED_COUNT=(()=>{
+  let c=0;
+  for(let i=D.length-1;i>=OLD_COUNT;i--){
+    if(isUnrealisticDish(D[i])){D.splice(i,1);c++;}
+  }
+  return c;
+})();
 const BANK_STATS={old:OLD_COUNT,added:NEW.length,total:D.length,
   byCat:Object.fromEntries(Object.keys(BANK).map(k=>[k,NEW.filter(x=>x.cat===k).length])),
   khoTotal:D.filter(x=>x.isKho).length,
