@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <head>
+<meta name="color-scheme" content="light only">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hôm Nay Ăn Gì</title>
@@ -46,8 +47,8 @@ nav .ico{width:17px;height:17px;flex:none}
 .card-body{display:flex;align-items:center;gap:10px;margin:2px 0 4px}
 .card-info{flex:1;min-width:0}
 .card-thumb{width:64px;height:64px;flex:0 0 64px;border-radius:12px;overflow:hidden;border:1px solid #C3D2AC;background:#DFE9CE;display:flex;align-items:center;justify-content:center;position:relative}
-.card-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.card-thumb .fb{display:none;font-size:28px;line-height:1}
+.card-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;aspect-ratio:1/1}
+.card-thumb .fb{display:none;width:100%;height:100%;line-height:1}
 .card-thumb.is-fb img{display:none}
 .card-thumb.is-fb .fb{display:block}
 .tag{display:inline-block;background:#DFE9CE;color:#1E4D37;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap}
@@ -236,7 +237,7 @@ body.home-active .control{margin-top:8px}
 .card-info{flex:1;min-width:0}
 .card-thumb{width:54px;height:54px;flex:0 0 54px;border-radius:10px;overflow:hidden;border:1px solid #C3D2AC;background:#DFE9CE;display:flex;align-items:center;justify-content:center}
 .card-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.card-thumb .fb{display:none;font-size:24px;line-height:1}
+.card-thumb .fb{display:none;width:100%;height:100%;line-height:1}
 .card-thumb.is-fb img{display:none}
 .card-thumb.is-fb .fb{display:block}
 body.home-active #menu .card{padding:6px 10px;gap:3px;overflow:hidden;justify-content:space-between}
@@ -254,10 +255,31 @@ body.home-active #menu .actions button{min-height:36px;padding:4px 4px;font-size
   body.home-active #menu .actions button{min-height:32px;font-size:12.5px}
 }
 .dlg-photo{width:100%;height:175px;border-radius:14px;overflow:hidden;border:1px solid #C3D2AC;background:#DFE9CE;display:flex;align-items:center;justify-content:center;margin:8px 0 4px}
-.dlg-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.dlg-photo .fb{display:none;font-size:52px;line-height:1}
+.dlg-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.dlg-photo .fb{display:none;width:100%;height:100%;line-height:1}
 .dlg-photo.is-fb img{display:none}
 .dlg-photo.is-fb .fb{display:block}
+html,body{color-scheme:light only}
+
+@media(orientation:landscape) and (max-height:540px){
+  html,body.home-active{height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;display:block!important}
+  body.home-active header,body.home-active nav,body.home-active #home{touch-action:auto!important}
+  body.home-active header{display:none!important}
+  body.home-active nav{margin:6px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))!important;width:auto!important;position:static!important}
+  body.home-active main{display:block!important;flex:none!important;padding:0 max(12px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important}
+  body.home-active #home{display:block!important;height:auto!important}
+  body.home-active #menu{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:none!important;grid-auto-rows:auto!important;gap:8px!important;flex:none!important;height:auto!important}
+  body.home-active #menu .card{height:auto!important;min-height:0!important;padding:8px 10px!important;gap:4px!important;overflow:visible!important;justify-content:flex-start!important}
+  body.home-active #menu .card-meta{min-height:18px!important;gap:6px!important}
+  body.home-active #menu .card-body{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
+  body.home-active #menu .card-info{min-width:0!important;flex:1!important}
+  body.home-active #menu .card h3{font-size:15.5px!important;line-height:1.25!important;margin:0 0 2px!important}
+  body.home-active #menu .card p{font-size:12.5px!important;line-height:1.25!important;margin:0!important}
+  body.home-active #menu .card-thumb{width:48px!important;height:48px!important;flex:0 0 48px!important}
+  body.home-active #menu .actions{margin-top:4px!important;gap:6px!important;flex:none!important}
+  body.home-active #menu .actions button{min-height:36px!important;height:auto!important;padding:5px 4px!important;font-size:12.5px!important;line-height:1.2!important;border-radius:10px!important}
+  body.home-active .control{position:static!important;margin:10px auto 0!important;padding:6px 10px!important}
+}
 </style>
 <meta name="description" content="Gợi ý mâm cơm mỗi ngày (mặn, món nhẹ, rau, canh, cơm và chay) và 66 quán ăn sáng đã xác minh tại 6 quận TP.HCM.">
 <meta name="theme-color" content="#1E4D37">
@@ -2245,109 +2267,113 @@ function qtyHtml(x){
   const amount=rounded>=1000?(rounded/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' kg':rounded+' g';
   return esc(x.ing)+' <span class="nowrap">'+amount+'</span>'+esc(soupProteinText(x));
 }
-const DISH_IMGS={
-  ca_kho:'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ch%E1%BA%A3_c%C3%A1_L%C3%A3_V%E1%BB%8Dng_H%C3%A0_N%E1%BB%99i_th%C3%A1ng_2_n%C4%83m_2018_%281%29.jpg/250px-Ch%E1%BA%A3_c%C3%A1_L%C3%A3_V%E1%BB%8Dng_H%C3%A0_N%E1%BB%99i_th%C3%A1ng_2_n%C4%83m_2018_%281%29.jpg',
-  ca_hoi:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/DFC_1189_Pan-seared_salmon_fillet_served_with_creamy_mashed_potatoes_a_lime_wedge_and_a_side_of_sauce.jpg/250px-DFC_1189_Pan-seared_salmon_fillet_served_with_creamy_mashed_potatoes_a_lime_wedge_and_a_side_of_sauce.jpg',
-  cha_ca:'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ch%E1%BA%A3_c%C3%A1_L%C3%A3_V%E1%BB%8Dng_H%C3%A0_N%E1%BB%99i_th%C3%A1ng_2_n%C4%83m_2018_%281%29.jpg/250px-Ch%E1%BA%A3_c%C3%A1_L%C3%A3_V%E1%BB%8Dng_H%C3%A0_N%E1%BB%99i_th%C3%A1ng_2_n%C4%83m_2018_%281%29.jpg',
-  cha_muc:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Ch%E1%BA%A3_m%E1%BB%B1c.jpg/250px-Ch%E1%BA%A3_m%E1%BB%B1c.jpg',
-  tom:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Spicy_fried_King_Prawns.jpg/250px-Spicy_fried_King_Prawns.jpg',
-  thit_kho:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Caramelized_Pork_and_Eggs.jpg/250px-Caramelized_Pork_and_Eggs.jpg',
-  thit_kho_tieu:'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Thit-kho-tieu-1.jpg/250px-Thit-kho-tieu-1.jpg',
-  thit_chua_ngot:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Sweet_and_sour_pork.jpg/250px-Sweet_and_sour_pork.jpg',
-  suon_nuong:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Balinese_Roasted_Pork_Ribs_-_Iga_Babi_Panggang_Bali.JPG/250px-Balinese_Roasted_Pork_Ribs_-_Iga_Babi_Panggang_Bali.JPG',
-  bo_luc_lac:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Product_Shots_of_Food-Bo_Luc_Lac.jpg/250px-Product_Shots_of_Food-Bo_Luc_Lac.jpg',
-  bo_kho:'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Bo_kho_mien_Bac.jpg/250px-Bo_kho_mien_Bac.jpg',
-  bo_la_lot:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/B%C3%B2_n%C6%B0%E1%BB%9Bng_l%C3%A1_l%E1%BB%91t_t%E1%BA%A1i_Manchester.jpg/250px-B%C3%B2_n%C6%B0%E1%BB%9Bng_l%C3%A1_l%E1%BB%91t_t%E1%BA%A1i_Manchester.jpg',
-  ga_luoc:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/BeiQieJi-WhiteCutChicken.jpg/250px-BeiQieJi-WhiteCutChicken.jpg',
-  ga_chien:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fried-Chicken-Set.jpg/250px-Fried-Chicken-Set.jpg',
-  ga_xao:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Kung-pao-shanghai.jpg/250px-Kung-pao-shanghai.jpg',
-  ga_nuong:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Chicken_BBQ.jpg/250px-Chicken_BBQ.jpg',
-  muc_xao:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Stir-fried_Squid_with_Salted_Egg.jpg/250px-Stir-fried_Squid_with_Salted_Egg.jpg',
-  muc_chien:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Deep-fried_Calamari_Rings.jpg/250px-Deep-fried_Calamari_Rings.jpg',
-  dau_hu_chien:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Indonesia_Tahu_goreng.JPG/250px-Indonesia_Tahu_goreng.JPG',
-  dau_hu_sot:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Chen_Mapo_Tofu.jpg/250px-Chen_Mapo_Tofu.jpg',
-  dau_hu_non:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG/250px-Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG',
-  trung_cuon:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/%E9%B3%A5%E7%84%BC%E3%81%8D%E5%B1%85%E9%85%92%E5%B1%8B_%2839394233682%29.jpg/250px-%E9%B3%A5%E7%84%BC%E3%81%8D%E5%B1%85%E9%85%92%E5%B1%8B_%2839394233682%29.jpg',
-  trung_hap:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Chawan-mushi.JPG/250px-Chawan-mushi.JPG',
-  trung_chien:'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/FoodOmelete.jpg/250px-FoodOmelete.jpg',
-  trung_luoc:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Soft-boiled-egg.jpg/250px-Soft-boiled-egg.jpg',
-  goi_cuon:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Summer_roll.jpg/250px-Summer_roll.jpg',
-  cha_gio:'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Cha_gio.jpg/250px-Cha_gio.jpg',
-  banh_xeo:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/B%C3%A1nh_x%C3%A8o_with_n%C6%B0%E1%BB%9Bc_m%E1%BA%AFm.jpg/250px-B%C3%A1nh_x%C3%A8o_with_n%C6%B0%E1%BB%9Bc_m%E1%BA%AFm.jpg',
-  goi_nom:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/G%E1%BB%8Fi_%C4%91u_%C4%91%E1%BB%A7_kh%C3%B4_b%C3%B2.jpg/250px-G%E1%BB%8Fi_%C4%91u_%C4%91%E1%BB%A7_kh%C3%B4_b%C3%B2.jpg',
-  canh_chua:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Canhchua2.jpg/250px-Canhchua2.jpg',
-  canh_tom:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Tom_yam_kung_maenam.jpg/250px-Tom_yam_kung_maenam.jpg',
-  canh_trung:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/5-Minute_Egg_Drop_Soup-5_%2832079790121%29.jpg/250px-5-Minute_Egg_Drop_Soup-5_%2832079790121%29.jpg',
-  canh_kho_qua:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Canh_kh%E1%BB%95_qua.JPG/250px-Canh_kh%E1%BB%95_qua.JPG',
-  canh_kim_chi:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Korean_stew_dish_-_Kimchi-jjigae_Kimchi_Stew_2019_%2801%29.jpg/250px-Korean_stew_dish_-_Kimchi-jjigae_Kimchi_Stew_2019_%2801%29.jpg',
-  canh_cay:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Ping_SJ_hot_%26_sour_soup.JPG/250px-Ping_SJ_hot_%26_sour_soup.JPG',
-  canh_ga:'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Chicken_Noodle_Soup.jpg/250px-Chicken_Noodle_Soup.jpg',
-  canh_rau:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Vegetable_udon_noodle_soup.jpg/250px-Vegetable_udon_noodle_soup.jpg',
-  sup_cua:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/S%C3%BAp_cua_Vi%E1%BB%87t_Nam.jpg/250px-S%C3%BAp_cua_Vi%E1%BB%87t_Nam.jpg',
-  chao:'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Vietnamese_chao.JPG/250px-Vietnamese_chao.JPG',
-  tre:'https://thumb.wikimedia.org/wikipedia/vi/thumb/0/08/Tr%C3%A9.jpg/250px-Tr%C3%A9.jpg',
-  banh_hoi:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/B%C3%A1nh_h%E1%BB%8Fi_tr%C3%ACnh_b%C3%A0y_tr%C3%AAn_%C4%91%C4%A9a.jpg/250px-B%C3%A1nh_h%E1%BB%8Fi_tr%C3%ACnh_b%C3%A0y_tr%C3%AAn_%C4%91%C4%A9a.jpg',
-  bun_thit:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Bun_thit_nuong.jpg/250px-Bun_thit_nuong.jpg',
-  gio_lua:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Gi%C3%B2_l%E1%BB%A5a_2.jpg/250px-Gi%C3%B2_l%E1%BB%A5a_2.jpg',
-  kim_chi:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Various_kimchi.jpg/250px-Various_kimchi.jpg',
-  rau_xao:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Tumis_kangkung_Makassar.JPG/250px-Tumis_kangkung_Makassar.JPG',
-  com_chien:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Koh_Mak%2C_Thailand%2C_Fried_rice_with_seafood%2C_Thai_fried_rice.jpg/250px-Koh_Mak%2C_Thailand%2C_Fried_rice_with_seafood%2C_Thai_fried_rice.jpg',
-  mi_xao:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Gombak_Malaysia_Tuaran-Mee-01.jpg/250px-Gombak_Malaysia_Tuaran-Mee-01.jpg'
+const EXACT_DISH_IMGS={
+  'Bánh xèo mini nhân tôm thịt':'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/B%C3%A1nh_x%C3%A8o_with_n%C6%B0%E1%BB%9Bc_m%E1%BA%AFm.jpg/250px-B%C3%A1nh_x%C3%A8o_with_n%C6%B0%E1%BB%9Bc_m%E1%BA%AFm.jpg',
+  'Bò lúc lắc':'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Product_Shots_of_Food-Bo_Luc_Lac.jpg/250px-Product_Shots_of_Food-Bo_Luc_Lac.jpg',
+  'Bò kho':'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Bo_kho_mien_Bac.jpg/250px-Bo_kho_mien_Bac.jpg',
+  'Bò cuốn lá lốt nướng':'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/B%C3%B2_n%C6%B0%E1%BB%9Bng_l%C3%A1_l%E1%BB%91t_t%E1%BA%A1i_Manchester.jpg/250px-B%C3%B2_n%C6%B0%E1%BB%9Bng_l%C3%A1_l%E1%BB%91t_t%E1%BA%A1i_Manchester.jpg',
+  'Gỏi cuốn tôm thịt':'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Summer_roll.jpg/250px-Summer_roll.jpg',
+  'Thịt kho trứng':'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Caramelized_Pork_and_Eggs.jpg/250px-Caramelized_Pork_and_Eggs.jpg',
+  'Thịt heo kho tiêu':'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Thit-kho-tieu-1.jpg/250px-Thit-kho-tieu-1.jpg',
+  'Sườn xào chua ngọt':'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Sweet_and_sour_pork.jpg/250px-Sweet_and_sour_pork.jpg',
+  'Canh chua cá':'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Canhchua2.jpg/250px-Canhchua2.jpg',
+  'Canh chua cá diêu hồng ít dầu':'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Canh_chua_c%C3%A1_di%C3%AAu_h%E1%BB%93ng.jpg/250px-Canh_chua_c%C3%A1_di%C3%AAu_h%E1%BB%93ng.jpg',
+  'Canh khổ qua nhồi thịt':'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Canh_kh%E1%BB%95_qua.JPG/250px-Canh_kh%E1%BB%95_qua.JPG',
+  'Tré Bình Định':'https://thumb.wikimedia.org/wikipedia/vi/thumb/0/08/Tr%C3%A9.jpg/250px-Tr%C3%A9.jpg',
+  'Rau muống xào tỏi':'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Tumis_kangkung_Makassar.JPG/250px-Tumis_kangkung_Makassar.JPG',
+  'Mực chiên giòn':'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Deep-fried_Calamari_Rings.jpg/250px-Deep-fried_Calamari_Rings.jpg',
+  'Trứng hấp kiểu Nhật':'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Chawan-mushi.JPG/250px-Chawan-mushi.JPG',
+  'Trứng cuộn hành':'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/%E9%B3%A5%E7%84%BC%E3%81%8D%E5%B1%85%E9%85%92%E5%B1%8B_%2839394233682%29.jpg/250px-%E9%B3%A5%E7%84%BC%E3%81%8D%E5%B1%85%E9%85%92%E5%B1%8B_%2839394233682%29.jpg',
+  'Gà nướng mật ong':'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Chicken_BBQ.jpg/250px-Chicken_BBQ.jpg',
+  'Ức gà nướng mật ong tỏi':'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Chicken_BBQ.jpg/250px-Chicken_BBQ.jpg',
+  'Cá hồi áp chảo chanh dây':'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/DFC_1189_Pan-seared_salmon_fillet_served_with_creamy_mashed_potatoes_a_lime_wedge_and_a_side_of_sauce.jpg/250px-DFC_1189_Pan-seared_salmon_fillet_served_with_creamy_mashed_potatoes_a_lime_wedge_and_a_side_of_sauce.jpg',
+  'Cá hồi áp chảo sốt cam':'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/DFC_1189_Pan-seared_salmon_fillet_served_with_creamy_mashed_potatoes_a_lime_wedge_and_a_side_of_sauce.jpg/250px-DFC_1189_Pan-seared_salmon_fillet_served_with_creamy_mashed_potatoes_a_lime_wedge_and_a_side_of_sauce.jpg',
+  'Đậu hũ chiên chấm tương':'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Indonesia_Tahu_goreng.JPG/250px-Indonesia_Tahu_goreng.JPG',
+  'Canh kim chi đậu hũ thịt heo':'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Korean_stew_dish_-_Kimchi-jjigae_Kimchi_Stew_2019_%2801%29.jpg/250px-Korean_stew_dish_-_Kimchi-jjigae_Kimchi_Stew_2019_%2801%29.jpg',
+  'Canh cà chua trứng':'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/5-Minute_Egg_Drop_Soup-5_%2832079790121%29.jpg/250px-5-Minute_Egg_Drop_Soup-5_%2832079790121%29.jpg',
+  'Cánh gà chiên nước mắm':'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fried-Chicken-Set.jpg/250px-Fried-Chicken-Set.jpg',
+  'Cá phèn kho tiêu':'https://cdn.tgdd.vn/2021/07/CookProduct/Cachnaumoncaphenkhotieudamdahapdanduacomchocanha-1200x676.jpg',
+  'Cà tím xào lá lốt':'https://cdnv2.tgdd.vn/mwg-static/common/Common/Ca-tim-xa-la-lot-thumb.jpg',
+  'Bầu luộc chấm trứng':'https://cdn.tgdd.vn/2021/05/CookProduct/bauluocchamchao-1200x676.jpg',
+  'Canh đậu hũ hẹ':'https://www.huongnghiepaau.com/wp-content/uploads/2025/02/canh-he-la-mon-an-giai-nhiet-ngay-he.jpg',
+  'Canh bầu nấu tôm tươi':'https://cdn.tgdd.vn/2021/09/CookDish/cach-nau-canh-bau-nau-tom-tuoi-thom-mat-thanh-dam-cho-bua-com-avt-1200x676.jpg',
+  'Gà xào sả ớt':'https://cdn.tgdd.vn/2022/01/CookDish/cach-lam-mon-ga-xao-sa-ot-cay-cay-thom-nong-avt-1200x676.jpg',
+  'Tôm nướng muối ớt ít dầu':'https://cdn.tgdd.vn/2021/12/CookDish/cach-lam-tom-nuong-muoi-ot-cuc-ngon-tai-nha-avt-1200x676.jpg',
+  'Bông bí xào tỏi':'https://cdn.tgdd.vn/Files/2022/12/02/1492404/mach-ban-cach-lam-bong-bi-xao-toi-thom-lung-ca-nha-thich-me-202212020143510203.jpg',
+  'Cá bống kho tiêu':'https://cdn.tgdd.vn/2021/07/CookProduct/Cachlamcabongkhotieungondamvidandaaicungmetit-1200x676.jpg',
+  'Cá lóc kho tộ':'https://cdn.tgdd.vn/2020/07/CookProduct/7-1200x676-5.jpg',
+  'Cá nục kho cà chua':'https://cdn.tgdd.vn/2021/03/CookProduct/30-1200x676-1.jpg',
+  'Canh bắp bò nấu dứa':'https://cdn.tgdd.vn/2020/12/CookProduct/canhthitbonaudua-1200x676.jpg',
+  'Thịt heo xào kim chi':'https://cdn.tgdd.vn/2021/04/CookProduct/thitheoxaokimchi-1200x676.jpg',
+  'Bò hầm tiêu xanh':'https://cdn.tgdd.vn/2021/10/CookDish/cach-lam-bap-bo-ham-tieu-xanh-la-mieng-don-gian-va-dua-com-avt-1200x676-3.jpg',
+  'Cá bông lau kho tộ':'https://cdn.tgdd.vn/2020/07/CookProduct/tp1200ck-1200x676.jpg',
+  'Cá basa kho tiêu':'https://cdn.tgdd.vn/2021/07/CookProduct/IMG6743-1200x676.jpg',
+  'Canh bí đỏ thịt bằm':'https://cdn.tgdd.vn/2021/05/CookProduct/1-1200x676-41.jpg',
+  'Canh gà lá giang':'https://cdn.tgdd.vn/2021/08/CookProduct/thumb-1200x676-28.jpg',
+  'Canh chua tôm rau muống':'https://cdn.tgdd.vn/2021/08/CookProduct/Cachnaucanhchuatomraumuongthanhmatgiainhietcucngon-1200x676.jpg',
+  'Cải thìa chần dầu hào nhạt':'https://cdn.tgdd.vn/2021/07/CookProduct/thum120-1200x676-1.jpg',
+  'Bò xào lá lốt':'https://cdn.tgdd.vn/2021/10/CookDish/cach-lam-thit-bo-xao-la-lot-thom-ngon-chuan-vi-cho-bua-com-avt-1200x676.jpg',
+  'Cá hú kho tộ':'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/C%C3%A1_kho_t%E1%BB%99%2C_c%C3%A1_h%C3%BA.jpg/250px-C%C3%A1_kho_t%E1%BB%99%2C_c%C3%A1_h%C3%BA.jpg',
+  'Bánh tráng cuốn thịt luộc':'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/B%C3%A1nh_tr%C3%A1ng_cu%E1%BB%91n_th%E1%BB%8Bt_heo.jpg/250px-B%C3%A1nh_tr%C3%A1ng_cu%E1%BB%91n_th%E1%BB%8Bt_heo.jpg',
+  'Đậu hũ sốt cà chua':'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/B%E1%BB%AFa_c%C6%A1m_gia_%C4%91%C3%ACnh_ng6th4n2021_(t%C3%B4_%C4%91%E1%BA%ADu_h%C5%A9_s%E1%BB%91t_c%C3%A0)_(1).jpg/250px-B%E1%BB%AFa_c%C6%A1m_gia_%C4%91%C3%ACnh_ng6th4n2021_(t%C3%B4_%C4%91%E1%BA%ADu_h%C5%A9_s%E1%BB%91t_c%C3%A0)_(1).jpg',
+  'Gỏi tôm xoài':'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Vietnamese_mango_salad_with_shrimp.jpg/250px-Vietnamese_mango_salad_with_shrimp.jpg',
+  'Rau muống luộc chấm tương':'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Noi_rau_muong_luoc.jpg/250px-Noi_rau_muong_luoc.jpg',
+  'Gỏi bưởi tôm tươi':'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/G%E1%BB%8Fi_b%C6%B0%E1%BB%9Fi.jpg/250px-G%E1%BB%8Fi_b%C6%B0%E1%BB%9Fi.jpg'
 };
-function dishThumbInfo(x){
-  const n=(x.n||'').toLowerCase();
+function dishThumbKind(x){
+  const n=' '+(x.n||'').toLowerCase()+' ';
   const ing=(x.ing||'').toLowerCase();
   const mg=x.menuGroup||'';
-  if(n.includes('tré bình định'))return{url:DISH_IMGS.tre,icon:'🥗'};
-  if(n.includes('bánh xèo'))return{url:DISH_IMGS.banh_xeo,icon:'🥞'};
-  if(n.includes('gỏi cuốn')||n.includes('cuốn ')||n.includes('bò bía')||n.includes('bánh tráng cuốn'))return{url:DISH_IMGS.goi_cuon,icon:'🌯'};
-  if(n.includes('chả giò')||n.includes('chả ram'))return{url:DISH_IMGS.cha_gio,icon:'🥟'};
-  if(n.includes('bún thịt nướng'))return{url:DISH_IMGS.bun_thit,icon:'🍜'};
-  if(n.includes('gỏi ')||n.includes('nộm')||n.includes('trộn'))return{url:DISH_IMGS.goi_nom,icon:'🥗'};
-  if(n.includes('súp cua'))return{url:DISH_IMGS.sup_cua,icon:'🥣'};
-  if(n.includes('cháo '))return{url:DISH_IMGS.chao,icon:'🥣'};
-  if(n.includes('cơm chiên')||n.includes('cơm trộn'))return{url:DISH_IMGS.com_chien,icon:'🍚'};
-  if(n.includes('bánh hỏi'))return{url:DISH_IMGS.banh_hoi,icon:'🍜'};
-  if(n.includes('chả lụa')||n.includes('giò lụa'))return{url:DISH_IMGS.gio_lua,icon:'🥩'};
-  if(n.includes('chả mực'))return{url:DISH_IMGS.cha_muc,icon:'🦑'};
-  if(n.includes('chả cá'))return{url:DISH_IMGS.cha_ca,icon:'🐟'};
-  if(n.includes('cá hồi'))return{url:DISH_IMGS.ca_hoi,icon:'🐟'};
-  if(n.includes('bò kho'))return{url:DISH_IMGS.bo_kho,icon:'🍲'};
-  if(n.includes('bò lúc lắc'))return{url:DISH_IMGS.bo_luc_lac,icon:'🥩'};
-  if(n.includes('bò cuốn lá lốt')||n.includes('chả lá lốt'))return{url:DISH_IMGS.bo_la_lot,icon:'🥩'};
-  if(n.includes('khổ qua')&&mg==='Món canh')return{url:DISH_IMGS.canh_kho_qua,icon:'🥣'};
-  if(n.includes('kim chi')&&mg==='Món canh')return{url:DISH_IMGS.canh_kim_chi,icon:'🍲'};
-  if(n.includes('kim chi'))return{url:DISH_IMGS.kim_chi,icon:'🥬'};
-  if(mg==='Món canh'){
-    if(n.includes('trứng'))return{url:DISH_IMGS.canh_trung,icon:'🥣'};
-    if(n.includes('tôm')&&(n.includes('chua')||n.includes('cay')))return{url:DISH_IMGS.canh_tom,icon:'🥣'};
-    if(n.includes('chua')||n.includes('dứa')||n.includes('khế')||n.includes('măng'))return{url:DISH_IMGS.canh_chua,icon:'🥣'};
-    if(n.includes('gà')||n.includes('vịt')||n.includes('bò')||n.includes('sườn'))return{url:DISH_IMGS.canh_ga,icon:'🍲'};
-    if(n.includes('nghêu')||n.includes('cua')||n.includes('đậu hũ'))return{url:DISH_IMGS.canh_cay,icon:'🥣'};
-    return{url:DISH_IMGS.canh_rau,icon:'🥣'};
-  }
-  if(n.includes('trứng cuộn'))return{url:DISH_IMGS.trung_cuon,icon:'🍳'};
-  if(n.includes('trứng hấp')||n.includes('trứng chưng'))return{url:DISH_IMGS.trung_hap,icon:'🍮'};
-  if(n.includes('trứng luộc')||n.includes('trứng cút luộc'))return{url:DISH_IMGS.trung_luoc,icon:'🥚'};
-  if(n.includes('trứng chiên')||n.includes('trứng cút'))return{url:DISH_IMGS.trung_chien,icon:'🍳'};
-  if(n.includes('mực')&&(n.includes('chiên')||n.includes('giòn')))return{url:DISH_IMGS.muc_chien,icon:'🦑'};
-  if(n.includes('mực'))return{url:DISH_IMGS.muc_xao,icon:'🦑'};
-  if(n.includes('đậu hũ')&&(n.includes('sốt')||n.includes('kho')||n.includes('rim')))return{url:DISH_IMGS.dau_hu_sot,icon:'🧈'};
-  if(n.includes('đậu hũ non')||n.includes('tàu hũ non'))return{url:DISH_IMGS.dau_hu_non,icon:'🍲'};
-  if(n.includes('đậu hũ')||n.includes('tàu hũ'))return{url:DISH_IMGS.dau_hu_chien,icon:'🧈'};
-  if(n.includes('sườn'))return{url:DISH_IMGS.suon_nuong,icon:'🍖'};
-  if(n.includes('gà')&&n.includes('nướng'))return{url:DISH_IMGS.ga_nuong,icon:'🍗'};
-  if(n.includes('gà')&&(n.includes('xào')||n.includes('hạt điều')))return{url:DISH_IMGS.ga_xao,icon:'🍗'};
-  if(n.includes('gà')&&(n.includes('chiên')||n.includes('rang')||n.includes('rô ti')))return{url:DISH_IMGS.ga_chien,icon:'🍗'};
-  if(n.includes('gà')||n.includes('vịt'))return{url:DISH_IMGS.ga_luoc,icon:'🍗'};
-  if(n.includes('bò'))return{url:DISH_IMGS.bo_luc_lac,icon:'🥩'};
-  if(n.includes('cá ')||x.fish||ing.startsWith('cá '))return{url:DISH_IMGS.ca_kho,icon:'🐟'};
-  if(n.includes('tôm'))return{url:DISH_IMGS.tom,icon:'🦐'};
-  if(n.includes('chua ngọt')||n.includes('sốt cà'))return{url:DISH_IMGS.thit_chua_ngot,icon:'🍖'};
-  if(n.includes('thịt')||n.includes('ba chỉ'))return{url:n.includes('kho')?DISH_IMGS.thit_kho:DISH_IMGS.thit_kho_tieu,icon:'🍖'};
-  if(n.includes('miến')||n.includes('mì ')||n.includes('bún')||n.includes('nui'))return{url:DISH_IMGS.mi_xao,icon:'🍜'};
-  if(mg==='Món chay')return{url:DISH_IMGS.dau_hu_chien,icon:'🥬'};
-  return{url:DISH_IMGS.rau_xao,icon:'🥦'};
+  if(mg==='Món canh'||/^ (canh|súp) /.test(n))return'soup';
+  if(/gỏi|nộm|cuốn|bánh tráng|bò bía|bánh xèo/.test(n))return'salad';
+  if(x.fish||/ cá /.test(n)||ing.startsWith('cá '))return'fish';
+  if(/ (tôm|tép) /.test(n))return'shrimp';
+  if(/ mực /.test(n))return'squid';
+  if(/ (gà|vịt) /.test(n)&&!/nấm đùi gà/.test(n))return'poultry';
+  if(/ bò /.test(n)&&!/bò bía/.test(n))return'beef';
+  if(/ trứng /.test(n))return'egg';
+  if(/sườn|ba chỉ|thịt kho|thịt heo|thịt rang|thịt luộc|thịt bằm|chả|nem| tré /.test(n))return'pork';
+  if(mg==='Món chay'||/đậu hũ|tàu hũ|nấm/.test(n))return'tofu';
+  if(mg==='Món rau'||/rau|bầu|bí|cải|đậu que|đậu bắp|mướp|khổ qua|cà tím|cà rốt|su hào|bông cải|bắp cải/.test(n))return'veg';
+  return'default';
+}
+function dishThumbSvg(x){
+  const k=dishThumbKind(x);
+  const bg={
+    fish:'#F3E6D3',soup:'#FDF0D5',veg:'#E1EFE0',shrimp:'#FCE6DC',
+    squid:'#E5EFF4',poultry:'#F9E8CE',beef:'#F2DFDC',pork:'#F4E2D6',
+    egg:'#FDF3D0',tofu:'#EAF0DF',salad:'#E3F1E5',default:'#E8EEDF'
+  }[k]||'#E8EEDF';
+  const art={
+    fish:'<ellipse cx="50" cy="60" rx="34" ry="15" fill="#7D4A2B"/><ellipse cx="50" cy="56" rx="30" ry="12" fill="#A0623A"/><path d="M26 55 Q48 39 68 54 Q76 47 81 42 Q79 55 81 67 Q75 62 68 57 Q48 70 26 55Z" fill="#D58A47"/><circle cx="37" cy="52" r="2.6" fill="#2A1F18"/><path d="M48 48 Q54 55 48 61 M57 48 Q63 55 57 61" stroke="#FCEAD2" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M34 34 Q36 28 34 23 M50 32 Q52 26 50 21 M66 34 Q68 28 66 23" stroke="#9B7E62" stroke-width="2" fill="none" stroke-linecap="round" opacity=".65"/>',
+    soup:'<path d="M20 48 H80 C80 71 67 80 50 80 C33 80 20 71 20 48Z" fill="#2D6A4F"/><ellipse cx="50" cy="48" rx="30" ry="10" fill="#F2B866"/><ellipse cx="50" cy="48" rx="26" ry="7" fill="#E39D46"/><circle cx="40" cy="48" r="4" fill="#52946B"/><circle cx="58" cy="46" r="3.5" fill="#D96846"/><circle cx="50" cy="51" r="2.8" fill="#FFF3DC"/><path d="M38 34 Q40 28 38 22 M50 32 Q52 26 50 20 M62 34 Q64 28 62 22" stroke="#8C6D4B" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/>',
+    veg:'<ellipse cx="50" cy="60" rx="34" ry="17" fill="#FFFFFF" stroke="#B7C9A5" stroke-width="2"/><path d="M26 58 Q36 37 52 50 Q62 35 76 55 Q66 69 48 68 Q34 69 26 58Z" fill="#4E9451"/><path d="M33 56 Q44 43 56 54" stroke="#A7D69B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M46 58 Q58 46 70 57" stroke="#A7D69B" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="45" cy="50" r="2.4" fill="#F7E9B7"/><circle cx="60" cy="52" r="2.2" fill="#F7E9B7"/>',
+    shrimp:'<ellipse cx="50" cy="62" rx="33" ry="15" fill="#FFFFFF" stroke="#E0C3B4" stroke-width="2"/><path d="M31 54 C31 36 60 32 69 49 C73 57 67 66 57 65 C51 64 51 56 58 55" fill="none" stroke="#E26D44" stroke-width="11" stroke-linecap="round"/><path d="M36 47 L42 54 M45 41 L49 50 M55 39 L56 49" stroke="#F8D2BF" stroke-width="2" stroke-linecap="round"/><circle cx="61" cy="58" r="2.2" fill="#2A1E17"/><path d="M28 60 Q33 50 40 56" fill="#5B9A5E"/>',
+    squid:'<ellipse cx="50" cy="61" rx="33" ry="15" fill="#FFFFFF" stroke="#B9CBD4" stroke-width="2"/><circle cx="40" cy="54" r="10" fill="none" stroke="#F4EFE6" stroke-width="6"/><circle cx="58" cy="52" r="9" fill="none" stroke="#EAE2D6" stroke-width="6"/><circle cx="50" cy="63" r="8" fill="none" stroke="#F4EFE6" stroke-width="5"/><circle cx="68" cy="60" r="3" fill="#D45B46"/><path d="M25 58 Q30 48 37 56" fill="#89B84E"/>',
+    poultry:'<ellipse cx="50" cy="62" rx="34" ry="16" fill="#FFFFFF" stroke="#DFC8A6" stroke-width="2"/><path d="M29 56 C29 40 56 36 65 49 C70 57 62 67 46 66 C35 66 29 63 29 56Z" fill="#C97C36"/><path d="M39 49 C47 45 55 47 59 53" stroke="#E9B87A" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="65" y="55" width="12" height="5" rx="2.5" transform="rotate(-18 65 55)" fill="#F5EDE0"/><circle cx="34" cy="61" r="3" fill="#5C9658"/>',
+    beef:'<ellipse cx="50" cy="62" rx="34" ry="16" fill="#FFFFFF" stroke="#D1B7B3" stroke-width="2"/><ellipse cx="42" cy="56" rx="14" ry="9" fill="#8C4134"/><ellipse cx="58" cy="53" rx="14" ry="8" fill="#A65343"/><ellipse cx="51" cy="62" rx="13" ry="7" fill="#7D382D"/><circle cx="42" cy="54" r="1.6" fill="#2A1C19"/><circle cx="59" cy="52" r="1.6" fill="#2A1C19"/><path d="M28 53 Q33 44 40 50" fill="#5C9B57"/>',
+    pork:'<ellipse cx="50" cy="63" rx="33" ry="15" fill="#7C4D33"/><rect x="30" y="45" width="16" height="14" rx="5" fill="#B5653B"/><rect x="49" y="43" width="17" height="14" rx="5" fill="#9E512D"/><rect x="39" y="54" width="17" height="12" rx="5" fill="#C67848"/><path d="M35 49 L41 49 M54 47 L61 47" stroke="#EBC6A4" stroke-width="2" stroke-linecap="round"/><circle cx="67" cy="57" r="2.6" fill="#5D9A55"/>',
+    egg:'<ellipse cx="50" cy="60" rx="33" ry="17" fill="#FFFFFF" stroke="#D9CFAF" stroke-width="2"/><path d="M28 57 C26 44 42 38 54 42 C66 40 76 50 72 60 C68 69 48 70 36 67 C30 65 29 61 28 57Z" fill="#FFFDF6" stroke="#E8DEC2" stroke-width="1.5"/><circle cx="51" cy="53" r="10.5" fill="#F2B129"/><circle cx="48" cy="50" r="3" fill="#FCE294"/><circle cx="63" cy="59" r="1.8" fill="#589756"/><circle cx="38" cy="60" r="1.6" fill="#589756"/>',
+    tofu:'<ellipse cx="50" cy="62" rx="34" ry="16" fill="#FFFFFF" stroke="#C5D4B2" stroke-width="2"/><rect x="29" y="47" width="18" height="14" rx="3" fill="#E6B664"/><rect x="50" y="45" width="18" height="14" rx="3" fill="#D9A34E"/><rect x="40" y="55" width="18" height="13" rx="3" fill="#EDCB82"/><circle cx="36" cy="52" r="2" fill="#C94F3D"/><circle cx="62" cy="54" r="2" fill="#C94F3D"/><path d="M68 48 Q73 43 76 51" fill="#4E9451"/>',
+    salad:'<ellipse cx="50" cy="61" rx="34" ry="16" fill="#FFFFFF" stroke="#B7CEBA" stroke-width="2"/><rect x="27" y="49" width="28" height="10" rx="5" transform="rotate(-12 27 49)" fill="#F7F1E2" stroke="#D7CEB8" stroke-width="1.5"/><rect x="33" y="58" width="28" height="10" rx="5" transform="rotate(-6 33 58)" fill="#FBF7EC" stroke="#D7CEB8" stroke-width="1.5"/><circle cx="41" cy="52" r="2.2" fill="#E06D44"/><circle cx="48" cy="60" r="2.2" fill="#529A58"/><circle cx="71" cy="58" r="7" fill="#D96B3D" stroke="#FFFFFF" stroke-width="2"/>',
+    default:'<path d="M22 50 H78 C78 72 66 80 50 80 C34 80 22 72 22 50Z" fill="#2D6A4F"/><ellipse cx="50" cy="50" rx="28" ry="8.5" fill="#F2EAD8"/><path d="M36 48 Q50 38 64 48" fill="#5D9B5A"/><line x1="28" y1="29" x2="72" y2="41" stroke="#8F5E38" stroke-width="3" stroke-linecap="round"/><line x1="34" y1="23" x2="74" y2="37" stroke="#A6744C" stroke-width="2.6" stroke-linecap="round"/>'
+  };
+  return'<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="display:block" aria-hidden="true"><rect width="100" height="100" fill="'+bg+'"/>'+(art[k]||art.default)+'</svg>';
+}
+function dishThumbInfo(x){
+  const url=EXACT_DISH_IMGS[x.n]||'';
+  const mg=x.menuGroup||'';
+  let icon='🍽️';
+  if(mg==='Món canh')icon='🥣';
+  else if(mg==='Món rau')icon='🥬';
+  else if(mg==='Món chay')icon='🥗';
+  else if(x.fish||(x.ing||'').startsWith('cá '))icon='🐟';
+  else if((x.n||'').toLowerCase().includes('tôm'))icon='🦐';
+  else if((x.n||'').toLowerCase().includes('mực'))icon='🦑';
+  else if((x.n||'').toLowerCase().includes('gà'))icon='🍗';
+  else if((x.n||'').toLowerCase().includes('bò'))icon='🥩';
+  else if((x.n||'').toLowerCase().includes('trứng'))icon='🥚';
+  return{url,icon,svg:dishThumbSvg(x)};
 }
 function card(idx,pos,isVegCard){
   const x=D[idx];
@@ -2355,7 +2381,7 @@ function card(idx,pos,isVegCard){
   const label=isVegCard?'Món chay':x.menuGroup;
   const third='<button type="button" class="light" onclick="eat('+idx+')">Nấu ngay</button>';
   const thumb=dishThumbInfo(x);
-  const thumbHtml='<div class="card-thumb" aria-hidden="true"><img src="'+thumb.url+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'is-fb\')"><span class="fb">'+thumb.icon+'</span></div>';
+  const thumbHtml=thumb.url?'<div class="card-thumb" aria-hidden="true"><img src="'+thumb.url+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="object-fit:cover;object-position:center" onerror="this.parentNode.classList.add(\'is-fb\')"><span class="fb" style="width:100%;height:100%">'+thumb.svg+'</span></div>':'<div class="card-thumb" aria-hidden="true">'+thumb.svg+'</div>';
   return '<article class="card"><div class="card-meta"><span class="'+tagClass(label)+'">'+esc(label)+'</span><span class="muted">'+esc(x.r)+(!x.prov.startsWith('Nhiều tỉnh')&&!x.prov.startsWith('Phổ biến')?' · '+esc(x.prov):'')+'</span><span class="cook-time">⏱ '+cookMinutes(x)+'p</span></div><div class="card-body"><div class="card-info"><h3'+(x.n.length>=29?' class="long"':'')+'>'+esc(x.n)+'</h3><p>'+('Cho '+peopleCount+' người: <b>'+qtyHtml(x)+'</b>')+'</p></div>'+thumbHtml+'</div><div class="actions'+(pos===undefined?' two':'')+'"><button type="button" class="primary" onclick="recipe('+idx+')">Công thức</button>'+change+third+'</div></article>';
 }
 function cookMinutes(x){
@@ -2651,7 +2677,8 @@ function recipe(idx){
   currentDishIdx=idx;
   const x=D[idx];
   const rThumb=dishThumbInfo(x);
-  $('dlgBody').innerHTML='<h2 id="dlgTitle">'+esc(x.n)+'</h2><div class="dlg-photo"><img src="'+rThumb.url+'" alt="'+esc(x.n)+'" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'is-fb\')"><span class="fb">'+rThumb.icon+'</span></div><p class="artcap">Ảnh minh họa món ăn thực tế (tự hiện biểu tượng khi offline).</p>'
+  const rArt=rThumb.url?'<div class="dlg-photo"><img src="'+rThumb.url+'" alt="'+esc(x.n)+'" decoding="async" referrerpolicy="no-referrer" style="object-fit:cover;object-position:center" onerror="this.parentNode.classList.add(\'is-fb\')"><span class="fb" style="width:100%;height:100%">'+rThumb.svg+'</span></div><p class="artcap">Ảnh món ăn thực tế · tự hiện hình minh hoạ khi offline.</p>':'<div class="dlg-photo">'+rThumb.svg+'</div><p class="artcap">Hình minh hoạ theo nhóm món (chưa có ảnh thật khớp đúng món).</p>';
+  $('dlgBody').innerHTML='<h2 id="dlgTitle">'+esc(x.n)+'</h2>'+rArt
   +'<p><b>'+esc(x.menuGroup)+' · Miền '+esc(x.r)+'</b></p>'
   +(x.aliases.length?'<p>Tên khác: '+esc(x.aliases.join(', '))+'</p>':'')
   +'<div class="info">'
