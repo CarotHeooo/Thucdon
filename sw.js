@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hnag-v11';
+const CACHE_NAME = 'hnag-v12';
 const PRECACHE_URLS = [
   './',
   './index.html',
